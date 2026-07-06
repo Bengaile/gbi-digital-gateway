@@ -1,25 +1,80 @@
 # Prompts
 
-This directory contains version-controlled AI prompts used in the development, operation, and marketing of the GBI Digital Gateway platform.
+This directory contains version-controlled AI prompt templates used in the development, operation, and delivery of the GBI Digital Gateway platform.
 
-**All prompts in this repository are treated as product artifacts.** They are version controlled, reviewed, and maintained with the same discipline as code and documentation.
+---
 
-## Contents
+## Purpose
 
-- **ChatGPT Prompts** — Prompts designed for use with OpenAI ChatGPT models.
-- **Claude Prompts** — Prompts designed for use with Anthropic Claude models.
-- **Gemini Prompts** — Prompts designed for use with Google Gemini models.
-- **Development Prompts** — Prompts used to generate code, review architecture, write tests, or assist in technical implementation.
-- **Marketing Prompts** — Prompts used to generate marketing copy, social media content, email campaigns, and brand messaging.
-- **Website Prompts** — Prompts used to generate website content, page copy, SEO metadata, and design specifications.
+Prompts are product artifacts. The instructions we give to AI models directly affect the quality of what they produce — so we treat prompts with the same care as code and documentation. They are versioned, reviewed, and improved over time.
 
-## Conventions
+## What Goes Here
 
-- Store each prompt as a standalone Markdown file.
-- Use clear, descriptive filenames (e.g., `claude-website-redesign-v1.md`).
-- Include the following metadata at the top of each prompt file:
-  - **Model** — The AI model the prompt was designed for.
-  - **Version** — The prompt version number.
-  - **Purpose** — A one-line description of what the prompt produces.
-  - **Last Used** — The date the prompt was last used in production.
-- When a prompt is revised, increment the version and commit the updated file so the full history is preserved in Git.
+### Development Prompts
+
+Prompts used during the design and build process:
+
+- Website design and copy generation.
+- Component scaffolding and code generation.
+- Architecture review and technical design assistance.
+- Documentation drafting and refinement.
+- Database schema design.
+
+### Operations Prompts
+
+Prompts used in GBI Partners' client delivery workflows:
+
+- Document classification and data extraction.
+- Financial memo and summary drafting.
+- Client communication templates.
+- Anomaly detection and review assistance.
+- Report narrative generation.
+
+### Marketing Prompts
+
+Prompts used for brand and growth activities:
+
+- Website copy and landing page content.
+- Blog posts and educational articles.
+- Social media content.
+- Email campaign copy.
+- SEO metadata generation.
+
+## Supported Models
+
+Prompts may be designed for use with any of the following:
+
+- **Anthropic Claude** (Claude Sonnet, Claude Opus)
+- **OpenAI ChatGPT** (GPT-4, GPT-4o)
+- **Google Gemini**
+
+Each prompt file specifies which model it was designed and tested against.
+
+## File Conventions
+
+- One prompt per file, saved as Markdown (`.md`).
+- Use descriptive, lowercase filenames with hyphens (e.g., `claude-website-redesign-v2.md`).
+- Include the following metadata block at the top of every prompt file:
+
+```markdown
+# [Prompt Title]
+
+- **Model:** Claude Sonnet 4.6
+- **Version:** 1.0
+- **Purpose:** [One-line description of what this prompt produces]
+- **Last Used:** [Date]
+- **Status:** Active | Archived
+```
+
+- When updating a prompt, increment the version number and commit. Git history preserves every previous version automatically.
+- Prompts that are no longer in use should be marked `Status: Archived` rather than deleted.
+
+## Security
+
+- **Never include real client data in a prompt file.** Use sample or fictional data only.
+- **Never embed API keys or credentials** in prompt text.
+- Review the [Security Guidelines](../docs/SECURITY.md) before adding any new prompt.
+
+---
+
+*Well-crafted prompts are a competitive advantage. Invest in them.*
