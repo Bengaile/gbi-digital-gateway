@@ -4,6 +4,31 @@ All notable changes to the GBI Digital Gateway project will be documented in thi
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.3.0] - 2025-07-06
+
+### Added
+
+- `website/` directory with complete static prototype of the GBI Digital Gateway landing page.
+- `website/index.html` — Full landing page with eight sections: Hero, Platform Overview, Client Document Intake, Workflow Automation, Financial Operations Dashboard, Future Client Portal, Security & Privacy, and Roadmap.
+- `website/styles.css` — Complete stylesheet with design tokens, card layouts, dashboard components, portal mock, roadmap timeline, responsive breakpoints, and scroll-triggered animations.
+- `website/app.js` — Sticky navigation, mobile menu toggle, intersection observer scroll animations, and animated dashboard counters.
+- `website/README.md` — Prototype documentation with viewing instructions, design tokens, and section inventory.
+- Three mock dashboard cards: Documents Received, Open Items, and Workflow Status with animated counters and progress bars.
+- Mock document intake tracker showing 5 sample items with received/pending states.
+- Mock client portal interface with sidebar navigation and mini dashboard cards.
+- Three workflow automation examples (client onboarding, month-end close, document upload).
+- "View Client Intake Flow" button on hero and CTA sections.
+
+### Changed
+
+- Updated root `README.md` with `website/` in the repository structure and updated project status.
+
+### Notes
+
+- All data shown in the prototype is fictional sample data. No real client information is included.
+- No API keys, credentials, or live integrations are present.
+- Phase 2 (UX & Static Prototype) is now complete.
+
 ## [0.2.0] - 2025-07-06
 
 ### Added
@@ -15,15 +40,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Enhanced `templates/README.md` with complete template inventory covering onboarding, accounting operations, workflows, implementation, and external forms.
 - Rewrote root `README.md` with product overview, current status, intended modules, repository structure, security summary, and development methodology.
 
-### Changed
-
-- Updated `CHANGELOG.md` to reflect current state.
-
 ### Notes
 
-- No application code has been created.
-- Phase 1 (Foundation and Documentation) is now complete.
-- This release establishes the full documentation framework for all future development phases.
+- No application code was created.
+- Phase 1 (Foundation and Documentation) was completed.
 
 ## [0.1.0] - 2025-07-05
 

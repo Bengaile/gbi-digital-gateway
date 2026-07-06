@@ -27,13 +27,13 @@ This is not a single application. It is a growing system of connected modules th
 | Project Blueprint | ✅ Complete |
 | Roadmap | ✅ Complete |
 | Security Guidelines | ✅ Complete |
-| UX & Branding | 🔲 Not Started |
-| Static Prototype | 🔲 Not Started |
+| UX & Branding | ✅ Complete |
+| Static Prototype | ✅ Complete |
 | Client Intake Workflow | 🔲 Not Started |
 | Portal & Automation | 🔲 Not Started |
 | Support & Playbooks | 🔲 Not Started |
 
-**Current phase: Foundation and Documentation.**
+**Current phase: Static Prototype complete. Client Intake Workflow is next.**
 
 No application code has been built. This repository currently contains the project blueprint, roadmap, security guidelines, and organizational scaffolding that will guide all future development.
 
@@ -58,6 +58,12 @@ gbi-digital-gateway/
 │   ├── PROJECT-BLUEPRINT.md    Complete platform blueprint
 │   ├── ROADMAP.md              Phased implementation roadmap
 │   └── SECURITY.md             Security and privacy guidelines
+│
+├── website/                Static prototype (Phase 2)
+│   ├── index.html          Landing page with all platform sections
+│   ├── styles.css          Stylesheet with design tokens and responsive layout
+│   ├── app.js              Navigation, scroll animations, and dashboard counters
+│   └── README.md           Prototype documentation
 │
 ├── branding/               Logos, brand guidelines, fonts, and color palette
 ├── assets/                 Images, icons, mockups, diagrams, and screenshots
