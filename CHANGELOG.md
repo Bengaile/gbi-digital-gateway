@@ -4,6 +4,25 @@ All notable changes to the GBI Digital Gateway project will be documented in thi
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.3.1] - 2025-07-06
+
+### Changed
+
+- Updated homepage hero to Strategy | Systems | Growth headline format with gold dividers and Financial Clarity for Growing Businesses subheadline.
+- Repositioned all messaging: GBI Partners is the company, GBI Digital Gateway is the platform that powers GBI Partners' services.
+- Updated navigation: removed Home link, changed button to "Schedule Consultation", reordered links to Services, Digital Gateway, Resources, About, Contact.
+- Updated hero paragraph to clearly distinguish GBI Partners (the company) from the Digital Gateway (the platform).
+- Updated Strategy, Systems, and Growth card descriptions to match refined messaging.
+- Updated CTA section to lead with "Ready to simplify your operations?" and "Schedule a Consultation" button.
+- Updated footer brand from "GBI Digital Gateway" to "GBI Partners" with "Strategy · Systems · Growth" tagline.
+- Updated footer column headers to "Services" and "Digital Gateway".
+- Updated root `README.md` to reflect company/platform hierarchy, brand refinement milestone, and current phase.
+
+### Notes
+
+- No application code changes. This is a brand and messaging refinement pass.
+- Phase 2 brand refinement is now complete.
+
 ## [0.3.0] - 2025-07-06
 
 ### Added
