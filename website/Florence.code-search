@@ -1,0 +1,31 @@
+# Query: Florenc
+# ContextLines: 1
+
+6 results - 3 files
+
+docs\manuals\operations-manual-v1.html:
+  144    <div class="cover-meta">
+  145:     GBI Partners LLC · Union, Kentucky<br>
+  146      Version 1.0 — July 2025 · Classification: Internal Use Only
+
+  840      <li><strong>Referrals:</strong> The highest-quality leads. Ask satisfied clients for referrals during quarterly reviews.</li>
+  841:     <li><strong>Google Business Profile:</strong> Local search visibility for Florence/Northern Kentucky area.</li>
+  842      <li><strong>Content:</strong> Resources in the Download Center, articles, and educational materials.</li>
+
+docs\manuals\operations-manual-v2.html:
+  125    <div class="cover-meta">
+  126:     GBI Partners LLC — Union, Kentucky<br>
+  127      Version 2.0 — July 2025<br>
+
+  303          <tr><td>Hours</td><td>Monday – Friday, 9:00 AM – 5:00 PM ET</td></tr>
+  304:         <tr><td>Location</td><td>Florence, Kentucky</td></tr>
+  305          <tr><td>Website</td><td>gbipartnersllc.com</td></tr>
+
+website\index.html:
+  1026                  <span class="contact-detail-label">Location</span>
+  1027:                 <span>Union, Kentucky</span>
+  1028                </div>
+
+  1160        <span>© 2008–2026 GBI Partners LLC. All rights reserved.</span>
+  1161:       <span>Union, Kentucky</span>
+  1162      </div>
