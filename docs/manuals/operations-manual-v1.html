@@ -1,0 +1,1526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GBI Operations Manual — Volume 1: Website Development & Digital Business Systems</title>
+<style>
+/* ═══ Design Tokens ═══ */
+:root {
+  --green: #19573D;
+  --green-dark: #0E3F2E;
+  --green-light: #E8F3ED;
+  --green-mid: #C4DFD1;
+  --gold: #C5993E;
+  --gold-dark: #A87D28;
+  --gold-light: #FDF6E0;
+  --charcoal: #1C1C28;
+  --gray-800: #2A2A3C;
+  --gray-600: #5A5A70;
+  --gray-400: #9E9EB0;
+  --gray-200: #DDDDE5;
+  --gray-100: #F0F1F4;
+  --gray-50: #F7F8FA;
+  --white: #FFFFFF;
+  --postit: #FFF9C4;
+  --postit-border: #F0E68C;
+  --blue-light: #EBF4FF;
+  --blue: #3B82F6;
+  --red-light: #FEF2F2;
+  --red: #DC2626;
+  --font: Georgia, 'Times New Roman', serif;
+  --font-sans: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'Consolas', 'Monaco', monospace;
+}
+
+/* ═══ Reset ═══ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font-sans); color: var(--charcoal);
+  background: var(--gray-50); line-height: 1.7; font-size: 15px;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--green); }
+img { max-width: 100%; display: block; }
+
+/* ═══ Print ═══ */
+@media print {
+  body { background: white; font-size: 11pt; }
+  .manual-nav, .manual-cover-actions { display: none !important; }
+  .manual-section { break-inside: avoid; page-break-inside: avoid; }
+  .postit { break-inside: avoid; }
+}
+
+/* ═══ Page Container ═══ */
+.manual {
+  max-width: 900px; margin: 0 auto;
+  background: var(--white); min-height: 100vh;
+  box-shadow: 0 0 60px rgba(0,0,0,0.06);
+}
+
+/* ═══ Cover Page ═══ */
+.manual-cover {
+  background: linear-gradient(160deg, var(--green) 0%, var(--green-dark) 100%);
+  padding: 80px 60px; color: var(--white); text-align: center;
+  position: relative; overflow: hidden;
+}
+.manual-cover::after {
+  content: ""; position: absolute; top: -50%; right: -30%;
+  width: 80%; height: 200%; border-radius: 50%;
+  background: rgba(255,255,255,0.03);
+}
+.cover-badge {
+  display: inline-block; font-size: 11px; font-weight: 700;
+  letter-spacing: 3px; text-transform: uppercase;
+  color: var(--gold); border: 1.5px solid rgba(197,153,62,0.4);
+  padding: 6px 20px; border-radius: 4px; margin-bottom: 32px;
+}
+.cover-title {
+  font-family: var(--font); font-size: 42px; font-weight: 700;
+  line-height: 1.15; letter-spacing: -0.5px; margin-bottom: 8px;
+}
+.cover-volume {
+  font-size: 18px; font-weight: 400; color: rgba(255,255,255,0.7);
+  margin-bottom: 8px; font-family: var(--font); font-style: italic;
+}
+.cover-subtitle {
+  font-size: 16px; color: rgba(255,255,255,0.6); margin-top: 4px;
+  letter-spacing: 0.5px;
+}
+.cover-divider {
+  width: 60px; height: 3px; background: var(--gold);
+  margin: 32px auto; border-radius: 2px;
+}
+.cover-meta {
+  font-size: 13px; color: rgba(255,255,255,0.5); margin-top: 32px;
+  line-height: 1.8;
+}
+
+/* ═══ Sidebar Nav ═══ */
+.manual-nav {
+  background: var(--gray-50); border-bottom: 1px solid var(--gray-200);
+  padding: 20px 40px; position: sticky; top: 0; z-index: 10;
+  max-height: 60px; overflow: hidden;
+  transition: max-height 0.4s ease;
+}
+.manual-nav.open { max-height: 800px; }
+.nav-toggle-manual {
+  display: flex; align-items: center; justify-content: space-between;
+  cursor: pointer; border: none; background: none; width: 100%;
+  font-family: var(--font-sans); font-size: 13px; font-weight: 700;
+  color: var(--green); text-transform: uppercase; letter-spacing: 1.5px;
+  padding: 0;
+}
+.nav-toggle-manual svg {
+  transition: transform 0.3s;
+}
+.manual-nav.open .nav-toggle-manual svg {
+  transform: rotate(180deg);
+}
+.manual-toc {
+  margin-top: 16px; column-count: 2; column-gap: 24px;
+}
+.manual-toc a {
+  display: block; font-size: 13px; color: var(--gray-600);
+  text-decoration: none; padding: 4px 0;
+  transition: color 0.2s;
+}
+.manual-toc a:hover { color: var(--green); }
+.manual-toc a span {
+  color: var(--gray-400); font-size: 11px; margin-right: 6px;
+  font-weight: 700;
+}
+
+/* ═══ Section Styling ═══ */
+.manual-body { padding: 0 60px 60px; }
+.manual-section {
+  padding-top: 48px; margin-bottom: 24px;
+  border-top: 3px solid var(--green);
+}
+.manual-section:first-child { border-top: none; }
+.section-number {
+  font-size: 12px; font-weight: 800; color: var(--gold);
+  letter-spacing: 2px; text-transform: uppercase;
+  margin-bottom: 6px;
+}
+.section-title {
+  font-family: var(--font); font-size: 28px; font-weight: 700;
+  color: var(--green); line-height: 1.2; margin-bottom: 16px;
+}
+
+/* ═══ Subsection ═══ */
+.subsection { margin-top: 32px; }
+.subsection-title {
+  font-size: 18px; font-weight: 700; color: var(--charcoal);
+  border-bottom: 2px solid var(--green-light);
+  padding-bottom: 8px; margin-bottom: 14px;
+}
+
+/* ═══ Content ═══ */
+.manual-section p, .manual-section li {
+  font-size: 15px; line-height: 1.75; color: var(--gray-600);
+}
+.manual-section p { margin-bottom: 14px; }
+.manual-section ul, .manual-section ol {
+  margin: 12px 0 16px 20px;
+}
+.manual-section li { margin-bottom: 6px; }
+.manual-section strong { color: var(--charcoal); }
+
+/* ═══ Post-It Notes ═══ */
+.postit {
+  background: var(--postit); border: 1px solid var(--postit-border);
+  border-radius: 2px; padding: 18px 22px; margin: 20px 0;
+  position: relative; font-size: 14px; line-height: 1.65;
+  color: #5D5200;
+  box-shadow: 2px 3px 8px rgba(0,0,0,0.06);
+  transform: rotate(-0.3deg);
+}
+.postit::before {
+  content: "📌"; position: absolute; top: -8px; left: 12px;
+  font-size: 16px;
+}
+.postit-label {
+  font-size: 10px; font-weight: 800; letter-spacing: 1.5px;
+  text-transform: uppercase; color: #8B7500; margin-bottom: 6px;
+}
+
+/* ═══ Callout Boxes ═══ */
+.callout {
+  border-radius: 8px; padding: 18px 22px; margin: 20px 0;
+  font-size: 14px; line-height: 1.65;
+}
+.callout-title {
+  font-size: 12px; font-weight: 800; letter-spacing: 1px;
+  text-transform: uppercase; margin-bottom: 6px;
+}
+.callout-tip {
+  background: var(--green-light); border-left: 4px solid var(--green);
+  color: var(--green-dark);
+}
+.callout-tip .callout-title { color: var(--green); }
+.callout-warning {
+  background: var(--red-light); border-left: 4px solid var(--red);
+  color: #7F1D1D;
+}
+.callout-warning .callout-title { color: var(--red); }
+.callout-info {
+  background: var(--blue-light); border-left: 4px solid var(--blue);
+  color: #1E3A5F;
+}
+.callout-info .callout-title { color: var(--blue); }
+.callout-gold {
+  background: var(--gold-light); border-left: 4px solid var(--gold);
+  color: #5D4200;
+}
+.callout-gold .callout-title { color: var(--gold-dark); }
+
+/* ═══ Checklist ═══ */
+.checklist {
+  background: var(--gray-50); border: 1px solid var(--gray-200);
+  border-radius: 8px; padding: 20px 24px; margin: 16px 0;
+}
+.checklist-title {
+  font-size: 14px; font-weight: 700; color: var(--charcoal);
+  margin-bottom: 12px; display: flex; align-items: center; gap: 8px;
+}
+.checklist-title::before { content: "☑"; color: var(--green); }
+.checklist label {
+  display: flex; align-items: flex-start; gap: 10px;
+  font-size: 14px; color: var(--gray-600); padding: 5px 0;
+  cursor: pointer;
+}
+.checklist input[type="checkbox"] {
+  accent-color: var(--green); margin-top: 3px; flex-shrink: 0;
+}
+
+/* ═══ Screenshot Placeholder ═══ */
+.screenshot {
+  background: var(--gray-100); border: 2px dashed var(--gray-200);
+  border-radius: 8px; padding: 40px 24px; text-align: center;
+  margin: 20px 0; color: var(--gray-400);
+}
+.screenshot-icon { font-size: 28px; margin-bottom: 8px; }
+.screenshot-label {
+  font-size: 12px; font-weight: 600; text-transform: uppercase;
+  letter-spacing: 1px;
+}
+.screenshot-desc {
+  font-size: 13px; margin-top: 4px; color: var(--gray-400);
+}
+
+/* ═══ Procedure Steps ═══ */
+.procedure {
+  counter-reset: step-counter;
+  margin: 16px 0;
+}
+.procedure-step {
+  display: flex; gap: 16px; margin-bottom: 16px;
+  counter-increment: step-counter;
+}
+.procedure-step::before {
+  content: counter(step-counter);
+  flex-shrink: 0; width: 32px; height: 32px;
+  background: var(--green); color: var(--white);
+  border-radius: 8px; display: flex;
+  align-items: center; justify-content: center;
+  font-size: 14px; font-weight: 700;
+}
+.procedure-step div { flex: 1; }
+.procedure-step h4 {
+  font-size: 15px; font-weight: 700; color: var(--charcoal);
+  margin-bottom: 4px;
+}
+.procedure-step p {
+  font-size: 14px; color: var(--gray-600); margin-bottom: 0;
+}
+
+/* ═══ Table ═══ */
+.manual-table {
+  width: 100%; border-collapse: collapse; margin: 16px 0;
+  font-size: 14px;
+}
+.manual-table th {
+  background: var(--green); color: var(--white);
+  padding: 10px 14px; text-align: left; font-size: 12px;
+  font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase;
+}
+.manual-table td {
+  padding: 10px 14px; border-bottom: 1px solid var(--gray-200);
+  color: var(--gray-600);
+}
+.manual-table tr:nth-child(even) td { background: var(--gray-50); }
+
+/* ═══ Version Bar ═══ */
+.version-bar {
+  background: var(--gray-50); border-top: 1px solid var(--gray-200);
+  padding: 24px 60px; font-size: 12px; color: var(--gray-400);
+  display: flex; justify-content: space-between;
+}
+
+/* ═══ Responsive ═══ */
+@media (max-width: 700px) {
+  .manual-cover { padding: 48px 28px; }
+  .cover-title { font-size: 28px; }
+  .manual-body { padding: 0 24px 40px; }
+  .manual-nav { padding: 16px 24px; }
+  .manual-toc { column-count: 1; }
+  .version-bar { padding: 20px 24px; flex-direction: column; gap: 4px; }
+}
+</style>
+</head>
+<body>
+
+<div class="manual">
+
+<!-- ═══ COVER ═══ -->
+<div class="manual-cover">
+  <div class="cover-badge">Internal Document — Confidential</div>
+  <div class="cover-title">GBI Operations Manual</div>
+  <div class="cover-volume">Volume 1</div>
+  <div class="cover-divider"></div>
+  <div class="cover-subtitle">Website Development & Digital Business Systems</div>
+  <div class="cover-meta">
+    GBI Partners LLC<br>
+    Strategy | Systems | Advisory<br><br>
+    Version 1.0 — July 2025<br>
+    Classification: Internal Use Only
+  </div>
+</div>
+
+<!-- ═══ TABLE OF CONTENTS ═══ -->
+<nav class="manual-nav" id="manual-nav">
+  <button class="nav-toggle-manual" onclick="document.getElementById('manual-nav').classList.toggle('open')">
+    Table of Contents
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+  </button>
+  <div class="manual-toc">
+    <a href="#s1"><span>01</span> Introduction</a>
+    <a href="#s2"><span>02</span> Building GBI's Digital Business Platform</a>
+    <a href="#s3"><span>03</span> GBI Technology Stack</a>
+    <a href="#s4"><span>04</span> Website Development Workflow</a>
+    <a href="#s5"><span>05</span> ChatGPT Planning Workflow</a>
+    <a href="#s6"><span>06</span> Claude Development Workflow</a>
+    <a href="#s7"><span>07</span> GitHub Workflow</a>
+    <a href="#s8"><span>08</span> VS Code Workflow</a>
+    <a href="#s9"><span>09</span> Domain & Hosting</a>
+    <a href="#s10"><span>10</span> Google Workspace</a>
+    <a href="#s11"><span>11</span> Forms & Client Intake</a>
+    <a href="#s12"><span>12</span> Client Portal</a>
+    <a href="#s13"><span>13</span> Vendor Portal</a>
+    <a href="#s14"><span>14</span> Customer Portal</a>
+    <a href="#s15"><span>15</span> GBI Gateway</a>
+    <a href="#s16"><span>16</span> GBI Intranet</a>
+    <a href="#s17"><span>17</span> Prompt Library</a>
+    <a href="#s18"><span>18</span> AI Knowledge Base</a>
+    <a href="#s19"><span>19</span> Client Success Center</a>
+    <a href="#s20"><span>20</span> Website Testing</a>
+    <a href="#s21"><span>21</span> Deployment</a>
+    <a href="#s22"><span>22</span> Support</a>
+    <a href="#s23"><span>23</span> Continuous Improvement</a>
+  </div>
+</nav>
+
+<div class="manual-body">
+
+<!-- ══════════════════════════════════════════════════════════════ -->
+<!-- SECTION 1: INTRODUCTION -->
+<!-- ══════════════════════════════════════════════════════════════ -->
+<div class="manual-section" id="s1">
+  <div class="section-number">Section 01</div>
+  <div class="section-title">Introduction</div>
+
+  <div class="subsection">
+    <div class="subsection-title">Purpose of This Manual</div>
+    <p>This manual serves as the official internal reference for GBI Partners LLC's website development, digital business systems, and technology operations. It is intended for GBI employees, contractors, and future team members who participate in the design, development, deployment, and support of GBI's digital products and services.</p>
+    <p>This is a <strong>living document</strong>. It will grow as GBI grows. Every implementation, every lesson learned, and every process improvement should be captured here so that the next person — or the next project — benefits from everything that came before.</p>
+  </div>
+
+  <div class="postit">
+    <div class="postit-label">Lesson Learned</div>
+    The biggest risk to any growing business isn't bad technology — it's undocumented processes. If only one person knows how something works, you have a single point of failure, not a business system.
+  </div>
+
+  <div class="subsection">
+    <div class="subsection-title">Who This Manual Is For</div>
+    <ul>
+      <li><strong>GBI team members</strong> involved in client website projects, digital systems, or financial operations technology.</li>
+      <li><strong>Contractors and freelancers</strong> engaged to support development, design, or implementation work.</li>
+      <li><strong>Future employees</strong> onboarding into GBI's technology and operations teams.</li>
+      <li><strong>GBI leadership</strong> for strategic planning, capability assessment, and process review.</li>
+    </ul>
+  </div>
+
+  <div class="subsection">
+    <div class="subsection-title">How to Use This Manual</div>
+    <p>Each section is designed to stand on its own. You can read the manual end-to-end for a complete picture of GBI's digital operations, or use the Table of Contents to jump to specific topics as needed.</p>
+    <p>Throughout the manual you will find:</p>
+    <ul>
+      <li><strong>Yellow Post-It Notes</strong> — practical tips, reminders, and lessons learned from real projects.</li>
+      <li><strong>Green callout boxes</strong> — best practices and recommended approaches.</li>
+      <li><strong>Blue callout boxes</strong> — important context and background information.</li>
+      <li><strong>Red callout boxes</strong> — common mistakes and warnings.</li>
+      <li><strong>Gold callout boxes</strong> — future enhancement plans.</li>
+      <li><strong>Checklists</strong> — step-by-step verification lists for key processes.</li>
+      <li><strong>Screenshot placeholders</strong> — spaces where visual documentation will be added.</li>
+    </ul>
+  </div>
+
+  <div class="subsection">
+    <div class="subsection-title">GBI Partners Overview</div>
+    <p>GBI Partners LLC was founded in 2008 and operates as a boutique business advisory firm based in Florence, Kentucky. Our core mission is to help growing businesses achieve financial clarity through strategy, smart systems, and trusted advisory.</p>
+    <p>GBI is not simply an accounting firm. GBI is not simply a web development company. GBI is a <strong>business systems integrator</strong> that combines financial operations expertise with practical technology to help small businesses increase revenue, improve efficiency, and build repeatable business processes.</p>
+
+    <div class="callout callout-info">
+      <div class="callout-title">Brand Positioning</div>
+      GBI Partners is positioned around three pillars: <strong>Strategy | Systems | Advisory</strong>. All client-facing materials, website content, and internal processes should reinforce this positioning. Accounting is one of many services — it should never dominate the brand identity.
+    </div>
+  </div>
+
+  <div class="subsection">
+    <div class="subsection-title">Document Version History</div>
+    <table class="manual-table">
+      <thead>
+        <tr><th>Version</th><th>Date</th><th>Author</th><th>Changes</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>1.0</td><td>July 2025</td><td>GBI Partners</td><td>Initial manual creation. All 23 sections established.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════ -->
+<!-- SECTION 2: BUILDING GBI'S DIGITAL BUSINESS PLATFORM -->
+<!-- ══════════════════════════════════════════════════════════════ -->
+<div class="manual-section" id="s2">
+  <div class="section-number">Section 02</div>
+  <div class="section-title">Building GBI's Digital Business Platform</div>
+
+  <div class="subsection">
+    <div class="subsection-title">The GBI Vision</div>
+    <p>GBI is building a complete digital business platform — not a collection of disconnected tools. Every feature we develop, every website we create, and every system we implement should connect to the larger ecosystem we are building for our clients and for ourselves.</p>
+    <p>The long-term vision includes:</p>
+    <ul>
+      <li>A <strong>public website</strong> that communicates GBI's value proposition and converts visitors into clients.</li>
+      <li>A <strong>Client Success Center</strong> that educates clients and establishes implementation expectations.</li>
+      <li>The <strong>GBI Gateway</strong> — a secure operational platform where clients, vendors, and customers interact with the systems GBI builds.</li>
+      <li>An <strong>internal operations layer</strong> (the GBI Intranet) that powers GBI's own processes, training, and knowledge management.</li>
+    </ul>
+  </div>
+
+  <div class="postit">
+    <div class="postit-label">Reminder</div>
+    Every project we complete for a client should also improve GBI. When we build a better onboarding checklist for Client A, it becomes the new standard for Client B. Document everything. Reuse everything.
+  </div>
+
+  <div class="subsection">
+    <div class="subsection-title">Platform Architecture</div>
+    <p>The GBI Digital Business Platform consists of interconnected layers:</p>
+    <table class="manual-table">
+      <thead>
+        <tr><th>Layer</th><th>Purpose</th><th>Status</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Public Website</td><td>Brand, services, lead generation</td><td>Active — iterating</td></tr>
+        <tr><td>Client Success Center</td><td>Onboarding, checklists, partnership expectations</td><td>Active</td></tr>
+        <tr><td>GBI Gateway</td><td>Client portal, vendor portal, document center, scheduling, dashboards</td><td>In development</td></tr>
+        <tr><td>GBI Intranet</td><td>Internal operations, training, SOPs, knowledge base</td><td>Planned</td></tr>
+        <tr><td>Client Websites</td><td>Individual websites built for GBI clients</td><td>Active</td></tr>
+        <tr><td>AI & Automation</td><td>AI assistants, automated workflows, document processing</td><td>Future</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="screenshot">
+    <div class="screenshot-icon">🖼</div>
+    <div class="screenshot-label">Screenshot Placeholder</div>
+    <div class="screenshot-desc">GBI Platform Architecture Diagram — all layers and their connections</div>
+  </div>
+
+  <div class="subsection">
+    <div class="subsection-title">Development Philosophy</div>
+    <p>GBI follows a practical, incremental approach to technology development:</p>
+    <ol>
+      <li><strong>Document first.</strong> Before building anything, document what it should do, who it's for, and how it connects to everything else.</li>
+      <li><strong>Build small.</strong> Ship the smallest useful version. Get feedback. Iterate.</li>
+      <li><strong>Connect everything.</strong> Every feature should integrate with the larger platform. Isolated tools become technical debt.</li>
+      <li><strong>Reuse relentlessly.</strong> Templates, prompts, checklists, and workflows should be reusable across every client engagement.</li>
+      <li><strong>Improve continuously.</strong> Every project teaches something. Capture it. Share it. Apply it to the next project.</li>
+    </ol>
+  </div>
+
+  <div class="callout callout-tip">
+    <div class="callout-title">Best Practice</div>
+    Before starting any new feature or project, ask: "Does this already exist in some form? Can I extend something we've already built?" Duplication is the enemy of efficiency.
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════ -->
+<!-- SECTION 3: GBI TECHNOLOGY STACK -->
+<!-- ══════════════════════════════════════════════════════════════ -->
+<div class="manual-section" id="s3">
+  <div class="section-number">Section 03</div>
+  <div class="section-title">GBI Technology Stack</div>
+
+  <div class="subsection">
+    <div class="subsection-title">Current Technology Stack</div>
+    <table class="manual-table">
+      <thead>
+        <tr><th>Category</th><th>Tool</th><th>Purpose</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>AI — Planning</td><td>ChatGPT (OpenAI)</td><td>Business planning, strategy, content drafting, brainstorming</td></tr>
+        <tr><td>AI — Development</td><td>Claude (Anthropic)</td><td>Code generation, website development, technical documentation</td></tr>
+        <tr><td>Version Control</td><td>GitHub</td><td>Source code management, version history, collaboration</td></tr>
+        <tr><td>Code Editor</td><td>VS Code</td><td>Local development, file editing, Git integration</td></tr>
+        <tr><td>Workspace</td><td>Google Workspace</td><td>Email, Drive, Docs, Sheets, Calendar, Forms</td></tr>
+        <tr><td>Accounting</td><td>QuickBooks Online</td><td>Client bookkeeping, financial reporting</td></tr>
+        <tr><td>Domain Registrar</td><td>TBD</td><td>Domain name registration and DNS management</td></tr>
+        <tr><td>Hosting</td><td>TBD</td><td>Website hosting, SSL certificates</td></tr>
+        <tr><td>Forms</td><td>Google Forms / Formspree</td><td>Client intake, surveys, data collection</td></tr>
+        <tr><td>Communication</td><td>Email / Phone</td><td>Client communication, support</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="postit">
+    <div class="postit-label">Tip</div>
+    Don't chase the newest tool. Choose tools that are reliable, well-documented, and that the team can actually maintain. A boring, dependable tool beats a flashy one that nobody knows how to troubleshoot.
+  </div>
+
+  <div class="subsection">
+    <div class="subsection-title">Technology Selection Criteria</div>
+    <p>When evaluating new tools or technologies for GBI or client use, apply these criteria:</p>
+    <ul>
+      <li><strong>Reliability:</strong> Does it have a proven track record? Will it be around in 3 years?</li>
+      <li><strong>Simplicity:</strong> Can a non-technical team member understand and use it?</li>
+      <li><strong>Integration:</strong> Does it connect to the tools we already use?</li>
+      <li><strong>Cost:</strong> Is the pricing sustainable for GBI and for small business clients?</li>
+      <li><strong>Documentation:</strong> Is there clear documentation and support available?</li>
+      <li><strong>Security:</strong> Does it meet our data handling and privacy requirements?</li>
+    </ul>
+  </div>
+
+  <div class="callout callout-warning">
+    <div class="callout-title">Common Mistake</div>
+    Adopting a new tool without a clear migration plan for existing data and workflows. Before switching tools, document: what moves, what stays, who's responsible, and what the rollback plan is if it doesn't work.
+  </div>
+
+  <div class="callout callout-gold">
+    <div class="callout-title">Future Enhancement</div>
+    As GBI scales, evaluate project management tools (Asana, Monday, Linear), CRM systems, and dedicated client portal software. Document the evaluation and decision in this section when it happens.
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════ -->
+<!-- SECTION 4: WEBSITE DEVELOPMENT WORKFLOW -->
+<!-- ══════════════════════════════════════════════════════════════ -->
+<div class="manual-section" id="s4">
+  <div class="section-number">Section 04</div>
+  <div class="section-title">Website Development Workflow</div>
+
+  <div class="subsection">
+    <div class="subsection-title">Overview</div>
+    <p>GBI's website development workflow integrates AI-assisted planning (ChatGPT), AI-assisted development (Claude), version control (GitHub), and local editing (VS Code) into a repeatable process that produces consistent, high-quality results.</p>
+    <p>Every website project follows the same fundamental stages, whether it's the GBI public website, a client project, or an internal tool.</p>
+  </div>
+
+  <div class="subsection">
+    <div class="subsection-title">Development Stages</div>
+    <div class="procedure">
+      <div class="procedure-step">
+        <div>
+          <h4>Discovery & Requirements</h4>
+          <p>Gather business requirements, branding assets, content, and technical specifications. Use the Client Success Center checklists to ensure completeness.</p>
+        </div>
+      </div>
+      <div class="procedure-step">
+        <div>
+          <h4>Planning with ChatGPT</h4>
+          <p>Draft the project brief, site structure, page content, and feature requirements using ChatGPT. Produce a comprehensive prompt document for development.</p>
+        </div>
+      </div>
+      <div class="procedure-step">
+        <div>
+          <h4>Development with Claude</h4>
+          <p>Provide the planning document to Claude for code generation. Review, iterate, and refine the output. Download completed files.</p>
+        </div>
+      </div>
+      <div class="procedure-step">
+        <div>
+          <h4>Version Control with GitHub</h4>
+          <p>Commit code to the appropriate GitHub repository. Use meaningful commit messages. Maintain a clean branch structure.</p>
+        </div>
+      </div>
+      <div class="procedure-step">
+        <div>
+          <h4>Local Editing with VS Code</h4>
+          <p>Make targeted edits, review code, and test locally before pushing changes back to GitHub.</p>
+        </div>
+      </div>
+      <div class="procedure-step">
+        <div>
+          <h4>Testing & QA</h4>
+          <p>Test across devices and browsers. Verify responsive design, forms, links, and functionality. Use the testing checklist in Section 20.</p>
+        </div>
+      </div>
+      <div class="procedure-step">
+        <div>
+          <h4>Deployment</h4>
+          <p>Deploy to production hosting. Verify DNS, SSL, and live functionality. Follow the deployment checklist in Section 21.</p>
+        </div>
+      </div>
+      <div class="procedure-step">
+        <div>
+          <h4>Handoff & Support</h4>
+          <p>Deliver the project to the client. Provide training. Establish ongoing support expectations. Document lessons learned.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="postit">
+    <div class="postit-label">Best Practice</div>
+    Never skip the planning step. A well-written ChatGPT prompt document saves more time during development than any shortcut during coding. The prompt IS the project plan.
+  </div>
+
+  <div class="screenshot">
+    <div class="screenshot-icon">🖼</div>
+    <div class="screenshot-label">Screenshot Placeholder</div>
+    <div class="screenshot-desc">GBI Website Development Workflow Diagram — visual flowchart of all 8 stages</div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════ -->
+<!-- SECTION 5: CHATGPT PLANNING WORKFLOW -->
+<!-- ══════════════════════════════════════════════════════════════ -->
+<div class="manual-section" id="s5">
+  <div class="section-number">Section 05</div>
+  <div class="section-title">ChatGPT Planning Workflow</div>
+
+  <div class="subsection">
+    <div class="subsection-title">Role of ChatGPT at GBI</div>
+    <p>ChatGPT serves as GBI's <strong>strategic planning and content partner</strong>. It is used for business strategy, project planning, content creation, requirement gathering, and producing the detailed prompts that drive Claude's development work.</p>
+    <p>ChatGPT is <strong>not</strong> used for final code generation. Its strength is in thinking through problems, organizing information, and producing the structured documents that become inputs for development.</p>
+  </div>
+
+  <div class="subsection">
+    <div class="subsection-title">When to Use ChatGPT</div>
+    <ul>
+      <li>Drafting project briefs and requirements documents</li>
+      <li>Creating website content, copy, and messaging</li>
+      <li>Developing business strategy and positioning</li>
+      <li>Building client proposals and presentations</li>
+      <li>Creating prompt documents for Claude development sessions</li>
+      <li>Brainstorming features, workflows, and process improvements</li>
+      <li>Writing marketing content, email templates, and social media copy</li>
+      <li>Documenting SOPs and operational procedures</li>
+    </ul>
+  </div>
+
+  <div class="callout callout-tip">
+    <div class="callout-title">Best Practice</div>
+    Save every significant ChatGPT conversation. Export the output as a document and commit it to the <code>prompts/</code> directory in the appropriate GitHub repository. Prompts are product artifacts — treat them with the same care as code.
+  </div>
+
+  <div class="subsection">
+    <div class="subsection-title">Prompt Engineering Standards</div>
+    <p>When creating prompts for ChatGPT:</p>
+    <ul>
+      <li><strong>Be specific.</strong> Include business context, target audience, desired tone, and concrete examples of what you want.</li>
+      <li><strong>Provide constraints.</strong> State what the output should NOT include as clearly as what it should.</li>
+      <li><strong>Include reference material.</strong> Attach existing documents, brand guidelines, or competitor examples when relevant.</li>
+      <li><strong>Request structured output.</strong> Ask for headings, lists, and organized sections rather than freeform paragraphs.</li>
+      <li><strong>Iterate.</strong> The first output is rarely the final version. Refine through follow-up prompts.</li>
+    </ul>
+  </div>
+
+  <div class="postit">
+    <div class="postit-label">Lesson Learned</div>
+    The quality of Claude's development output is directly proportional to the quality of the ChatGPT planning document you feed it. Spend 80% of your time on planning. The coding takes care of itself.
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════ -->
+<!-- SECTION 6: CLAUDE DEVELOPMENT WORKFLOW -->
+<!-- ══════════════════════════════════════════════════════════════ -->
+<div class="manual-section" id="s6">
+  <div class="section-number">Section 06</div>
+  <div class="section-title">Claude Development Workflow</div>
+
+  <div class="subsection">
+    <div class="subsection-title">Role of Claude at GBI</div>
+    <p>Claude (Anthropic) serves as GBI's <strong>primary development engine</strong>. Claude generates HTML, CSS, JavaScript, documentation, and technical artifacts based on the planning documents produced during the ChatGPT phase.</p>
+    <p>Claude excels at producing complete, production-ready code from well-structured prompts. The key to getting excellent results is providing excellent instructions.</p>
+  </div>
+
+  <div class="subsection">
+    <div class="subsection-title">Standard Claude Workflow</div>
+    <div class="procedure">
+      <div class="procedure-step">
+        <div>
+          <h4>Prepare the Prompt</h4>
+          <p>Take the planning document from ChatGPT and format it as a clear, specific instruction set. Include context about the existing codebase, branding guidelines, and technical constraints.</p>
+        </div>
+      </div>
+      <div class="procedure-step">
+        <div>
+          <h4>Provide Context</h4>
+          <p>Upload or reference existing files, previous code, and the current state of the project. Claude works best when it understands what already exists.</p>
+        </div>
+      </div>
+      <div class="procedure-step">
+        <div>
+          <h4>Review Output</h4>
+          <p>Review the generated code carefully. Check for consistency with existing styles, correct branding, responsive behavior, and functional correctness.</p>
+        </div>
+      </div>
+      <div class="procedure-step">
+        <div>
+          <h4>Iterate</h4>
+          <p>Request refinements in the same conversation. Claude maintains context within a session, so follow-up requests can be specific and targeted.</p>
+        </div>
+      </div>
+      <div class="procedure-step">
+        <div>
+          <h4>Download and Commit</h4>
+          <p>Download the final files and commit them to GitHub with a descriptive commit message.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="postit">
+    <div class="postit-label">Tip</div>
+    Always tell Claude what NOT to change. When making incremental updates to an existing website, explicitly state: "Preserve existing layout, branding, and responsive design. Only modify [specific things]." This prevents unintended regressions.
+  </div>
+
+  <div class="callout callout-warning">
+    <div class="callout-title">Common Mistake</div>
+    Providing Claude with a vague prompt and expecting production-quality results. Claude is a precision tool — the more specific your instructions, the better the output. Never say "make it look nice." Say exactly what "nice" means: specific colors, spacing values, font sizes, and layout behavior.
+  </div>
+
+  <div class="subsection">
+    <div class="subsection-title">File Management</div>
+    <p>When Claude produces output files:</p>
+    <ul>
+      <li>Download the zip file immediately after each session.</li>
+      <li>Extract and review locally before committing to GitHub.</li>
+      <li>Compare against the previous version to confirm only intended changes were made.</li>
+      <li>Keep a backup of the previous version until the new version is verified.</li>
+    </ul>
+  </div>
+
+  <div class="callout callout-gold">
+    <div class="callout-title">Future Enhancement</div>
+    As Claude's capabilities expand (Claude Code, MCP integrations, direct GitHub access), update this workflow to leverage direct repository integration rather than file downloads.
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════ -->
+<!-- SECTION 7: GITHUB WORKFLOW -->
+<!-- ══════════════════════════════════════════════════════════════ -->
+<div class="manual-section" id="s7">
+  <div class="section-number">Section 07</div>
+  <div class="section-title">GitHub Workflow</div>
+
+  <div class="subsection">
+    <div class="subsection-title">Repository Structure</div>
+    <p>GBI uses GitHub as the single source of truth for all code, documentation, prompts, and templates. The primary repository is <code>gbi-digital-gateway</code> (private).</p>
+    <table class="manual-table">
+      <thead>
+        <tr><th>Directory</th><th>Contents</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>website/</code></td><td>Static website prototype (HTML, CSS, JS)</td></tr>
+        <tr><td><code>docs/</code></td><td>Project blueprint, roadmap, security guidelines</td></tr>
+        <tr><td><code>docs/manuals/</code></td><td>Operations manuals (this document)</td></tr>
+        <tr><td><code>branding/</code></td><td>Logos, brand assets, color palette</td></tr>
+        <tr><td><code>assets/</code></td><td>Images, mockups, diagrams</td></tr>
+        <tr><td><code>prompts/</code></td><td>Version-controlled AI prompts</td></tr>
+        <tr><td><code>templates/</code></td><td>Reusable checklists, SOPs, forms</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="subsection">
+    <div class="subsection-title">Commit Standards</div>
+    <p>Every commit should follow this format:</p>
+    <p style="font-family: var(--font-mono); background: var(--gray-100); padding: 12px 16px; border-radius: 6px; font-size: 13px;">
+      v[VERSION]: [Brief description of what changed]
+    </p>
+    <p>Examples:</p>
+    <ul>
+      <li><code>v0.7.0: Add GBI Journey, Philosophy, Always Improving sections</code></li>
+      <li><code>v0.8.0: Premium hero redesign, Book a Consultation CTAs</code></li>
+      <li><code>v0.5.0: Add Client Success Center</code></li>
+    </ul>
+  </div>
+
+  <div class="postit">
+    <div class="postit-label">Reminder</div>
+    The repository is PRIVATE. It must remain private at all times. Never change visibility to public. Never commit API keys, passwords, or real client data. See the Security Guidelines (docs/SECURITY.md) for the complete policy.
+  </div>
+
+  <div class="checklist">
+    <div class="checklist-title">Pre-Commit Checklist</div>
+    <label><input type="checkbox"> Code reviewed for obvious errors</label>
+    <label><input type="checkbox"> No API keys, passwords, or credentials included</label>
+    <label><input type="checkbox"> No real client data included</label>
+    <label><input type="checkbox"> CHANGELOG.md updated</label>
+    <label><input type="checkbox"> Commit message follows versioning format</label>
+    <label><input type="checkbox"> Files tested locally before commit</label>
+  </label>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════ -->
+<!-- SECTION 8: VS CODE WORKFLOW -->
+<!-- ══════════════════════════════════════════════════════════════ -->
+<div class="manual-section" id="s8">
+  <div class="section-number">Section 08</div>
+  <div class="section-title">VS Code Workflow</div>
+
+  <div class="subsection">
+    <div class="subsection-title">Role of VS Code</div>
+    <p>VS Code is GBI's local code editor for reviewing, editing, and testing files before committing them to GitHub. While Claude generates the bulk of the code, VS Code is used for targeted edits, local preview, and Git operations.</p>
+  </div>
+
+  <div class="subsection">
+    <div class="subsection-title">Recommended Extensions</div>
+    <table class="manual-table">
+      <thead>
+        <tr><th>Extension</th><th>Purpose</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Live Server</td><td>Local web server for previewing HTML files</td></tr>
+        <tr><td>Prettier</td><td>Code formatting</td></tr>
+        <tr><td>GitLens</td><td>Git history and blame annotations</td></tr>
+        <tr><td>HTML CSS Support</td><td>Autocomplete for HTML and CSS</td></tr>
+        <tr><td>Path Intellisense</td><td>File path autocomplete</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="subsection">
+    <div class="subsection-title">Standard Workflow</div>
+    <div class="procedure">
+      <div class="procedure-step">
+        <div>
+          <h4>Pull Latest Changes</h4>
+          <p>Always pull the latest version from GitHub before making local edits: <code>git pull origin main</code></p>
+        </div>
+      </div>
+      <div class="procedure-step">
+        <div>
+          <h4>Open Project Folder</h4>
+          <p>Open the entire repository folder in VS Code (not individual files) so you have full context.</p>
+        </div>
+      </div>
+      <div class="procedure-step">
+        <div>
+          <h4>Make Edits</h4>
+          <p>Edit files as needed. Use Live Server to preview changes in real time.</p>
+        </div>
+      </div>
+      <div class="procedure-step">
+        <div>
+          <h4>Stage, Commit, Push</h4>
+          <p><code>git add .</code> → <code>git commit -m "description"</code> → <code>git push origin main</code></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="postit">
+    <div class="postit-label">Tip</div>
+    Use VS Code's built-in terminal for Git commands. It keeps everything in one window and reduces context-switching. The keyboard shortcut is Ctrl + ` (backtick).
+  </div>
+
+  <div class="screenshot">
+    <div class="screenshot-icon">🖼</div>
+    <div class="screenshot-label">Screenshot Placeholder</div>
+    <div class="screenshot-desc">VS Code with GBI project open — file tree, editor, and integrated terminal</div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════ -->
+<!-- SECTION 9: DOMAIN & HOSTING -->
+<!-- ══════════════════════════════════════════════════════════════ -->
+<div class="manual-section" id="s9">
+  <div class="section-number">Section 09</div>
+  <div class="section-title">Domain & Hosting</div>
+
+  <div class="subsection">
+    <div class="subsection-title">Domain Management</div>
+    <p>Domain names are a critical business asset. GBI manages domains for its own properties and may assist clients with domain registration and DNS configuration.</p>
+    <ul>
+      <li><strong>Primary domain:</strong> gbipartnersllc.com</li>
+      <li><strong>Registrar:</strong> [To be documented]</li>
+      <li><strong>DNS provider:</strong> [To be documented]</li>
+    </ul>
+  </div>
+
+  <div class="checklist">
+    <div class="checklist-title">Domain Setup Checklist</div>
+    <label><input type="checkbox"> Domain registered with auto-renewal enabled</label>
+    <label><input type="checkbox"> WHOIS privacy protection enabled</label>
+    <label><input type="checkbox"> DNS records configured (A, CNAME, MX, TXT)</label>
+    <label><input type="checkbox"> SSL certificate installed and verified</label>
+    <label><input type="checkbox"> www and non-www redirects configured</label>
+    <label><input type="checkbox"> Email delivery verified (SPF, DKIM, DMARC)</label>
+    <label><input type="checkbox"> Google Search Console verified</label>
+    <label><input type="checkbox"> Google Business Profile linked</label>
+  </div>
+
+  <div class="postit">
+    <div class="postit-label">Reminder</div>
+    Set calendar reminders for domain renewals at least 60 days before expiration. Losing a domain name is one of the most preventable and most damaging mistakes a business can make.
+  </div>
+
+  <div class="callout callout-gold">
+    <div class="callout-title">Future Enhancement</div>
+    Evaluate hosting platforms (Vercel, Netlify, Cloudflare Pages) for the GBI website and client projects. Document the selection criteria and decision in this section.
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════ -->
+<!-- SECTION 10: GOOGLE WORKSPACE -->
+<!-- ══════════════════════════════════════════════════════════════ -->
+<div class="manual-section" id="s10">
+  <div class="section-number">Section 10</div>
+  <div class="section-title">Google Workspace</div>
+
+  <div class="subsection">
+    <div class="subsection-title">Overview</div>
+    <p>Google Workspace is GBI's primary productivity and collaboration platform. It provides email, file storage, document creation, calendar management, and form building under the GBI Partners domain.</p>
+  </div>
+
+  <div class="subsection">
+    <div class="subsection-title">Google Drive Organization</div>
+    <p>GBI maintains a standardized folder structure in Google Drive:</p>
+    <ul>
+      <li><strong>GBI Internal/</strong> — company operations, SOPs, training materials</li>
+      <li><strong>Clients/</strong> — one folder per client, using the standard client folder template</li>
+      <li><strong>Templates/</strong> — reusable documents, checklists, proposals</li>
+      <li><strong>Marketing/</strong> — brand assets, social media, website content</li>
+      <li><strong>Financial/</strong> — internal financial records (restricted access)</li>
+    </ul>
+  </div>
+
+  <div class="subsection">
+    <div class="subsection-title">Standard Client Folder Structure</div>
+    <p style="font-family: var(--font-mono); background: var(--gray-100); padding: 16px; border-radius: 6px; font-size: 13px; line-height: 2;">
+      [Client Name]/<br>
+      ├── 01 - Engagement/<br>
+      ├── 02 - Intake & Documents/<br>
+      ├── 03 - Financials/<br>
+      ├── 04 - Website/<br>
+      ├── 05 - Automation/<br>
+      ├── 06 - Reports & Deliverables/<br>
+      └── 07 - Communication/
+    </p>
+  </div>
+
+  <div class="postit">
+    <div class="postit-label">Best Practice</div>
+    Create the client folder structure BEFORE the first client meeting. Use the Google Drive template folder and copy it for each new engagement. Consistent organization from day one prevents the chaos that derails projects later.
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════ -->
+<!-- SECTION 11: FORMS & CLIENT INTAKE -->
+<!-- ══════════════════════════════════════════════════════════════ -->
+<div class="manual-section" id="s11">
+  <div class="section-number">Section 11</div>
+  <div class="section-title">Forms & Client Intake</div>
+
+  <div class="subsection">
+    <div class="subsection-title">Intake Philosophy</div>
+    <p>Client intake should be <strong>easy to start, thorough to complete</strong>. The initial contact form on the website is intentionally brief — Name, Company, Email, Phone, and a short message. Deeper information gathering happens during the structured intake process after the consultation is booked.</p>
+  </div>
+
+  <div class="subsection">
+    <div class="subsection-title">Form Types</div>
+    <table class="manual-table">
+      <thead>
+        <tr><th>Form</th><th>Platform</th><th>Purpose</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Website Contact Form</td><td>Website (HTML)</td><td>Initial inquiry — brief fields</td></tr>
+        <tr><td>New Client Intake</td><td>Google Forms</td><td>Detailed business information after consultation</td></tr>
+        <tr><td>Website Project Brief</td><td>Google Forms</td><td>Requirements for website development projects</td></tr>
+        <tr><td>Monthly Document Submission</td><td>GBI Gateway (future)</td><td>Recurring document collection from bookkeeping clients</td></tr>
+        <tr><td>Project Readiness Assessment</td><td>Website (interactive)</td><td>Self-service readiness check on the Client Success page</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout callout-tip">
+    <div class="callout-title">Best Practice</div>
+    Never ask for information you don't need yet. The website contact form exists to start a conversation, not to qualify a lead. Ask the harder questions during the consultation when you can provide context for why the information matters.
+  </div>
+
+  <div class="postit">
+    <div class="postit-label">Lesson Learned</div>
+    Long intake forms scare people away. GBI's website form was intentionally designed with just 6 fields + optional checkboxes. Conversion improved when we removed complexity. Let the Client Success Center handle the deeper educational content.
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════ -->
+<!-- SECTION 12: CLIENT PORTAL -->
+<!-- ══════════════════════════════════════════════════════════════ -->
+<div class="manual-section" id="s12">
+  <div class="section-number">Section 12</div>
+  <div class="section-title">Client Portal</div>
+
+  <div class="subsection">
+    <div class="subsection-title">Vision</div>
+    <p>The Client Portal is a secure, authenticated space within the GBI Gateway where clients can upload documents, view project status, access reports, communicate with the GBI team, and manage their engagement.</p>
+    <p><strong>Current Status:</strong> Coming Soon. The Client Portal is in the design phase.</p>
+  </div>
+
+  <div class="subsection">
+    <div class="subsection-title">Planned Capabilities</div>
+    <ul>
+      <li>Upload requested documents (bank statements, invoices, receipts)</li>
+      <li>Complete intake and onboarding forms</li>
+      <li>View outstanding requests and deadlines</li>
+      <li>Access project information and milestones</li>
+      <li>Secure messaging with the GBI team</li>
+      <li>Schedule meetings and consultations</li>
+      <li>Download completed reports and deliverables</li>
+    </ul>
+  </div>
+
+  <div class="callout callout-gold">
+    <div class="callout-title">Future Enhancement</div>
+    Evaluate portal platforms (custom-built, Copilot Portal, Clinked, SuiteDash) for the Client Portal. The solution must support secure file upload, messaging, and integration with GBI's existing tools.
+  </div>
+
+  <div class="screenshot">
+    <div class="screenshot-icon">🖼</div>
+    <div class="screenshot-label">Screenshot Placeholder</div>
+    <div class="screenshot-desc">Client Portal — wireframe or mockup of the dashboard view</div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════ -->
+<!-- SECTION 13: VENDOR PORTAL -->
+<!-- ══════════════════════════════════════════════════════════════ -->
+<div class="manual-section" id="s13">
+  <div class="section-number">Section 13</div>
+  <div class="section-title">Vendor Portal</div>
+
+  <div class="subsection">
+    <div class="subsection-title">Vision</div>
+    <p>The Vendor Portal provides a secure space for vendors to submit invoices, W-9s, statements, and other documents required for GBI clients' accounts payable and vendor management processes.</p>
+    <p><strong>Current Status:</strong> Coming Soon.</p>
+  </div>
+
+  <div class="subsection">
+    <div class="subsection-title">Planned Capabilities</div>
+    <ul>
+      <li>Invoice submission</li>
+      <li>W-9 and tax document uploads</li>
+      <li>Statement uploads</li>
+      <li>Vendor onboarding forms</li>
+      <li>Secure document exchange</li>
+      <li>Payment status visibility (future)</li>
+    </ul>
+  </div>
+
+  <div class="postit">
+    <div class="postit-label">Tip</div>
+    Start simple. The first version of the Vendor Portal might be nothing more than a secure upload form with automated email notifications to the GBI team. Don't over-engineer the first iteration — validate the workflow before building the full platform.
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════ -->
+<!-- SECTION 14: CUSTOMER PORTAL -->
+<!-- ══════════════════════════════════════════════════════════════ -->
+<div class="manual-section" id="s14">
+  <div class="section-number">Section 14</div>
+  <div class="section-title">Customer Portal</div>
+
+  <div class="subsection">
+    <div class="subsection-title">Vision</div>
+    <p>The Customer Portal is built for GBI clients' end customers. It powers customer-facing features like online ordering, customer accounts, loyalty programs, and pickup scheduling — all integrated with the client's business operations.</p>
+    <p><strong>Current Status:</strong> Available for businesses implementing online ordering systems.</p>
+  </div>
+
+  <div class="subsection">
+    <div class="subsection-title">Capabilities</div>
+    <ul>
+      <li>Online ordering and menu browsing</li>
+      <li>Customer account creation and management</li>
+      <li>Loyalty rewards and points tracking</li>
+      <li>QR code ordering (in-store)</li>
+      <li>Pickup scheduling and order tracking</li>
+      <li>Order history and reordering</li>
+    </ul>
+  </div>
+
+  <div class="callout callout-info">
+    <div class="callout-title">Important Distinction</div>
+    <strong>Client Portal</strong> = GBI's clients (the business owners GBI serves).<br>
+    <strong>Customer Portal</strong> = the business owner's customers (the people who buy from GBI's clients).<br>
+    <strong>Vendor Portal</strong> = the business owner's vendors (suppliers and service providers).<br>
+    Keep this terminology consistent in all documentation and conversations.
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════ -->
+<!-- SECTION 15: GBI GATEWAY -->
+<!-- ══════════════════════════════════════════════════════════════ -->
+<div class="manual-section" id="s15">
+  <div class="section-number">Section 15</div>
+  <div class="section-title">GBI Gateway</div>
+
+  <div class="subsection">
+    <div class="subsection-title">What Is the GBI Gateway?</div>
+    <p>The GBI Gateway is the <strong>secure business operating platform</strong> that connects all of GBI's digital services into one unified experience. It is where clients, vendors, and customers interact with the business systems GBI builds.</p>
+    <p>The GBI Gateway is not a single application — it is the umbrella that ties together the Client Portal, Vendor Portal, Customer Portal, Document Center, Scheduling Center, Financial Dashboard, AI & Automation tools, and future GBI Apps.</p>
+  </div>
+
+  <div class="subsection">
+    <div class="subsection-title">Gateway Modules</div>
+    <table class="manual-table">
+      <thead>
+        <tr><th>Module</th><th>Status</th><th>Description</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Client Portal</td><td>Coming Soon</td><td>Secure client access to documents, projects, and messaging</td></tr>
+        <tr><td>Vendor Portal</td><td>Coming Soon</td><td>Vendor invoice submission and document exchange</td></tr>
+        <tr><td>Customer Portal</td><td>Available</td><td>Online ordering, loyalty, scheduling for client businesses</td></tr>
+        <tr><td>Document Center</td><td>Coming Soon</td><td>Secure upload, download, and file sharing</td></tr>
+        <tr><td>Scheduling Center</td><td>Coming Soon</td><td>Online appointment booking</td></tr>
+        <tr><td>Financial Dashboard</td><td>Future</td><td>KPI reporting, cash flow, financial statements</td></tr>
+        <tr><td>AI & Automation</td><td>Future</td><td>AI assistants, automated workflows, smart routing</td></tr>
+        <tr><td>GBI Apps</td><td>Future Roadmap</td><td>Dedicated mobile applications</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="postit">
+    <div class="postit-label">Vision</div>
+    The GBI Gateway grows with each client's business. It starts with a website and document intake. Then it adds online ordering, vendor management, and financial dashboards. Eventually it becomes the complete operating platform for the business — and GBI is the trusted partner managing it all.
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════ -->
+<!-- SECTION 16: GBI INTRANET -->
+<!-- ══════════════════════════════════════════════════════════════ -->
+<div class="manual-section" id="s16">
+  <div class="section-number">Section 16</div>
+  <div class="section-title">GBI Intranet</div>
+
+  <div class="subsection">
+    <div class="subsection-title">Vision</div>
+    <p>The GBI Intranet is the internal platform that powers GBI's own operations. It will house training materials, SOPs, the operations manual (this document), knowledge base articles, internal tools, and team resources.</p>
+    <p><strong>Current Status:</strong> Planned. This operations manual is the first artifact that will eventually live on the intranet.</p>
+  </div>
+
+  <div class="subsection">
+    <div class="subsection-title">Planned Capabilities</div>
+    <ul>
+      <li>Searchable knowledge base</li>
+      <li>Operations manuals (including this one)</li>
+      <li>Standard operating procedures (SOPs)</li>
+      <li>Training modules and onboarding guides</li>
+      <li>Template library (checklists, forms, proposals)</li>
+      <li>Prompt library (version-controlled AI prompts)</li>
+      <li>Internal project dashboards</li>
+      <li>Team directory and role documentation</li>
+    </ul>
+  </div>
+
+  <div class="callout callout-gold">
+    <div class="callout-title">Future Enhancement</div>
+    The GBI Intranet could be built as a static site (similar to the public website), a wiki (Notion, Confluence), or a custom application. The right answer depends on team size, update frequency, and technical capability at the time of implementation.
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════ -->
+<!-- SECTION 17: PROMPT LIBRARY -->
+<!-- ══════════════════════════════════════════════════════════════ -->
+<div class="manual-section" id="s17">
+  <div class="section-number">Section 17</div>
+  <div class="section-title">Prompt Library</div>
+
+  <div class="subsection">
+    <div class="subsection-title">What Is the Prompt Library?</div>
+    <p>The Prompt Library is GBI's collection of version-controlled AI prompts used across development, operations, and marketing. Prompts are stored in the <code>prompts/</code> directory of the GitHub repository and treated as product artifacts.</p>
+  </div>
+
+  <div class="subsection">
+    <div class="subsection-title">Prompt Categories</div>
+    <ul>
+      <li><strong>Development Prompts</strong> — website generation, code scaffolding, documentation</li>
+      <li><strong>Operations Prompts</strong> — document processing, data extraction, workflow automation</li>
+      <li><strong>Marketing Prompts</strong> — website copy, social media, email campaigns</li>
+      <li><strong>Client Prompts</strong> — proposals, reports, presentations</li>
+    </ul>
+  </div>
+
+  <div class="subsection">
+    <div class="subsection-title">Prompt File Format</div>
+    <p>Every prompt file should include this metadata header:</p>
+    <div style="font-family: var(--font-mono); background: var(--gray-100); padding: 16px; border-radius: 6px; font-size: 13px; line-height: 1.8;">
+      # [Prompt Title]<br><br>
+      - Model: Claude Sonnet 4.6<br>
+      - Version: 1.0<br>
+      - Purpose: [One-line description]<br>
+      - Last Used: [Date]<br>
+      - Status: Active / Archived
+    </div>
+  </div>
+
+  <div class="postit">
+    <div class="postit-label">Lesson Learned</div>
+    A great prompt is worth more than a great developer. The GBI website was built almost entirely through well-crafted prompts. When you invest time writing clear, specific, context-rich prompts, the AI does the heavy lifting. Save every prompt that produces good results.
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════ -->
+<!-- SECTION 18: AI KNOWLEDGE BASE -->
+<!-- ══════════════════════════════════════════════════════════════ -->
+<div class="manual-section" id="s18">
+  <div class="section-number">Section 18</div>
+  <div class="section-title">AI Knowledge Base</div>
+
+  <div class="subsection">
+    <div class="subsection-title">Vision</div>
+    <p>The AI Knowledge Base is GBI's structured repository of business knowledge, client patterns, implementation learnings, and domain expertise that can be used to improve AI-assisted workflows over time.</p>
+    <p>As GBI completes more client engagements, patterns emerge: common business challenges, effective solutions, typical timelines, and predictable pitfalls. Capturing this knowledge in a structured format allows GBI to train AI assistants, improve prompt quality, and deliver faster, more consistent results.</p>
+  </div>
+
+  <div class="subsection">
+    <div class="subsection-title">Knowledge Categories</div>
+    <ul>
+      <li><strong>Industry patterns</strong> — common needs by industry (restaurants, retail, professional services)</li>
+      <li><strong>Implementation playbooks</strong> — step-by-step guides for recurring project types</li>
+      <li><strong>Solution templates</strong> — reusable architectures for common business problems</li>
+      <li><strong>Lessons learned</strong> — documented insights from completed projects</li>
+      <li><strong>FAQ responses</strong> — vetted answers to common client questions</li>
+    </ul>
+  </div>
+
+  <div class="callout callout-tip">
+    <div class="callout-title">Best Practice</div>
+    After every client engagement, conduct a brief internal review: What worked? What didn't? What would we do differently? Document the answers and add them to the knowledge base. This is how GBI compounds its expertise over time.
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════ -->
+<!-- SECTION 19: CLIENT SUCCESS CENTER -->
+<!-- ══════════════════════════════════════════════════════════════ -->
+<div class="manual-section" id="s19">
+  <div class="section-number">Section 19</div>
+  <div class="section-title">Client Success Center</div>
+
+  <div class="subsection">
+    <div class="subsection-title">Purpose</div>
+    <p>The Client Success Center is a public-facing section of the GBI website that educates prospective and current clients about how GBI works. It establishes expectations, reduces project delays, and differentiates GBI from traditional accounting and web design firms.</p>
+  </div>
+
+  <div class="subsection">
+    <div class="subsection-title">Components</div>
+    <ul>
+      <li><strong>How We Partner</strong> — GBI responsibilities and client responsibilities</li>
+      <li><strong>Project Requirements</strong> — service-specific checklists (website, online ordering, bookkeeping, etc.)</li>
+      <li><strong>Download Center</strong> — downloadable guides and checklists</li>
+      <li><strong>FAQ</strong> — answers to common questions about timelines, process, and expectations</li>
+      <li><strong>Readiness Assessment</strong> — interactive checklist for project readiness</li>
+    </ul>
+  </div>
+
+  <div class="callout callout-info">
+    <div class="callout-title">Relationship to GBI Gateway</div>
+    <strong>Client Success Center</strong> = how we work together (onboarding, implementation, expectations).<br>
+    <strong>GBI Gateway</strong> = where clients interact with the systems we build (ongoing operations).<br>
+    The Client Success Center guides clients INTO the GBI ecosystem. The Gateway is WHERE they operate once they're in.
+  </div>
+
+  <div class="postit">
+    <div class="postit-label">Tip</div>
+    When a prospect asks "What do you need from me to get started?" — send them to the Client Success Center. It answers the question better than any email ever could, and it positions GBI as organized, professional, and prepared.
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════ -->
+<!-- SECTION 20: WEBSITE TESTING -->
+<!-- ══════════════════════════════════════════════════════════════ -->
+<div class="manual-section" id="s20">
+  <div class="section-number">Section 20</div>
+  <div class="section-title">Website Testing</div>
+
+  <div class="subsection">
+    <div class="subsection-title">Testing Standards</div>
+    <p>Every website, page, or feature must be tested before deployment. Testing is not optional and is not something that happens "if there's time." It is a required step in the development workflow.</p>
+  </div>
+
+  <div class="checklist">
+    <div class="checklist-title">Website Testing Checklist</div>
+    <label><input type="checkbox"> All pages load without errors</label>
+    <label><input type="checkbox"> Navigation links work correctly</label>
+    <label><input type="checkbox"> Anchor scroll links land at correct sections</label>
+    <label><input type="checkbox"> All buttons have correct labels and destinations</label>
+    <label><input type="checkbox"> Contact form validates required fields</label>
+    <label><input type="checkbox"> Contact form submission works (or displays confirmation)</label>
+    <label><input type="checkbox"> Images load correctly and are optimized</label>
+    <label><input type="checkbox"> Logo displays at correct size in nav, hero, and footer</label>
+    <label><input type="checkbox"> Responsive: tested at 375px (mobile)</label>
+    <label><input type="checkbox"> Responsive: tested at 768px (tablet)</label>
+    <label><input type="checkbox"> Responsive: tested at 1280px+ (desktop)</label>
+    <label><input type="checkbox"> Mobile navigation opens and closes correctly</label>
+    <label><input type="checkbox"> Accordion sections open and close correctly</label>
+    <label><input type="checkbox"> Scroll animations trigger as expected</label>
+    <label><input type="checkbox"> Favicon displays correctly</label>
+    <label><input type="checkbox"> Page title and meta description are correct</label>
+    <label><input type="checkbox"> No console errors in browser developer tools</label>
+    <label><input type="checkbox"> Tested in Chrome</label>
+    <label><input type="checkbox"> Tested in Safari</label>
+    <label><input type="checkbox"> Tested in Firefox</label>
+    <label><input type="checkbox"> Print layout is acceptable (if applicable)</label>
+  </div>
+
+  <div class="postit">
+    <div class="postit-label">Reminder</div>
+    Always test on an actual phone, not just a resized browser window. The experience is different — touch targets, scrolling behavior, and keyboard interactions all behave differently on real devices.
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════ -->
+<!-- SECTION 21: DEPLOYMENT -->
+<!-- ══════════════════════════════════════════════════════════════ -->
+<div class="manual-section" id="s21">
+  <div class="section-number">Section 21</div>
+  <div class="section-title">Deployment</div>
+
+  <div class="subsection">
+    <div class="subsection-title">Deployment Process</div>
+    <p>Deployment is the process of moving a tested, approved website from the development environment to a production server where it is accessible to the public.</p>
+  </div>
+
+  <div class="checklist">
+    <div class="checklist-title">Pre-Deployment Checklist</div>
+    <label><input type="checkbox"> All testing complete (Section 20 checklist passed)</label>
+    <label><input type="checkbox"> Client has reviewed and approved the final version</label>
+    <label><input type="checkbox"> Domain DNS configured correctly</label>
+    <label><input type="checkbox"> SSL certificate installed and verified (HTTPS)</label>
+    <label><input type="checkbox"> All placeholder content replaced with real content</label>
+    <label><input type="checkbox"> All placeholder images replaced with real images</label>
+    <label><input type="checkbox"> Contact form connected to submission handler</label>
+    <label><input type="checkbox"> Analytics tracking installed (if applicable)</label>
+    <label><input type="checkbox"> robots.txt configured</label>
+    <label><input type="checkbox"> sitemap.xml generated</label>
+    <label><input type="checkbox"> Backup of previous site version saved</label>
+    <label><input type="checkbox"> CHANGELOG.md updated with deployment version</label>
+  </div>
+
+  <div class="checklist">
+    <div class="checklist-title">Post-Deployment Verification</div>
+    <label><input type="checkbox"> Site loads correctly on production URL</label>
+    <label><input type="checkbox"> HTTPS redirect working</label>
+    <label><input type="checkbox"> All pages accessible</label>
+    <label><input type="checkbox"> Contact form submits successfully</label>
+    <label><input type="checkbox"> Google Search Console showing no errors</label>
+    <label><input type="checkbox"> Client notified of successful deployment</label>
+  </div>
+
+  <div class="callout callout-warning">
+    <div class="callout-title">Common Mistake</div>
+    Deploying on a Friday afternoon. If something goes wrong, you may not discover it until Monday — and neither will your client. Deploy early in the week when you have time to monitor and fix issues.
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════ -->
+<!-- SECTION 22: SUPPORT -->
+<!-- ══════════════════════════════════════════════════════════════ -->
+<div class="manual-section" id="s22">
+  <div class="section-number">Section 22</div>
+  <div class="section-title">Support</div>
+
+  <div class="subsection">
+    <div class="subsection-title">Support Philosophy</div>
+    <p>GBI does not disappear after deployment. Ongoing support is a core part of the client relationship and a key differentiator from commodity web development providers.</p>
+    <p>Support requests should be handled promptly, documented thoroughly, and used as inputs for continuous improvement (Section 23).</p>
+  </div>
+
+  <div class="subsection">
+    <div class="subsection-title">Support Tiers</div>
+    <table class="manual-table">
+      <thead>
+        <tr><th>Tier</th><th>Response Time</th><th>Examples</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Urgent</td><td>Same business day</td><td>Site down, security issue, broken payment processing</td></tr>
+        <tr><td>Standard</td><td>1 business day</td><td>Content updates, minor fixes, feature questions</td></tr>
+        <tr><td>Enhancement</td><td>Scheduled</td><td>New features, redesigns, integrations</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="subsection">
+    <div class="subsection-title">Support Request Handling</div>
+    <div class="procedure">
+      <div class="procedure-step">
+        <div>
+          <h4>Receive & Acknowledge</h4>
+          <p>Acknowledge the request within the response time for its tier. Let the client know it's been received and when they can expect a resolution.</p>
+        </div>
+      </div>
+      <div class="procedure-step">
+        <div>
+          <h4>Diagnose</h4>
+          <p>Identify the root cause. Is it a bug, a content change, a hosting issue, or a feature request?</p>
+        </div>
+      </div>
+      <div class="procedure-step">
+        <div>
+          <h4>Resolve</h4>
+          <p>Make the fix, test it, and deploy. Follow the standard commit and deployment process.</p>
+        </div>
+      </div>
+      <div class="procedure-step">
+        <div>
+          <h4>Document</h4>
+          <p>Log the issue, root cause, and resolution. Add to the knowledge base if it's a new pattern.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="postit">
+    <div class="postit-label">Lesson Learned</div>
+    The most common support request is a content update that the client could make themselves — if they had training. Invest in client training during handoff. It reduces support volume AND makes the client feel more in control of their business.
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════ -->
+<!-- SECTION 23: CONTINUOUS IMPROVEMENT -->
+<!-- ══════════════════════════════════════════════════════════════ -->
+<div class="manual-section" id="s23">
+  <div class="section-number">Section 23</div>
+  <div class="section-title">Continuous Improvement</div>
+
+  <div class="subsection">
+    <div class="subsection-title">The GBI Improvement Cycle</div>
+    <p>Every client engagement, every support request, and every internal project is an opportunity to improve GBI's processes, templates, tools, and knowledge. Continuous improvement is not a department or a project — it is a discipline that runs through everything we do.</p>
+  </div>
+
+  <div class="subsection">
+    <div class="subsection-title">How to Capture Improvements</div>
+    <div class="procedure">
+      <div class="procedure-step">
+        <div>
+          <h4>Identify</h4>
+          <p>Notice something that could be better. A step that's always confusing. A question clients always ask. A mistake that keeps happening.</p>
+        </div>
+      </div>
+      <div class="procedure-step">
+        <div>
+          <h4>Document</h4>
+          <p>Write it down immediately. Add a Post-It Note to this manual. Create a note in the knowledge base. File an issue in GitHub.</p>
+        </div>
+      </div>
+      <div class="procedure-step">
+        <div>
+          <h4>Implement</h4>
+          <p>Make the change. Update the template. Revise the checklist. Improve the prompt. Fix the process.</p>
+        </div>
+      </div>
+      <div class="procedure-step">
+        <div>
+          <h4>Share</h4>
+          <p>Make sure the improvement is visible to everyone who needs it. Update this manual. Notify the team. Commit to the repository.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="postit">
+    <div class="postit-label">GBI Philosophy</div>
+    We build business systems that continue creating value long after implementation. That applies to our clients' businesses — and it applies to GBI itself. Every project should leave GBI better than it found us.
+  </div>
+
+  <div class="subsection">
+    <div class="subsection-title">Areas for Ongoing Improvement</div>
+    <ul>
+      <li>Client onboarding process and checklists</li>
+      <li>AI prompt quality and prompt library</li>
+      <li>Website development templates and starter kits</li>
+      <li>Documentation quality and completeness</li>
+      <li>Client communication templates and response times</li>
+      <li>Internal tooling and automation</li>
+      <li>Training materials for new team members</li>
+      <li>This manual — add to it with every lesson learned</li>
+    </ul>
+  </div>
+
+  <div class="callout callout-tip">
+    <div class="callout-title">Best Practice</div>
+    Schedule a quarterly review of this operations manual. Read through each section and ask: "Is this still accurate? Is there something new we've learned? Is there a better way?" Then make the updates and commit.
+  </div>
+
+  <div class="callout callout-info">
+    <div class="callout-title">Final Note</div>
+    This manual is Version 1.0. It will grow. It will change. It will get better with every project, every client, and every lesson. The fact that it exists at all puts GBI ahead of most firms its size. Keep building on this foundation.
+  </div>
+</div>
+
+</div><!-- /manual-body -->
+
+<!-- ═══ VERSION BAR ═══ -->
+<div class="version-bar">
+  <span>GBI Operations Manual — Volume 1 — v1.0</span>
+  <span>GBI Partners LLC — Internal Use Only — Confidential</span>
+</div>
+
+</div><!-- /manual -->
+
+</body>
+</html>
