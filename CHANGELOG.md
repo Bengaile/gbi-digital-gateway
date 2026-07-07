@@ -4,6 +4,35 @@ All notable changes to the GBI Digital Gateway project will be documented in thi
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.6.0] - 2025-07-07
+
+### Added
+
+- **GBI Gateway** — new primary section replacing the old "Digital Gateway" / platform placeholders.
+  - Eight interactive feature cards: Client Portal, Vendor Portal, Customer Portal, Document Center, Scheduling Center, Financial Dashboard, AI & Business Automation, GBI Apps.
+  - Each card includes icon, description, feature list, and status badge (Coming Soon, Available, Future Enhancement, Future Roadmap).
+  - Cards use gradient icon backgrounds and lift-on-hover interaction.
+- **Vision section** ("One Platform. One Business.") on dark background explaining GBI's long-term platform vision.
+- **Cross-link section** bridging GBI Gateway to Client Success Center with CTA to visit Client Success.
+- "GBI Gateway" added as primary navigation item.
+- Footer expanded to 5 columns: brand, Services, GBI Gateway, Client Success, Connect.
+- CSS for `.gw-grid`, `.gw-card`, `.gw-card-icon`, `.gw-status` badges, `.gw-vision-text`, `.gw-bridge-card` with full responsive breakpoints.
+- Gateway cards added to scroll fade-in animations.
+
+### Changed
+
+- Renamed all references from "Digital Gateway" and "GBI Digital Gateway" to **GBI Gateway** throughout the website (navigation, about section, footer, CTA sections).
+- Navigation reordered: Services, Client Success, GBI Gateway, About, Contact.
+- Footer grid expanded from 4 to 5 columns.
+
+### Notes
+
+- Client Success Center is fully preserved and unchanged.
+- Client Success explains **how GBI works with clients** (onboarding/implementation).
+- GBI Gateway is **where clients interact with the systems GBI builds** (operational platform).
+- Both sections coexist and cross-link to each other.
+- No real client data or credentials included.
+
 ## [0.5.0] - 2025-07-07
 
 ### Added

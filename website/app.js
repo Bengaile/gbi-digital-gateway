@@ -99,7 +99,8 @@
     ".card, .solution-card, .portfolio-card, .platform-card, " +
     ".start-step, .trust-stat, .contact-form-wrap, .contact-info, " +
     ".section-header, .split-content, .split-visual, " +
-    ".partner-card, .download-card, .accordion, .readiness-wrap, .cs-philosophy"
+    ".partner-card, .download-card, .accordion, .readiness-wrap, .cs-philosophy, " +
+    ".gw-card, .gw-vision-text, .gw-bridge-card"
   );
   fadeTargets.forEach(function (el) {
     el.classList.add("fade-in");
