@@ -1,0 +1,1076 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GBI Operations Manual — Website Development & Digital Business Systems</title>
+<style>
+:root {
+  --green: #19573D; --green-dark: #0E3F2E; --green-light: #E8F3ED;
+  --green-mid: #C4DFD1; --gold: #C5993E; --gold-dark: #A87D28;
+  --gold-light: #FDF6E0; --charcoal: #1C1C28; --gray-800: #2A2A3C;
+  --gray-600: #5A5A70; --gray-400: #9E9EB0; --gray-200: #DDDDE5;
+  --gray-100: #F0F1F4; --gray-50: #F7F8FA; --white: #FFFFFF;
+  --postit: #FFF9C4; --postit-border: #F0E68C;
+  --blue-light: #EBF4FF; --blue: #3B82F6;
+  --red-light: #FEF2F2; --red: #DC2626;
+  --font: Georgia, 'Times New Roman', serif;
+  --sans: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+  --mono: 'Consolas', 'Monaco', monospace;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);color:var(--charcoal);background:var(--gray-100);line-height:1.7;font-size:15px;-webkit-font-smoothing:antialiased}
+a{color:var(--green)}
+@media print{body{background:#fff;font-size:11pt}.m-nav,.cover-actions{display:none!important}.ms{break-inside:avoid;page-break-inside:avoid}.postit{break-inside:avoid}}
+
+.m{max-width:920px;margin:0 auto;background:var(--white);box-shadow:0 0 80px rgba(0,0,0,0.05)}
+
+/* ═══ Cover ═══ */
+.cover{background:linear-gradient(155deg,var(--green) 0%,var(--green-dark) 100%);padding:80px 64px;color:#fff;text-align:center;position:relative;overflow:hidden}
+.cover::after{content:"";position:absolute;top:-60%;right:-25%;width:90%;height:220%;border-radius:50%;background:rgba(255,255,255,0.02)}
+.cover-badge{display:inline-block;font-size:10px;font-weight:800;letter-spacing:4px;text-transform:uppercase;color:var(--gold);border:1.5px solid rgba(197,153,62,0.35);padding:5px 18px;border-radius:3px;margin-bottom:28px}
+.cover h1{font-family:var(--font);font-size:44px;font-weight:700;line-height:1.12;letter-spacing:-0.5px}
+.cover-vol{font-size:18px;color:rgba(255,255,255,0.65);font-family:var(--font);font-style:italic;margin-top:6px}
+.cover-rule{width:56px;height:3px;background:var(--gold);margin:28px auto;border-radius:2px}
+.cover-sub{font-size:15px;color:rgba(255,255,255,0.55);letter-spacing:0.4px}
+.cover-meta{font-size:12px;color:rgba(255,255,255,0.4);margin-top:28px;line-height:1.9}
+
+/* ═══ Nav ═══ */
+.m-nav{background:var(--gray-50);border-bottom:1px solid var(--gray-200);padding:16px 48px;position:sticky;top:0;z-index:10;max-height:52px;overflow:hidden;transition:max-height .4s ease}
+.m-nav.open{max-height:2000px}
+.nav-btn{display:flex;align-items:center;justify-content:space-between;cursor:pointer;border:none;background:none;width:100%;font-family:var(--sans);font-size:12px;font-weight:800;color:var(--green);text-transform:uppercase;letter-spacing:2px;padding:0}
+.nav-btn svg{transition:transform .3s}
+.m-nav.open .nav-btn svg{transform:rotate(180deg)}
+.toc{margin-top:16px;display:grid;grid-template-columns:1fr 1fr;gap:0 32px}
+.toc-group{margin-bottom:16px}
+.toc-group-title{font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:var(--green);padding:6px 0 4px;border-bottom:2px solid var(--green-light);margin-bottom:4px}
+.toc a{display:block;font-size:12.5px;color:var(--gray-600);text-decoration:none;padding:3px 0;transition:color .2s}
+.toc a:hover{color:var(--green)}
+.toc a span{color:var(--gold);font-weight:700;font-size:11px;margin-right:4px;font-family:var(--mono)}
+
+/* ═══ Body ═══ */
+.mb{padding:0 64px 64px}
+
+/* ═══ Sections ═══ */
+.ms{padding-top:48px;margin-bottom:16px;border-top:3px solid var(--green)}
+.ms:first-child{border-top:none}
+.sn{font-size:13px;font-weight:800;color:var(--gold);letter-spacing:2px;font-family:var(--mono);margin-bottom:4px}
+.st{font-family:var(--font);font-size:28px;font-weight:700;color:var(--green);line-height:1.2;margin-bottom:16px}
+.ss{margin-top:28px}
+.sst{font-size:17px;font-weight:700;color:var(--charcoal);border-bottom:2px solid var(--green-light);padding-bottom:7px;margin-bottom:12px}
+.ms p,.ms li{font-size:14.5px;line-height:1.75;color:var(--gray-600)}
+.ms p{margin-bottom:12px}
+.ms ul,.ms ol{margin:10px 0 14px 20px}
+.ms li{margin-bottom:5px}
+.ms strong{color:var(--charcoal)}
+
+/* ═══ Post-It ═══ */
+.postit{background:var(--postit);border:1px solid var(--postit-border);border-radius:2px;padding:16px 20px;margin:18px 0;font-size:13.5px;line-height:1.65;color:#5D5200;box-shadow:2px 3px 8px rgba(0,0,0,0.05);transform:rotate(-0.3deg);position:relative}
+.postit::before{content:"📌";position:absolute;top:-8px;left:12px;font-size:14px}
+.postit b{display:block;font-size:10px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:#8B7500;margin-bottom:4px}
+
+/* ═══ Callouts ═══ */
+.co{border-radius:6px;padding:16px 20px;margin:16px 0;font-size:13.5px;line-height:1.65}
+.co-t{font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;margin-bottom:4px}
+.co-tip{background:var(--green-light);border-left:4px solid var(--green);color:var(--green-dark)}.co-tip .co-t{color:var(--green)}
+.co-warn{background:var(--red-light);border-left:4px solid var(--red);color:#7F1D1D}.co-warn .co-t{color:var(--red)}
+.co-info{background:var(--blue-light);border-left:4px solid var(--blue);color:#1E3A5F}.co-info .co-t{color:var(--blue)}
+.co-gold{background:var(--gold-light);border-left:4px solid var(--gold);color:#5D4200}.co-gold .co-t{color:var(--gold-dark)}
+
+/* ═══ Checklist ═══ */
+.cl{background:var(--gray-50);border:1px solid var(--gray-200);border-radius:6px;padding:18px 22px;margin:14px 0}
+.cl-t{font-size:13px;font-weight:700;color:var(--charcoal);margin-bottom:10px}
+.cl-t::before{content:"☑";color:var(--green);margin-right:6px}
+.cl label{display:flex;align-items:flex-start;gap:8px;font-size:13.5px;color:var(--gray-600);padding:4px 0;cursor:pointer}
+.cl input{accent-color:var(--green);margin-top:3px;flex-shrink:0}
+
+/* ═══ Screenshot ═══ */
+.ss-ph{background:var(--gray-100);border:2px dashed var(--gray-200);border-radius:6px;padding:32px 20px;text-align:center;margin:16px 0;color:var(--gray-400);font-size:12px;font-weight:600;letter-spacing:0.5px;text-transform:uppercase}
+.ss-ph span{display:block;font-size:12px;font-weight:400;text-transform:none;margin-top:4px;color:var(--gray-400);letter-spacing:0}
+
+/* ═══ Procedure ═══ */
+.proc{counter-reset:st;margin:14px 0}
+.proc-s{display:flex;gap:14px;margin-bottom:14px;counter-increment:st}
+.proc-s::before{content:counter(st);flex-shrink:0;width:30px;height:30px;background:var(--green);color:#fff;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700}
+.proc-s h4{font-size:14px;font-weight:700;color:var(--charcoal);margin-bottom:3px}
+.proc-s p{font-size:13.5px;color:var(--gray-600);margin:0}
+
+/* ═══ Table ═══ */
+.tb{width:100%;border-collapse:collapse;margin:14px 0;font-size:13.5px}
+.tb th{background:var(--green);color:#fff;padding:9px 12px;text-align:left;font-size:11px;font-weight:700;letter-spacing:0.5px;text-transform:uppercase}
+.tb td{padding:9px 12px;border-bottom:1px solid var(--gray-200);color:var(--gray-600)}
+.tb tr:nth-child(even) td{background:var(--gray-50)}
+
+/* ═══ Code ═══ */
+.code{font-family:var(--mono);background:var(--gray-100);padding:14px 16px;border-radius:5px;font-size:12.5px;line-height:1.9;margin:12px 0;overflow-x:auto}
+code{font-family:var(--mono);background:var(--gray-100);padding:2px 5px;border-radius:3px;font-size:13px}
+
+/* ═══ Footer ═══ */
+.vb{background:var(--gray-50);border-top:1px solid var(--gray-200);padding:20px 48px;font-size:11px;color:var(--gray-400);display:flex;justify-content:space-between}
+
+@media(max-width:700px){.cover{padding:40px 24px}.cover h1{font-size:28px}.mb{padding:0 20px 32px}.m-nav{padding:12px 20px}.toc{grid-template-columns:1fr}.vb{padding:16px 20px;flex-direction:column;gap:4px}}
+</style>
+</head>
+<body>
+<div class="m">
+
+<!-- ═══════ COVER ═══════ -->
+<div class="cover">
+  <div class="cover-badge">Internal Document — Confidential</div>
+  <h1>GBI Operations Manual</h1>
+  <div class="cover-vol">Volume 1 — Website Development & Digital Business Systems</div>
+  <div class="cover-rule"></div>
+  <div class="cover-sub">Strategy | Systems | Advisory</div>
+  <div class="cover-meta">
+    GBI Partners LLC — Florence, Kentucky<br>
+    Version 2.0 — July 2025<br>
+    Classification: Internal Use Only
+  </div>
+</div>
+
+<!-- ═══════ TOC ═══════ -->
+<nav class="m-nav" id="mn">
+  <button class="nav-btn" onclick="document.getElementById('mn').classList.toggle('open')">
+    Table of Contents
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+  </button>
+  <div class="toc">
+    <div>
+      <div class="toc-group"><div class="toc-group-title">1000 — Company Standards</div>
+        <a href="#s1000"><span>1000</span> Company Standards</a>
+        <a href="#s1100"><span>1100</span> Mission, Vision & Values</a>
+        <a href="#s1200"><span>1200</span> Brand Standards</a>
+        <a href="#s1300"><span>1300</span> Communication Standards</a>
+        <a href="#s1400"><span>1400</span> Security & Privacy</a>
+        <a href="#s1500"><span>1500</span> Document & Version Control</a>
+        <a href="#s1600"><span>1600</span> Quality Standards</a>
+      </div>
+      <div class="toc-group"><div class="toc-group-title">2000 — Website Development</div>
+        <a href="#s2000"><span>2000</span> Website Development</a>
+        <a href="#s2100"><span>2100</span> Development Workflow</a>
+        <a href="#s2200"><span>2200</span> ChatGPT Planning</a>
+        <a href="#s2300"><span>2300</span> Claude Development</a>
+        <a href="#s2400"><span>2400</span> GitHub Workflow</a>
+        <a href="#s2500"><span>2500</span> VS Code Workflow</a>
+        <a href="#s2600"><span>2600</span> Domain & Hosting</a>
+        <a href="#s2700"><span>2700</span> Testing & QA</a>
+        <a href="#s2800"><span>2800</span> Deployment</a>
+      </div>
+      <div class="toc-group"><div class="toc-group-title">3000 — Client Success</div>
+        <a href="#s3000"><span>3000</span> Client Success</a>
+        <a href="#s3100"><span>3100</span> Onboarding</a>
+        <a href="#s3200"><span>3200</span> Partnership Model</a>
+        <a href="#s3300"><span>3300</span> Project Requirements</a>
+        <a href="#s3400"><span>3400</span> Resources & Downloads</a>
+      </div>
+      <div class="toc-group"><div class="toc-group-title">4000 — Business Systems</div>
+        <a href="#s4000"><span>4000</span> Business Systems</a>
+        <a href="#s4100"><span>4100</span> GBI Gateway</a>
+        <a href="#s4200"><span>4200</span> Client Portal</a>
+        <a href="#s4300"><span>4300</span> Vendor Portal</a>
+        <a href="#s4400"><span>4400</span> Customer Portal</a>
+        <a href="#s4500"><span>4500</span> Document Center</a>
+        <a href="#s4600"><span>4600</span> Scheduling Center</a>
+        <a href="#s4700"><span>4700</span> Financial Dashboard</a>
+      </div>
+    </div>
+    <div>
+      <div class="toc-group"><div class="toc-group-title">5000 — AI & Automation</div>
+        <a href="#s5000"><span>5000</span> AI & Automation</a>
+        <a href="#s5100"><span>5100</span> AI Strategy</a>
+        <a href="#s5200"><span>5200</span> Prompt Library</a>
+        <a href="#s5300"><span>5300</span> Knowledge Base</a>
+        <a href="#s5400"><span>5400</span> Workflow Automation</a>
+      </div>
+      <div class="toc-group"><div class="toc-group-title">6000 — Advisory Services</div>
+        <a href="#s6000"><span>6000</span> Advisory Services</a>
+        <a href="#s6100"><span>6100</span> Financial Advisory</a>
+        <a href="#s6200"><span>6200</span> Bookkeeping Operations</a>
+        <a href="#s6300"><span>6300</span> Process Consulting</a>
+        <a href="#s6400"><span>6400</span> Technology Consulting</a>
+      </div>
+      <div class="toc-group"><div class="toc-group-title">7000 — Support</div>
+        <a href="#s7000"><span>7000</span> Support</a>
+        <a href="#s7100"><span>7100</span> Support Tiers</a>
+        <a href="#s7200"><span>7200</span> Issue Management</a>
+        <a href="#s7300"><span>7300</span> Continuous Improvement</a>
+      </div>
+      <div class="toc-group"><div class="toc-group-title">8000 — Marketing & Sales</div>
+        <a href="#s8000"><span>8000</span> Marketing & Sales</a>
+        <a href="#s8100"><span>8100</span> Positioning & Messaging</a>
+        <a href="#s8200"><span>8200</span> Lead Generation</a>
+        <a href="#s8300"><span>8300</span> Proposals & Pricing</a>
+      </div>
+      <div class="toc-group"><div class="toc-group-title">9000 — Administration</div>
+        <a href="#s9000"><span>9000</span> Administration</a>
+        <a href="#s9100"><span>9100</span> Google Workspace</a>
+        <a href="#s9200"><span>9200</span> Technology Stack</a>
+        <a href="#s9300"><span>9300</span> GBI Intranet</a>
+        <a href="#s9400"><span>9400</span> Team Onboarding</a>
+        <a href="#s9500"><span>9500</span> Forms & Templates</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<div class="mb">
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- 1000 – COMPANY STANDARDS                                   -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<div class="ms" id="s1000">
+  <div class="sn">Section 1000</div>
+  <div class="st">Company Standards</div>
+  <p>This section establishes the foundational standards that govern how GBI Partners operates, communicates, and presents itself. Every employee, contractor, and future team member is expected to understand and follow these standards.</p>
+  <p>Company Standards are the non-negotiable baseline. They ensure that regardless of who is doing the work, the quality, tone, and professionalism remain consistent.</p>
+</div>
+
+<div class="ms" id="s1100">
+  <div class="sn">Section 1100</div>
+  <div class="st">Mission, Vision & Values</div>
+  <div class="ss"><div class="sst">Mission</div>
+    <p>Help growing businesses achieve financial clarity through strategy, smart systems, and trusted advisory.</p>
+  </div>
+  <div class="ss"><div class="sst">Vision</div>
+    <p>Build a repeatable business operating platform that helps small businesses increase revenue, improve efficiency, and make better financial decisions — delivered through a trusted partner relationship that grows alongside the business.</p>
+  </div>
+  <div class="ss"><div class="sst">Core Values</div>
+    <ul>
+      <li><strong>Partnership over transactions.</strong> Every client relationship is a long-term partnership, not a one-time project.</li>
+      <li><strong>Systems over services.</strong> We build repeatable business systems that continue creating value long after implementation.</li>
+      <li><strong>Clarity over complexity.</strong> Technology should simplify business — not complicate it.</li>
+      <li><strong>Documentation over memory.</strong> If it's not documented, it doesn't exist.</li>
+      <li><strong>Improvement over perfection.</strong> Ship, learn, iterate. Every project should leave GBI and the client better than before.</li>
+    </ul>
+  </div>
+  <div class="postit"><b>Reminder</b>These values aren't wall decorations. They should influence every decision — which tools to adopt, how to scope a project, when to push back on a client request, and what to prioritize when time is short.</div>
+</div>
+
+<div class="ms" id="s1200">
+  <div class="sn">Section 1200</div>
+  <div class="st">Brand Standards</div>
+  <div class="ss"><div class="sst">Brand Positioning</div>
+    <p>GBI Partners is positioned as a <strong>modern business advisory firm</strong> specializing in Strategy, Systems, and Advisory. GBI is NOT an accounting firm. GBI is NOT a web design agency. GBI integrates accounting, technology, websites, business systems, and automation into one trusted partner relationship.</p>
+  </div>
+  <div class="ss"><div class="sst">Tagline</div>
+    <p><strong>Financial Clarity for Growing Businesses</strong></p>
+  </div>
+  <div class="ss"><div class="sst">Brand Colors</div>
+    <table class="tb">
+      <thead><tr><th>Color</th><th>Hex</th><th>Usage</th></tr></thead>
+      <tbody>
+        <tr><td>GBI Green</td><td><code>#19573D</code></td><td>Primary — headers, buttons, icons, section borders</td></tr>
+        <tr><td>GBI Green Dark</td><td><code>#0E3F2E</code></td><td>Dark backgrounds, gradients, footer</td></tr>
+        <tr><td>Gold Accent</td><td><code>#C5993E</code></td><td>Accent — badges, highlights, CTAs, decorative elements</td></tr>
+        <tr><td>Charcoal</td><td><code>#1C1C28</code></td><td>Primary text</td></tr>
+        <tr><td>Gray 600</td><td><code>#5A5A70</code></td><td>Body text, secondary content</td></tr>
+        <tr><td>White</td><td><code>#FFFFFF</code></td><td>Backgrounds, cards</td></tr>
+        <tr><td>Light Gray</td><td><code>#F7F8FA</code></td><td>Alternate section backgrounds</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="ss"><div class="sst">Logo Usage</div>
+    <p>The GBI Partners stacked logo is the primary brand identifier. It includes the GBI mark with bar chart icon, "PARTNERS" text, and "LLC" with decorative lines.</p>
+    <ul>
+      <li>Always use the official logo files from the <code>branding/</code> directory.</li>
+      <li>Do not stretch, recolor, or modify the logo.</li>
+      <li>Maintain clear space around the logo equal to the height of the "G" character.</li>
+      <li>On dark backgrounds, use the white or light version.</li>
+    </ul>
+  </div>
+  <div class="ss-ph">🖼 Screenshot Placeholder<span>Official GBI Partners logo — all approved variations</span></div>
+  <div class="ss"><div class="sst">Tone of Voice</div>
+    <ul>
+      <li><strong>Professional but approachable.</strong> Speak like a trusted advisor, not a corporate brochure.</li>
+      <li><strong>Confident but not arrogant.</strong> State what GBI does well without overselling.</li>
+      <li><strong>Clear and direct.</strong> Avoid jargon. Small business owners are the audience.</li>
+      <li><strong>Outcome-focused.</strong> Talk about what clients achieve, not what GBI does.</li>
+    </ul>
+  </div>
+  <div class="co co-warn"><div class="co-t">Common Mistake</div>Writing copy that positions GBI as "just an accounting firm" or "just a web design company." Every piece of content should reinforce that GBI builds integrated business systems — not isolated services.</div>
+</div>
+
+<div class="ms" id="s1300">
+  <div class="sn">Section 1300</div>
+  <div class="st">Communication Standards</div>
+  <div class="ss"><div class="sst">Contact Information</div>
+    <table class="tb">
+      <thead><tr><th>Channel</th><th>Details</th></tr></thead>
+      <tbody>
+        <tr><td>Phone</td><td>859.222.8710</td></tr>
+        <tr><td>Email</td><td>info@gbipartnersllc.com</td></tr>
+        <tr><td>Hours</td><td>Monday – Friday, 9:00 AM – 5:00 PM ET</td></tr>
+        <tr><td>Location</td><td>Florence, Kentucky</td></tr>
+        <tr><td>Website</td><td>gbipartnersllc.com</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="ss"><div class="sst">Response Time Standards</div>
+    <ul>
+      <li><strong>Client inquiries:</strong> Respond within 1 business day.</li>
+      <li><strong>Urgent issues (site down, security):</strong> Respond same business day.</li>
+      <li><strong>Proposals and estimates:</strong> Deliver within 3–5 business days.</li>
+      <li><strong>Project updates:</strong> Proactively communicate at least weekly during active work.</li>
+    </ul>
+  </div>
+  <div class="ss"><div class="sst">Email Standards</div>
+    <ul>
+      <li>Use the GBI Partners email domain for all client communication.</li>
+      <li>Include a professional email signature with name, title, phone, and website.</li>
+      <li>Keep emails concise. If it needs more than 3 paragraphs, schedule a call.</li>
+      <li>Always confirm next steps and deadlines in writing.</li>
+    </ul>
+  </div>
+  <div class="postit"><b>Tip</b>When in doubt, over-communicate. Clients never complain about receiving too many updates. They do complain about silence. A quick "Still working on it — I'll have an update by Thursday" goes a long way.</div>
+</div>
+
+<div class="ms" id="s1400">
+  <div class="sn">Section 1400</div>
+  <div class="st">Security & Privacy</div>
+  <p>GBI handles sensitive financial data. Security is a baseline requirement — not an optional feature. Every team member must follow these policies without exception.</p>
+  <div class="ss"><div class="sst">Absolute Rules</div>
+    <ul>
+      <li><strong>Never commit API keys, passwords, or credentials</strong> to any repository.</li>
+      <li><strong>Never store real client data</strong> in the codebase. Use sample/redacted data only.</li>
+      <li><strong>Keep all repositories private.</strong> Never change visibility to public.</li>
+      <li><strong>Use .env files</strong> for local secrets. They are excluded from version control via .gitignore.</li>
+      <li><strong>Use GitHub Secrets</strong> for CI/CD and production credentials.</li>
+    </ul>
+  </div>
+  <div class="co co-warn"><div class="co-t">If a Secret Is Accidentally Committed</div>1. Immediately rotate the credential (generate a new key).<br>2. Remove the secret from the file and commit.<br>3. Consider purging from Git history using BFG Repo-Cleaner.<br>4. Verify the new credential works before deleting the old one.</div>
+  <div class="ss"><div class="sst">Client Data Handling</div>
+    <ul>
+      <li>No client names, EINs, SSNs, bank account numbers, or financial records in the repository.</li>
+      <li>All sample data must use fictional businesses (e.g., "Acme Coffee LLC").</li>
+      <li>Label all sample data explicitly as <code>[SAMPLE]</code> or <code>[REDACTED]</code>.</li>
+      <li>Client files belong in Google Drive (with appropriate permissions), not GitHub.</li>
+    </ul>
+  </div>
+  <div class="postit"><b>Lesson Learned</b>It only takes one accidental commit of a real API key to create a security incident. The key gets indexed by bots within minutes. Always double-check staged files before committing. When in doubt, run <code>git diff --staged</code> and read every line.</div>
+</div>
+
+<div class="ms" id="s1500">
+  <div class="sn">Section 1500</div>
+  <div class="st">Document & Version Control</div>
+  <div class="ss"><div class="sst">Repository Standards</div>
+    <p>The primary repository is <code>gbi-digital-gateway</code> (private). All code, documentation, prompts, and templates live here.</p>
+    <div class="code">
+gbi-digital-gateway/<br>
+├── website/        Static website prototype<br>
+├── docs/           Project documentation & manuals<br>
+├── branding/       Logo and brand assets<br>
+├── assets/         Images, mockups, diagrams<br>
+├── prompts/        Version-controlled AI prompts<br>
+├── templates/      Reusable checklists, SOPs, forms<br>
+├── README.md       Project overview<br>
+├── CHANGELOG.md    Release history<br>
+└── .gitignore      Git ignore rules
+    </div>
+  </div>
+  <div class="ss"><div class="sst">Commit Message Format</div>
+    <div class="code">v[VERSION]: [Brief description of changes]</div>
+    <p>Examples:</p>
+    <ul>
+      <li><code>v0.8.0: Premium hero redesign, Book a Consultation CTAs</code></li>
+      <li><code>v0.6.0: Add GBI Gateway section with 8 feature cards</code></li>
+    </ul>
+  </div>
+  <div class="ss"><div class="sst">CHANGELOG Standards</div>
+    <p>Every commit that changes functionality must include a corresponding entry in <code>CHANGELOG.md</code> using the <a href="https://keepachangelog.com/" target="_blank">Keep a Changelog</a> format with Added, Changed, Removed, and Notes sections.</p>
+  </div>
+  <div class="cl"><div class="cl-t">Pre-Commit Checklist</div>
+    <label><input type="checkbox"> Code reviewed for obvious errors</label>
+    <label><input type="checkbox"> No API keys, passwords, or credentials</label>
+    <label><input type="checkbox"> No real client data</label>
+    <label><input type="checkbox"> CHANGELOG.md updated</label>
+    <label><input type="checkbox"> Commit message follows version format</label>
+    <label><input type="checkbox"> Files tested locally before commit</label>
+  </div>
+</div>
+
+<div class="ms" id="s1600">
+  <div class="sn">Section 1600</div>
+  <div class="st">Quality Standards</div>
+  <p>Quality is measured by consistency, reliability, and client satisfaction — not by feature count or visual complexity.</p>
+  <div class="ss"><div class="sst">Quality Principles</div>
+    <ul>
+      <li><strong>Every deliverable must be tested</strong> before it reaches the client.</li>
+      <li><strong>Every process must be documented</strong> so someone else can repeat it.</li>
+      <li><strong>Every client interaction must be professional</strong> — timely, clear, and respectful.</li>
+      <li><strong>Every project must leave GBI better</strong> — capture lessons learned, improve templates, refine processes.</li>
+    </ul>
+  </div>
+  <div class="co co-tip"><div class="co-t">Best Practice</div>Schedule a quarterly review of all GBI standards, templates, and processes. Ask: "Is this still accurate? Has something changed? Is there a better way?" Make updates and commit.</div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- 2000 – WEBSITE DEVELOPMENT                                 -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<div class="ms" id="s2000">
+  <div class="sn">Section 2000</div>
+  <div class="st">Website Development</div>
+  <p>This section covers GBI's complete website development process — from requirements gathering through deployment and handoff. It applies to the GBI public website, client projects, and internal tools.</p>
+  <p>GBI's development workflow integrates AI-assisted planning (ChatGPT), AI-assisted development (Claude), version control (GitHub), and local editing (VS Code) into a repeatable process.</p>
+</div>
+
+<div class="ms" id="s2100">
+  <div class="sn">Section 2100</div>
+  <div class="st">Development Workflow</div>
+  <div class="proc">
+    <div class="proc-s"><div><h4>Discovery & Requirements</h4><p>Gather business requirements using Client Success checklists. Collect logos, content, branding, and technical specs.</p></div></div>
+    <div class="proc-s"><div><h4>Planning with ChatGPT</h4><p>Draft project brief, site structure, content, and feature requirements. Produce a comprehensive prompt document.</p></div></div>
+    <div class="proc-s"><div><h4>Development with Claude</h4><p>Provide planning document to Claude. Review, iterate, and refine output. Download completed files.</p></div></div>
+    <div class="proc-s"><div><h4>Version Control with GitHub</h4><p>Commit to the repository. Use descriptive commit messages. Maintain clean history.</p></div></div>
+    <div class="proc-s"><div><h4>Local Editing with VS Code</h4><p>Make targeted edits, preview locally, test before pushing changes.</p></div></div>
+    <div class="proc-s"><div><h4>Testing & QA</h4><p>Test across devices and browsers. Follow the checklist in Section 2700.</p></div></div>
+    <div class="proc-s"><div><h4>Deployment</h4><p>Deploy to production. Verify DNS, SSL, and live functionality. Follow Section 2800.</p></div></div>
+    <div class="proc-s"><div><h4>Handoff & Support</h4><p>Deliver to client. Provide training. Document lessons learned.</p></div></div>
+  </div>
+  <div class="ss-ph">🖼 Screenshot Placeholder<span>Website Development Workflow — visual flowchart</span></div>
+</div>
+
+<div class="ms" id="s2200">
+  <div class="sn">Section 2200</div>
+  <div class="st">ChatGPT Planning Workflow</div>
+  <p>ChatGPT is GBI's <strong>strategic planning partner</strong>. It handles business strategy, project planning, content drafting, and producing the structured prompts that drive Claude's development work. ChatGPT is NOT used for final code generation.</p>
+  <div class="ss"><div class="sst">When to Use ChatGPT</div>
+    <ul>
+      <li>Drafting project briefs and requirements</li>
+      <li>Creating website content and messaging</li>
+      <li>Developing business strategy and brand positioning</li>
+      <li>Building prompt documents for Claude sessions</li>
+      <li>Writing proposals, SOPs, and marketing content</li>
+      <li>Brainstorming features, workflows, and improvements</li>
+    </ul>
+  </div>
+  <div class="ss"><div class="sst">Prompt Engineering Standards</div>
+    <ul>
+      <li><strong>Be specific.</strong> Include context, audience, tone, and examples.</li>
+      <li><strong>Provide constraints.</strong> State what NOT to include.</li>
+      <li><strong>Attach references.</strong> Brand guidelines, existing files, competitor examples.</li>
+      <li><strong>Request structure.</strong> Headings, lists, organized sections.</li>
+      <li><strong>Iterate.</strong> The first output is rarely final. Refine with follow-ups.</li>
+    </ul>
+  </div>
+  <div class="postit"><b>Lesson Learned</b>The quality of Claude's output is directly proportional to the quality of the ChatGPT planning document. Spend 80% of your time on planning. The coding takes care of itself.</div>
+</div>
+
+<div class="ms" id="s2300">
+  <div class="sn">Section 2300</div>
+  <div class="st">Claude Development Workflow</div>
+  <p>Claude (Anthropic) is GBI's <strong>primary development engine</strong>. It generates HTML, CSS, JavaScript, and documentation from well-structured prompts.</p>
+  <div class="proc">
+    <div class="proc-s"><div><h4>Prepare the Prompt</h4><p>Format the ChatGPT planning document as clear instructions. Include context about existing code, branding, and constraints.</p></div></div>
+    <div class="proc-s"><div><h4>Provide Context</h4><p>Upload or reference existing files and current project state. Claude works best when it understands what already exists.</p></div></div>
+    <div class="proc-s"><div><h4>Review Output</h4><p>Check consistency with existing styles, branding, responsive behavior, and functional correctness.</p></div></div>
+    <div class="proc-s"><div><h4>Iterate</h4><p>Request refinements in the same conversation. Be specific about what to change and what to preserve.</p></div></div>
+    <div class="proc-s"><div><h4>Download & Commit</h4><p>Download files, verify locally, then commit to GitHub.</p></div></div>
+  </div>
+  <div class="postit"><b>Tip</b>Always tell Claude what NOT to change. "Preserve existing layout, branding, and responsive design. Only modify [specific things]." This prevents unintended regressions.</div>
+  <div class="co co-warn"><div class="co-t">Common Mistake</div>Providing vague prompts. Never say "make it look nice." Say exactly what "nice" means: specific colors, spacing, fonts, and layout behavior. Claude is a precision tool.</div>
+  <div class="co co-gold"><div class="co-t">Future Enhancement</div>As Claude's capabilities expand (Claude Code, MCP integrations, direct GitHub access), update this workflow to leverage direct repository integration.</div>
+</div>
+
+<div class="ms" id="s2400">
+  <div class="sn">Section 2400</div>
+  <div class="st">GitHub Workflow</div>
+  <div class="ss"><div class="sst">Repository Structure</div>
+    <p>See Section 1500 for the complete repository structure. The primary repository is <code>gbi-digital-gateway</code> (private).</p>
+  </div>
+  <div class="ss"><div class="sst">Standard Git Commands</div>
+    <div class="code">
+git pull origin main&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;# Pull latest changes<br>
+git add .&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;# Stage all changes<br>
+git commit -m "v1.0: message"&nbsp;&nbsp;&nbsp;# Commit with version<br>
+git push origin main&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;# Push to GitHub
+    </div>
+  </div>
+  <div class="postit"><b>Reminder</b>Always pull before you push. Always commit before you start something new. Always check <code>git status</code> before committing to verify what's staged.</div>
+</div>
+
+<div class="ms" id="s2500">
+  <div class="sn">Section 2500</div>
+  <div class="st">VS Code Workflow</div>
+  <p>VS Code is GBI's local code editor for reviewing, editing, and testing files before committing to GitHub.</p>
+  <div class="ss"><div class="sst">Recommended Extensions</div>
+    <table class="tb">
+      <thead><tr><th>Extension</th><th>Purpose</th></tr></thead>
+      <tbody>
+        <tr><td>Live Server</td><td>Local preview of HTML files</td></tr>
+        <tr><td>Prettier</td><td>Code formatting</td></tr>
+        <tr><td>GitLens</td><td>Git history and annotations</td></tr>
+        <tr><td>HTML CSS Support</td><td>Autocomplete</td></tr>
+        <tr><td>Path Intellisense</td><td>File path autocomplete</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="postit"><b>Tip</b>Use VS Code's built-in terminal (Ctrl + `) for Git commands. Keeps everything in one window.</div>
+</div>
+
+<div class="ms" id="s2600">
+  <div class="sn">Section 2600</div>
+  <div class="st">Domain & Hosting</div>
+  <div class="ss"><div class="sst">Domain Management</div>
+    <p>Primary domain: <strong>gbipartnersllc.com</strong>. Registrar and hosting platform details to be documented as they are finalized.</p>
+  </div>
+  <div class="cl"><div class="cl-t">Domain Setup Checklist</div>
+    <label><input type="checkbox"> Domain registered with auto-renewal</label>
+    <label><input type="checkbox"> WHOIS privacy enabled</label>
+    <label><input type="checkbox"> DNS records configured (A, CNAME, MX, TXT)</label>
+    <label><input type="checkbox"> SSL certificate installed (HTTPS)</label>
+    <label><input type="checkbox"> www/non-www redirect configured</label>
+    <label><input type="checkbox"> Email delivery verified (SPF, DKIM, DMARC)</label>
+    <label><input type="checkbox"> Google Search Console verified</label>
+    <label><input type="checkbox"> Google Business Profile linked</label>
+  </div>
+  <div class="postit"><b>Reminder</b>Set calendar reminders for domain renewals 60 days before expiration. Losing a domain is preventable and devastating.</div>
+</div>
+
+<div class="ms" id="s2700">
+  <div class="sn">Section 2700</div>
+  <div class="st">Testing & QA</div>
+  <p>Every website must be tested before deployment. Testing is a required step, not an optional one.</p>
+  <div class="cl"><div class="cl-t">Website Testing Checklist</div>
+    <label><input type="checkbox"> All pages load without errors</label>
+    <label><input type="checkbox"> All navigation links work correctly</label>
+    <label><input type="checkbox"> All buttons have correct labels and destinations</label>
+    <label><input type="checkbox"> Contact form validates and submits correctly</label>
+    <label><input type="checkbox"> Images load and are optimized</label>
+    <label><input type="checkbox"> Logo displays correctly in nav, hero, and footer</label>
+    <label><input type="checkbox"> Responsive: tested at 375px (mobile)</label>
+    <label><input type="checkbox"> Responsive: tested at 768px (tablet)</label>
+    <label><input type="checkbox"> Responsive: tested at 1280px+ (desktop)</label>
+    <label><input type="checkbox"> Mobile nav opens and closes correctly</label>
+    <label><input type="checkbox"> Accordions expand and collapse correctly</label>
+    <label><input type="checkbox"> Scroll animations trigger properly</label>
+    <label><input type="checkbox"> Favicon displays correctly</label>
+    <label><input type="checkbox"> Page title and meta description correct</label>
+    <label><input type="checkbox"> No console errors in browser dev tools</label>
+    <label><input type="checkbox"> Tested in Chrome, Safari, Firefox</label>
+    <label><input type="checkbox"> Tested on an actual mobile device</label>
+  </div>
+  <div class="postit"><b>Reminder</b>Always test on a real phone, not just a resized browser window. Touch targets, scrolling, and keyboard interactions behave differently on real devices.</div>
+</div>
+
+<div class="ms" id="s2800">
+  <div class="sn">Section 2800</div>
+  <div class="st">Deployment</div>
+  <div class="cl"><div class="cl-t">Pre-Deployment Checklist</div>
+    <label><input type="checkbox"> Section 2700 testing complete</label>
+    <label><input type="checkbox"> Client approved final version</label>
+    <label><input type="checkbox"> Domain DNS configured</label>
+    <label><input type="checkbox"> SSL certificate verified</label>
+    <label><input type="checkbox"> All placeholder content replaced</label>
+    <label><input type="checkbox"> Contact form connected to submission handler</label>
+    <label><input type="checkbox"> Analytics installed (if applicable)</label>
+    <label><input type="checkbox"> robots.txt and sitemap.xml configured</label>
+    <label><input type="checkbox"> Backup of previous version saved</label>
+    <label><input type="checkbox"> CHANGELOG.md updated</label>
+  </div>
+  <div class="cl"><div class="cl-t">Post-Deployment Verification</div>
+    <label><input type="checkbox"> Site loads on production URL</label>
+    <label><input type="checkbox"> HTTPS redirect working</label>
+    <label><input type="checkbox"> All pages accessible</label>
+    <label><input type="checkbox"> Contact form submits successfully</label>
+    <label><input type="checkbox"> Client notified of deployment</label>
+  </div>
+  <div class="co co-warn"><div class="co-t">Common Mistake</div>Deploying on a Friday afternoon. If something breaks, you may not discover it until Monday. Deploy early in the week when you have time to monitor and fix issues.</div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- 3000 – CLIENT SUCCESS                                      -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<div class="ms" id="s3000">
+  <div class="sn">Section 3000</div>
+  <div class="st">Client Success</div>
+  <p>Client Success is GBI's onboarding and implementation framework. It educates clients, establishes expectations, reduces delays, and differentiates GBI from commodity providers. The public-facing Client Success Center on the website is the visible layer — this section documents the internal processes behind it.</p>
+  <div class="co co-info"><div class="co-t">Key Distinction</div><strong>Client Success</strong> = how we work together (onboarding, implementation, expectations).<br><strong>GBI Gateway</strong> = where clients interact with the systems we build (ongoing operations).</div>
+</div>
+
+<div class="ms" id="s3100">
+  <div class="sn">Section 3100</div>
+  <div class="st">Client Onboarding</div>
+  <div class="proc">
+    <div class="proc-s"><div><h4>Initial Contact</h4><p>Client submits inquiry via website or phone. Acknowledge within 1 business day.</p></div></div>
+    <div class="proc-s"><div><h4>Consultation</h4><p>Conduct a no-obligation consultation. Listen first, then discuss potential approaches.</p></div></div>
+    <div class="proc-s"><div><h4>Proposal</h4><p>Deliver a clear proposal with scope, timeline, investment, and next steps.</p></div></div>
+    <div class="proc-s"><div><h4>Engagement</h4><p>Client accepts. Create Google Drive workspace, send welcome materials, schedule kickoff.</p></div></div>
+    <div class="proc-s"><div><h4>Intake</h4><p>Send structured intake forms. Collect business information, assets, and access credentials.</p></div></div>
+    <div class="proc-s"><div><h4>Kickoff</h4><p>Conduct discovery meeting. Review requirements, confirm timeline, assign responsibilities.</p></div></div>
+  </div>
+  <div class="postit"><b>Tip</b>Create the client's Google Drive folder BEFORE the kickoff meeting. Having an organized workspace ready on day one signals professionalism and sets the tone for the entire engagement.</div>
+</div>
+
+<div class="ms" id="s3200">
+  <div class="sn">Section 3200</div>
+  <div class="st">Partnership Model</div>
+  <div class="ss"><div class="sst">GBI Responsibilities</div>
+    <ul>
+      <li>Design practical business solutions</li>
+      <li>Build repeatable business systems</li>
+      <li>Recommend process improvements</li>
+      <li>Develop websites and digital tools</li>
+      <li>Create automation workflows</li>
+      <li>Provide training and documentation</li>
+      <li>Support implementation and ongoing operations</li>
+      <li>Deliver agreed-upon milestones on time</li>
+    </ul>
+  </div>
+  <div class="ss"><div class="sst">Client Responsibilities</div>
+    <ul>
+      <li>Provide requested information and assets</li>
+      <li>Review and approve deliverables promptly</li>
+      <li>Participate in scheduled meetings</li>
+      <li>Test systems before launch</li>
+      <li>Make business decisions when required</li>
+      <li>Designate a primary point of contact</li>
+      <li>Notify GBI of business changes that affect scope</li>
+    </ul>
+  </div>
+</div>
+
+<div class="ms" id="s3300">
+  <div class="sn">Section 3300</div>
+  <div class="st">Project Requirements by Service</div>
+  <p>See the Client Success Center on the website for the public-facing version. Internally, each service type has a detailed requirements checklist stored in the <code>templates/</code> directory. Key service types:</p>
+  <table class="tb">
+    <thead><tr><th>Service</th><th>Key Requirements</th></tr></thead>
+    <tbody>
+      <tr><td>Website Development</td><td>Logo, description, hours, contact info, domain, photos, content</td></tr>
+      <tr><td>Online Ordering</td><td>Menu, pricing, pickup hours, payment processor, policies</td></tr>
+      <tr><td>Customer Portal</td><td>Upload types, forms, notification preferences, workflow</td></tr>
+      <tr><td>Vendor Portal</td><td>Vendor list, contacts, document types, approval workflow</td></tr>
+      <tr><td>Bookkeeping</td><td>Bank/CC/loan statements, payroll, POS, invoices monthly</td></tr>
+      <tr><td>Accounting Advisory</td><td>Financial statements, business goals, current concerns</td></tr>
+      <tr><td>AI & Automation</td><td>Current workflow, existing software, desired outcome, business rules</td></tr>
+      <tr><td>Process Consulting</td><td>Current process, desired future, pain points, staff, goals</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="ms" id="s3400">
+  <div class="sn">Section 3400</div>
+  <div class="st">Resources & Downloads</div>
+  <p>GBI provides downloadable resources to help clients prepare for engagements. These are listed on the Client Success Center and stored in the repository as templates.</p>
+  <table class="tb">
+    <thead><tr><th>Resource</th><th>Type</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr><td>Client Success Guide</td><td>Guide</td><td>Planned</td></tr>
+      <tr><td>Website Checklist</td><td>Checklist</td><td>Planned</td></tr>
+      <tr><td>Online Ordering Checklist</td><td>Checklist</td><td>Planned</td></tr>
+      <tr><td>Monthly Bookkeeping Checklist</td><td>Checklist</td><td>Planned</td></tr>
+      <tr><td>Loan Readiness Checklist</td><td>Checklist</td><td>Planned</td></tr>
+      <tr><td>Business Process Assessment</td><td>Assessment</td><td>Planned</td></tr>
+      <tr><td>AI Readiness Checklist</td><td>Checklist</td><td>Planned</td></tr>
+    </tbody>
+  </table>
+  <div class="co co-gold"><div class="co-t">Future Enhancement</div>Create branded PDF versions of each resource. Host them on the website as downloadable files. Track downloads to understand which resources clients find most valuable.</div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- 4000 – BUSINESS SYSTEMS                                    -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<div class="ms" id="s4000">
+  <div class="sn">Section 4000</div>
+  <div class="st">Business Systems</div>
+  <p>Business Systems are the connected digital tools and platforms that GBI builds for clients. The GBI Gateway is the umbrella that unifies these systems into one secure operating platform.</p>
+</div>
+
+<div class="ms" id="s4100">
+  <div class="sn">Section 4100</div>
+  <div class="st">GBI Gateway</div>
+  <p>The GBI Gateway is the <strong>secure business operating platform</strong> that connects all of GBI's digital services. It is where clients, vendors, and customers interact with the systems GBI builds.</p>
+  <div class="ss"><div class="sst">Gateway Modules</div>
+    <table class="tb">
+      <thead><tr><th>Module</th><th>Status</th><th>Section</th></tr></thead>
+      <tbody>
+        <tr><td>Client Portal</td><td>Coming Soon</td><td>4200</td></tr>
+        <tr><td>Vendor Portal</td><td>Coming Soon</td><td>4300</td></tr>
+        <tr><td>Customer Portal</td><td>Available</td><td>4400</td></tr>
+        <tr><td>Document Center</td><td>Coming Soon</td><td>4500</td></tr>
+        <tr><td>Scheduling Center</td><td>Coming Soon</td><td>4600</td></tr>
+        <tr><td>Financial Dashboard</td><td>Future</td><td>4700</td></tr>
+        <tr><td>AI & Automation</td><td>Future</td><td>5000</td></tr>
+        <tr><td>GBI Apps</td><td>Future Roadmap</td><td>—</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="postit"><b>Vision</b>The Gateway starts with a website and document intake. Then it adds ordering, vendor management, dashboards. Eventually it becomes the complete operating platform — and GBI is the trusted partner managing it all.</div>
+</div>
+
+<div class="ms" id="s4200">
+  <div class="sn">Section 4200</div>
+  <div class="st">Client Portal</div>
+  <p><strong>Status:</strong> Coming Soon. Secure authenticated space for document upload, project tracking, messaging, and report access.</p>
+  <div class="ss"><div class="sst">Planned Capabilities</div><ul><li>Document upload (bank statements, invoices, receipts)</li><li>Intake and onboarding forms</li><li>Outstanding request tracking</li><li>Project milestones and status</li><li>Secure messaging</li><li>Meeting scheduling</li><li>Report downloads</li></ul></div>
+  <div class="ss-ph">🖼 Screenshot Placeholder<span>Client Portal — dashboard wireframe</span></div>
+</div>
+
+<div class="ms" id="s4300">
+  <div class="sn">Section 4300</div>
+  <div class="st">Vendor Portal</div>
+  <p><strong>Status:</strong> Coming Soon. Secure vendor communication for invoices, W-9s, statements, and onboarding.</p>
+  <div class="ss"><div class="sst">Planned Capabilities</div><ul><li>Invoice submission</li><li>W-9 and tax document uploads</li><li>Statement uploads</li><li>Vendor onboarding</li><li>Secure document exchange</li></ul></div>
+  <div class="postit"><b>Tip</b>Start simple. V1 might be a secure upload form with email notifications. Validate the workflow before building the full platform.</div>
+</div>
+
+<div class="ms" id="s4400">
+  <div class="sn">Section 4400</div>
+  <div class="st">Customer Portal</div>
+  <p><strong>Status:</strong> Available for businesses implementing online ordering.</p>
+  <div class="ss"><div class="sst">Capabilities</div><ul><li>Online ordering and menu browsing</li><li>Customer accounts</li><li>Loyalty rewards</li><li>QR code ordering</li><li>Pickup scheduling</li><li>Order history</li></ul></div>
+  <div class="co co-info"><div class="co-t">Terminology</div><strong>Client Portal</strong> = for GBI's clients (business owners). <strong>Customer Portal</strong> = for the business owner's customers. <strong>Vendor Portal</strong> = for the business owner's suppliers. Keep this consistent everywhere.</div>
+</div>
+
+<div class="ms" id="s4500">
+  <div class="sn">Section 4500</div>
+  <div class="st">Document Center</div>
+  <p><strong>Status:</strong> Coming Soon. Secure document management — uploads, downloads, shared files, and completed reports.</p>
+  <div class="ss"><div class="sst">Planned Capabilities</div><ul><li>Client document uploads</li><li>Vendor document uploads</li><li>Completed report downloads</li><li>Shared project files</li><li>Secure exchange with access controls</li></ul></div>
+</div>
+
+<div class="ms" id="s4600">
+  <div class="sn">Section 4600</div>
+  <div class="st">Scheduling Center</div>
+  <p><strong>Status:</strong> Coming Soon. Online appointment booking for consultations, reviews, training, and strategy sessions.</p>
+  <div class="co co-gold"><div class="co-t">Future Enhancement</div>Evaluate scheduling platforms (Calendly, Cal.com, Acuity) or build a custom integration that connects to Google Calendar and sends automated confirmation emails.</div>
+</div>
+
+<div class="ms" id="s4700">
+  <div class="sn">Section 4700</div>
+  <div class="st">Financial Dashboard</div>
+  <p><strong>Status:</strong> Future Enhancement. KPI dashboards, financial statements, cash flow reports, and management reporting for clients.</p>
+  <div class="ss"><div class="sst">Planned Capabilities</div><ul><li>KPI dashboards by industry</li><li>Financial statement summaries</li><li>Cash flow visualization</li><li>Budget vs. actual reporting</li><li>Loan readiness scorecards</li><li>Management-level reports</li></ul></div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- 5000 – AI & AUTOMATION                                     -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<div class="ms" id="s5000">
+  <div class="sn">Section 5000</div>
+  <div class="st">AI & Automation</div>
+  <p>AI and automation are central to GBI's long-term strategy. This section covers how GBI uses AI tools internally, manages prompts as product artifacts, builds a knowledge base, and plans for workflow automation.</p>
+</div>
+
+<div class="ms" id="s5100">
+  <div class="sn">Section 5100</div>
+  <div class="st">AI Strategy</div>
+  <div class="ss"><div class="sst">Principles</div>
+    <ul>
+      <li><strong>AI assists — humans decide.</strong> Every AI output is reviewed before reaching a client.</li>
+      <li><strong>Transparency.</strong> Clients are informed when AI tools are used in processing.</li>
+      <li><strong>Privacy first.</strong> No client data sent to AI services without security controls and consent.</li>
+      <li><strong>Practical over flashy.</strong> Adopt AI where it saves real time. Don't adopt it for novelty.</li>
+    </ul>
+  </div>
+  <div class="ss"><div class="sst">Current AI Usage</div>
+    <table class="tb">
+      <thead><tr><th>Tool</th><th>Role</th><th>Section</th></tr></thead>
+      <tbody>
+        <tr><td>ChatGPT</td><td>Planning, strategy, content, prompts</td><td>2200</td></tr>
+        <tr><td>Claude</td><td>Development, code, documentation</td><td>2300</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="co co-gold"><div class="co-t">Future Enhancement</div>Document classification, data extraction, anomaly detection, automated memo drafting, and AI-assisted document routing. Each capability will be documented here as it's implemented.</div>
+</div>
+
+<div class="ms" id="s5200">
+  <div class="sn">Section 5200</div>
+  <div class="st">Prompt Library</div>
+  <p>The Prompt Library is GBI's version-controlled collection of AI prompts stored in the <code>prompts/</code> directory. Prompts are product artifacts — treated with the same care as code.</p>
+  <div class="ss"><div class="sst">Prompt File Format</div>
+    <div class="code"># [Prompt Title]<br><br>- Model: Claude Sonnet 4.6<br>- Version: 1.0<br>- Purpose: [One-line description]<br>- Last Used: [Date]<br>- Status: Active / Archived</div>
+  </div>
+  <div class="ss"><div class="sst">Categories</div><ul><li>Development prompts — code generation, scaffolding</li><li>Operations prompts — document processing, extraction</li><li>Marketing prompts — copy, social media, email</li><li>Client prompts — proposals, reports, presentations</li></ul></div>
+  <div class="postit"><b>Lesson Learned</b>A great prompt is worth more than a great developer. The GBI website was built almost entirely through well-crafted prompts. Save every prompt that produces good results.</div>
+</div>
+
+<div class="ms" id="s5300">
+  <div class="sn">Section 5300</div>
+  <div class="st">AI Knowledge Base</div>
+  <p>Structured repository of business knowledge, client patterns, and implementation learnings that improve AI-assisted workflows over time.</p>
+  <div class="ss"><div class="sst">Knowledge Categories</div><ul><li>Industry patterns — common needs by industry</li><li>Implementation playbooks — step-by-step guides for recurring projects</li><li>Solution templates — reusable architectures</li><li>Lessons learned — insights from completed projects</li><li>FAQ responses — vetted answers to common questions</li></ul></div>
+  <div class="co co-tip"><div class="co-t">Best Practice</div>After every client engagement: What worked? What didn't? What would we do differently? Document and add to the knowledge base.</div>
+</div>
+
+<div class="ms" id="s5400">
+  <div class="sn">Section 5400</div>
+  <div class="st">Workflow Automation</div>
+  <p><strong>Status:</strong> Future. Automated task creation, document routing, approval workflows, recurring task generation, and escalation rules.</p>
+  <div class="ss"><div class="sst">Target Workflows</div><ul><li>New client onboarding (intake → discovery → proposal → engagement)</li><li>Monthly bookkeeping cycle (document collection → processing → review → delivery)</li><li>Month-end close (checklist-driven, multi-step)</li><li>Document upload → classification → routing → notification</li></ul></div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- 6000 – ADVISORY SERVICES                                   -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<div class="ms" id="s6000">
+  <div class="sn">Section 6000</div>
+  <div class="st">Advisory Services</div>
+  <p>Advisory Services are the professional services GBI delivers to clients. This section documents internal processes, standards, and best practices for each service category.</p>
+</div>
+
+<div class="ms" id="s6100">
+  <div class="sn">Section 6100</div>
+  <div class="st">Financial Advisory</div>
+  <p>Financial advisory goes beyond bookkeeping to provide strategic financial guidance: process reviews, system optimization, KPI development, cash flow planning, and management reporting.</p>
+  <div class="ss"><div class="sst">Service Scope</div><ul><li>Financial process reviews</li><li>Accounting workflow optimization</li><li>Cash flow visibility and planning</li><li>KPI dashboard development</li><li>Management reporting</li><li>Chart of accounts design</li><li>Internal controls review</li><li>Technology recommendations</li></ul></div>
+  <div class="postit"><b>Reminder</b>Financial advisory is about outcomes, not tasks. The deliverable isn't "a chart of accounts" — it's "financial visibility that helps the owner make better decisions." Frame everything in terms of business impact.</div>
+</div>
+
+<div class="ms" id="s6200">
+  <div class="sn">Section 6200</div>
+  <div class="st">Bookkeeping Operations</div>
+  <p>Monthly bookkeeping is a recurring service that requires consistent processes and clear client expectations about document submission.</p>
+  <div class="cl"><div class="cl-t">Monthly Bookkeeping Checklist</div>
+    <label><input type="checkbox"> Bank statements received</label>
+    <label><input type="checkbox"> Credit card statements received</label>
+    <label><input type="checkbox"> Loan statements received</label>
+    <label><input type="checkbox"> Payroll reports received</label>
+    <label><input type="checkbox"> POS reports received</label>
+    <label><input type="checkbox"> Vendor invoices received</label>
+    <label><input type="checkbox"> Asset purchase documentation</label>
+    <label><input type="checkbox"> Owner transaction documentation</label>
+    <label><input type="checkbox"> Reconciliations completed</label>
+    <label><input type="checkbox"> Financial statements prepared</label>
+    <label><input type="checkbox"> Client review completed</label>
+    <label><input type="checkbox"> Month closed and locked</label>
+  </div>
+</div>
+
+<div class="ms" id="s6300">
+  <div class="sn">Section 6300</div>
+  <div class="st">Business Process Consulting</div>
+  <p>Process consulting helps clients improve how work flows through their organization — reducing manual effort, eliminating bottlenecks, and building repeatable systems.</p>
+  <div class="ss"><div class="sst">Engagement Structure</div>
+    <div class="proc">
+      <div class="proc-s"><div><h4>Current State Assessment</h4><p>Document how the process works today. Identify pain points, manual steps, and bottlenecks.</p></div></div>
+      <div class="proc-s"><div><h4>Future State Design</h4><p>Design the improved process. Identify automation opportunities and technology requirements.</p></div></div>
+      <div class="proc-s"><div><h4>Implementation Plan</h4><p>Define the steps, timeline, and responsibilities for implementing the new process.</p></div></div>
+      <div class="proc-s"><div><h4>Implementation</h4><p>Execute the plan. Configure tools, train staff, and monitor the transition.</p></div></div>
+      <div class="proc-s"><div><h4>Review & Optimize</h4><p>Evaluate results. Adjust the process based on real-world feedback. Document final state.</p></div></div>
+    </div>
+  </div>
+</div>
+
+<div class="ms" id="s6400">
+  <div class="sn">Section 6400</div>
+  <div class="st">Technology Consulting</div>
+  <p>Technology consulting helps clients make informed decisions about software, platforms, and digital tools — selecting what fits, integrating what they have, and planning for growth.</p>
+  <div class="ss"><div class="sst">Evaluation Framework</div><ul><li><strong>Does it solve a real problem?</strong> Technology for its own sake is waste.</li><li><strong>Can the client actually use it?</strong> Sophistication means nothing if the team can't operate it.</li><li><strong>Does it integrate?</strong> Isolated tools become technical debt.</li><li><strong>Is it sustainable?</strong> Consider cost, maintenance, and vendor viability.</li><li><strong>Does it scale?</strong> Will this still work when the business is twice its current size?</li></ul></div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- 7000 – SUPPORT                                             -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<div class="ms" id="s7000">
+  <div class="sn">Section 7000</div>
+  <div class="st">Support</div>
+  <p>GBI does not disappear after deployment. Ongoing support is a core part of the client relationship and a key differentiator.</p>
+</div>
+
+<div class="ms" id="s7100">
+  <div class="sn">Section 7100</div>
+  <div class="st">Support Tiers</div>
+  <table class="tb">
+    <thead><tr><th>Tier</th><th>Response</th><th>Examples</th></tr></thead>
+    <tbody>
+      <tr><td>Urgent</td><td>Same business day</td><td>Site down, security issue, broken payments</td></tr>
+      <tr><td>Standard</td><td>1 business day</td><td>Content updates, minor fixes, questions</td></tr>
+      <tr><td>Enhancement</td><td>Scheduled</td><td>New features, redesigns, integrations</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="ms" id="s7200">
+  <div class="sn">Section 7200</div>
+  <div class="st">Issue Management</div>
+  <div class="proc">
+    <div class="proc-s"><div><h4>Receive & Acknowledge</h4><p>Acknowledge within the tier's response time. Confirm receipt and expected resolution timeline.</p></div></div>
+    <div class="proc-s"><div><h4>Diagnose</h4><p>Identify root cause. Is it a bug, content change, hosting issue, or feature request?</p></div></div>
+    <div class="proc-s"><div><h4>Resolve</h4><p>Fix, test, deploy. Follow standard commit and deployment process.</p></div></div>
+    <div class="proc-s"><div><h4>Document</h4><p>Log the issue, root cause, and resolution. Add to knowledge base if it's a new pattern.</p></div></div>
+  </div>
+  <div class="postit"><b>Lesson Learned</b>The most common support request is a content update the client could make themselves — if they had training. Invest in client training during handoff.</div>
+</div>
+
+<div class="ms" id="s7300">
+  <div class="sn">Section 7300</div>
+  <div class="st">Continuous Improvement</div>
+  <p>Every engagement, support request, and internal project is an opportunity to improve. Continuous improvement is a discipline, not a department.</p>
+  <div class="proc">
+    <div class="proc-s"><div><h4>Identify</h4><p>Notice something that could be better — a confusing step, a repeated question, a recurring mistake.</p></div></div>
+    <div class="proc-s"><div><h4>Document</h4><p>Write it down. Add a Post-It Note to this manual. Create a note in the knowledge base.</p></div></div>
+    <div class="proc-s"><div><h4>Implement</h4><p>Update the template. Revise the checklist. Fix the process. Improve the prompt.</p></div></div>
+    <div class="proc-s"><div><h4>Share</h4><p>Make the improvement visible. Update this manual. Commit to the repository.</p></div></div>
+  </div>
+  <div class="postit"><b>GBI Philosophy</b>We build business systems that continue creating value long after implementation. That applies to our clients — and to GBI itself. Every project should leave GBI better than it found us.</div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- 8000 – MARKETING & SALES                                   -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<div class="ms" id="s8000">
+  <div class="sn">Section 8000</div>
+  <div class="st">Marketing & Sales</div>
+  <p>Marketing and sales at GBI are driven by the website, Client Success Center, and direct consultation. GBI does not rely on aggressive sales tactics — the website and the work speak for themselves.</p>
+</div>
+
+<div class="ms" id="s8100">
+  <div class="sn">Section 8100</div>
+  <div class="st">Positioning & Messaging</div>
+  <div class="ss"><div class="sst">Core Message</div>
+    <p>GBI Partners helps growing businesses replace chaos with repeatable business systems through strategy, smart technology, and trusted advisory.</p>
+  </div>
+  <div class="ss"><div class="sst">What GBI Is</div><ul><li>A modern business advisory firm</li><li>A business systems integrator</li><li>A trusted long-term partner</li></ul></div>
+  <div class="ss"><div class="sst">What GBI Is Not</div><ul><li>A generic bookkeeping service</li><li>A commodity web design shop</li><li>A one-time project vendor</li></ul></div>
+  <div class="ss"><div class="sst">Six Client Outcomes</div>
+    <p>Everything GBI does should map to one or more of these outcomes:</p>
+    <ol>
+      <li>Increase revenue</li>
+      <li>Improve operational efficiency</li>
+      <li>Improve the customer experience</li>
+      <li>Improve financial visibility</li>
+      <li>Reduce manual work</li>
+      <li>Build repeatable business processes</li>
+    </ol>
+  </div>
+</div>
+
+<div class="ms" id="s8200">
+  <div class="sn">Section 8200</div>
+  <div class="st">Lead Generation</div>
+  <div class="ss"><div class="sst">Primary Channels</div>
+    <ul>
+      <li><strong>Website</strong> — contact form, Client Success Center, GBI Gateway</li>
+      <li><strong>Referrals</strong> — existing client recommendations</li>
+      <li><strong>Google Business Profile</strong> — local search visibility</li>
+      <li><strong>Direct outreach</strong> — targeted conversations with local businesses</li>
+    </ul>
+  </div>
+  <div class="ss"><div class="sst">Website Conversion Path</div>
+    <p>The website is designed to guide visitors through a natural journey:</p>
+    <ol>
+      <li>Arrive → understand what GBI does (hero, services)</li>
+      <li>Explore → see the GBI Journey, Client Success, Gateway</li>
+      <li>Engage → Book a Consultation or submit the contact form</li>
+    </ol>
+  </div>
+  <div class="co co-tip"><div class="co-t">Best Practice</div>Don't try to close on the website. The website's job is to start a conversation. The consultation is where the real selling happens — and it should feel like listening, not pitching.</div>
+</div>
+
+<div class="ms" id="s8300">
+  <div class="sn">Section 8300</div>
+  <div class="st">Proposals & Pricing</div>
+  <div class="ss"><div class="sst">Proposal Standards</div>
+    <ul>
+      <li>Every proposal should be clear, specific, and free of jargon.</li>
+      <li>Include: scope of work, deliverables, timeline, investment, and next steps.</li>
+      <li>State what's included AND what's not included.</li>
+      <li>Deliver within 3–5 business days of the consultation.</li>
+    </ul>
+  </div>
+  <div class="postit"><b>Tip</b>A proposal is a trust document. If a client reads it and understands exactly what they'll get, when they'll get it, and what it costs — you've written a good proposal. If they have questions, the proposal wasn't clear enough.</div>
+  <div class="co co-gold"><div class="co-t">Future Enhancement</div>Create standardized proposal templates for each service type. Store them in <code>templates/</code> and refine them after every engagement.</div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- 9000 – ADMINISTRATION                                      -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<div class="ms" id="s9000">
+  <div class="sn">Section 9000</div>
+  <div class="st">Administration</div>
+  <p>Administration covers the internal tools, platforms, and processes that keep GBI running. This includes Google Workspace, the technology stack, the future intranet, team onboarding, and internal templates.</p>
+</div>
+
+<div class="ms" id="s9100">
+  <div class="sn">Section 9100</div>
+  <div class="st">Google Workspace</div>
+  <div class="ss"><div class="sst">Google Drive Organization</div>
+    <ul>
+      <li><strong>GBI Internal/</strong> — company operations, SOPs, training</li>
+      <li><strong>Clients/</strong> — one folder per client (standard template)</li>
+      <li><strong>Templates/</strong> — reusable documents, checklists, proposals</li>
+      <li><strong>Marketing/</strong> — brand assets, content, social</li>
+      <li><strong>Financial/</strong> — internal records (restricted access)</li>
+    </ul>
+  </div>
+  <div class="ss"><div class="sst">Standard Client Folder</div>
+    <div class="code">
+[Client Name]/<br>
+├── 01 - Engagement/<br>
+├── 02 - Intake & Documents/<br>
+├── 03 - Financials/<br>
+├── 04 - Website/<br>
+├── 05 - Automation/<br>
+├── 06 - Reports & Deliverables/<br>
+└── 07 - Communication/
+    </div>
+  </div>
+  <div class="postit"><b>Best Practice</b>Create the client folder BEFORE the first meeting. Consistent organization from day one prevents the chaos that derails projects later.</div>
+</div>
+
+<div class="ms" id="s9200">
+  <div class="sn">Section 9200</div>
+  <div class="st">Technology Stack</div>
+  <table class="tb">
+    <thead><tr><th>Category</th><th>Tool</th><th>Purpose</th></tr></thead>
+    <tbody>
+      <tr><td>AI — Planning</td><td>ChatGPT</td><td>Strategy, content, prompts</td></tr>
+      <tr><td>AI — Development</td><td>Claude</td><td>Code, documentation</td></tr>
+      <tr><td>Version Control</td><td>GitHub</td><td>Source code, history</td></tr>
+      <tr><td>Code Editor</td><td>VS Code</td><td>Local editing, Git</td></tr>
+      <tr><td>Workspace</td><td>Google Workspace</td><td>Email, Drive, Calendar, Forms</td></tr>
+      <tr><td>Accounting</td><td>QuickBooks Online</td><td>Client bookkeeping</td></tr>
+      <tr><td>Communication</td><td>Email / Phone</td><td>Client communication</td></tr>
+    </tbody>
+  </table>
+  <div class="co co-tip"><div class="co-t">Best Practice</div>Choose tools that are reliable, documented, and maintainable. A boring, dependable tool beats a flashy one nobody can troubleshoot.</div>
+</div>
+
+<div class="ms" id="s9300">
+  <div class="sn">Section 9300</div>
+  <div class="st">GBI Intranet</div>
+  <p><strong>Status:</strong> Planned. The GBI Intranet will house this operations manual, SOPs, training modules, the knowledge base, and internal tools. This document is the first artifact that will eventually live on the intranet.</p>
+  <div class="ss"><div class="sst">Planned Capabilities</div><ul><li>Searchable knowledge base</li><li>Operations manuals</li><li>Standard operating procedures</li><li>Training modules</li><li>Template library</li><li>Prompt library</li><li>Team directory</li></ul></div>
+</div>
+
+<div class="ms" id="s9400">
+  <div class="sn">Section 9400</div>
+  <div class="st">Team Onboarding</div>
+  <p>When a new team member (employee or contractor) joins GBI, they should be able to onboard using this manual and the supporting documentation.</p>
+  <div class="cl"><div class="cl-t">New Team Member Onboarding Checklist</div>
+    <label><input type="checkbox"> Read this Operations Manual (all sections)</label>
+    <label><input type="checkbox"> Review brand standards (Section 1200)</label>
+    <label><input type="checkbox"> Review security policies (Section 1400)</label>
+    <label><input type="checkbox"> Set up Google Workspace account</label>
+    <label><input type="checkbox"> Install VS Code with recommended extensions (Section 2500)</label>
+    <label><input type="checkbox"> Clone the gbi-digital-gateway repository</label>
+    <label><input type="checkbox"> Review the website locally (open index.html)</label>
+    <label><input type="checkbox"> Read the Project Blueprint (docs/PROJECT-BLUEPRINT.md)</label>
+    <label><input type="checkbox"> Read the Roadmap (docs/ROADMAP.md)</label>
+    <label><input type="checkbox"> Read the Security Guidelines (docs/SECURITY.md)</label>
+    <label><input type="checkbox"> Confirm access to required tools and credentials</label>
+    <label><input type="checkbox"> Schedule introductory meeting with GBI leadership</label>
+  </div>
+</div>
+
+<div class="ms" id="s9500">
+  <div class="sn">Section 9500</div>
+  <div class="st">Forms & Templates</div>
+  <p>Reusable templates are stored in the <code>templates/</code> directory of the repository. See the <a href="#s3400">Section 3400</a> for the current template inventory.</p>
+  <div class="ss"><div class="sst">Template Categories</div><ul><li>Client onboarding (intake checklist, welcome packet, discovery agenda)</li><li>Accounting operations (monthly close, year-end prep, vendor tracker)</li><li>Workflow templates (SOP format, approval chains)</li><li>Implementation (setup guide, handoff checklist, system configuration)</li><li>External forms (Google Forms specs, Formspree configs, Drive structures)</li></ul></div>
+  <div class="postit"><b>Reminder</b>When you create something useful for one client, ask: "Could this be a template?" If yes, generalize it, remove client-specific data, and add it to <code>templates/</code>. This is how GBI compounds its expertise.</div>
+</div>
+
+</div><!-- /mb -->
+
+<div class="vb">
+  <span>GBI Operations Manual — v2.0 — Sections 1000–9000</span>
+  <span>GBI Partners LLC — Internal Use Only — Confidential</span>
+</div>
+
+</div><!-- /m -->
+</body>
+</html>
