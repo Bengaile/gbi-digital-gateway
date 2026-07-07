@@ -4,6 +4,18 @@ All notable changes to the GBI Digital Gateway project will be documented in thi
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.8.1] - 2025-07-07
+
+### Changed
+
+- Corrected GBI Partners location from Florence, Kentucky to **Union, Kentucky** across all files.
+
+### Files Updated
+
+- `website/index.html` — contact section and footer
+- `docs/manuals/operations-manual-v1.html` — cover page and marketing section
+- `docs/manuals/operations-manual-v2.html` — cover page and company info table
+
 ## [0.7.1] - 2025-07-07
 
 ### Added
