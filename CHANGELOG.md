@@ -4,6 +4,39 @@ All notable changes to the GBI Digital Gateway project will be documented in thi
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.5.0] - 2025-07-07
+
+### Added
+
+- **Client Success Center** — new major section of the website with five subsections:
+  - **How We Partner** — side-by-side cards showing GBI responsibilities and client responsibilities with distinct visual treatment.
+  - **Project Requirements** — eight accordion-style expandable sections covering Website Development, Online Ordering, Customer Portal, Vendor Portal, Accounting Advisory, Monthly Bookkeeping, AI & Business Automation, and Business Process Consulting. Each includes what GBI provides and what the client needs to prepare.
+  - **Download Center** — seven downloadable resource cards (Client Success Guide, Website Checklist, Online Ordering Checklist, Monthly Bookkeeping Checklist, Loan Readiness Checklist, Business Process Assessment, AI Readiness Checklist) with placeholder descriptions.
+  - **FAQ** — six accordion-style questions and answers covering timeline, information readiness, project start, meeting frequency, change requests, and post-launch support.
+  - **Project Readiness Assessment** — interactive 12-item checklist across three categories (Business Basics, Digital Presence, Financial & Operations) with real-time scoring and contextual messages that update as items are checked.
+- "Client Success" added to main navigation and footer.
+- Quick-nav link bar within the Client Success landing section for jumping to subsections.
+- GBI philosophy statement block.
+- Accordion CSS with open/close animations, chevron rotation, icon wraps, and checklist styling.
+- Partner card CSS with green/gold top-border accents.
+- Download card CSS with hover states.
+- Readiness assessment CSS with score display and message area.
+- `.grid-2` layout utility.
+- Footer updated to four columns (Services, Client Success, Connect).
+- Accordion toggle JS with single-open-per-group behavior.
+- Readiness assessment JS with dynamic scoring and four message tiers.
+
+### Changed
+
+- Updated `app.js` fade-in selectors to include all new component types.
+- Footer grid changed from 3-column to 4-column layout.
+
+### Notes
+
+- All download cards are placeholders — PDF files are not yet created.
+- The readiness assessment is interactive but does not submit data.
+- No real client data is included.
+
 ## [0.4.0] - 2025-07-06
 
 ### Changed
