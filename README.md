@@ -30,13 +30,14 @@ This is not a single application. It is a growing system of connected modules th
 | UX & Branding | ✅ Complete |
 | Static Prototype | ✅ Complete |
 | Brand Refinement | ✅ Complete |
+| Homepage Repositioning | ✅ Complete |
 | Client Intake Workflow | 🔲 Not Started |
 | Portal & Automation | 🔲 Not Started |
 | Support & Playbooks | 🔲 Not Started |
 
-**Current phase: Static website prototype and brand refinement complete. Client Intake Workflow is next.**
+**Current phase: Homepage repositioning complete. The website now serves as the digital front door for GBI Partners.**
 
-GBI Partners is the company. GBI Digital Gateway is the technology platform that powers GBI Partners' services. The methodology is Strategy | Systems | Growth. This repository contains the project blueprint, roadmap, security guidelines, static prototype, and organizational scaffolding that will guide all future development.
+GBI Partners is the company — a boutique Financial Operations and Digital Business solutions firm. The GBI Digital Gateway is the technology platform that powers GBI Partners' services. The three solution areas are: Build Your Financial Foundation, Modernize Your Business, and Improve & Grow.
 
 ## Intended Modules
 

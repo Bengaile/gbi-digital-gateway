@@ -4,6 +4,38 @@ All notable changes to the GBI Digital Gateway project will be documented in thi
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.4.0] - 2025-07-06
+
+### Changed
+
+- Repositioned the entire homepage as the digital front door for GBI Partners — a boutique Financial Operations and Digital Business solutions firm.
+- Replaced hero headline with "Financial Clarity for Growing Businesses" and supporting subheading focused on confidence and practical solutions.
+- Restructured services into three clear solution areas: Build Your Financial Foundation, Modernize Your Business, and Improve & Grow.
+- Replaced "Strategy | Systems | Growth" cards with solution-oriented cards showing specific service offerings.
+- Simplified the path to engagement: "Schedule a Discovery Call" and "Tell Us About Your Business" as the two primary actions.
+
+### Added
+
+- Contact form section with brief intake fields: name, company, email, phone, preferred contact method, interest checkboxes, and optional message.
+- Portfolio section with three abstract mockups: Small Business Website, Online Ordering System, and Financial Dashboard.
+- Platform architecture placeholder section (GBI Digital Gateway) with four "Coming soon" cards: Scheduling, Secure Document Upload, Payments, and Client Portal.
+- "How to Get Started" section with three simple steps replacing the previous multi-step onboarding flow.
+- About section with trust stats grid (Founded 2008, 25+ Years, 100s of Businesses, 1 Integrated Partner).
+- New CSS for solution cards, portfolio cards, platform cards, contact form, trust stats, radio/checkbox groups, and responsive form layout.
+- `.btn-outline-dark` and `.btn-green` button variants.
+- `.grid-4` layout for platform cards.
+
+### Removed
+
+- Previous document intake mock, workflow automation section, dashboard cards, and portal preview — these will return in future phases as functional features rather than static mocks.
+- "Strategy | Systems | Growth" branding from hero and primary messaging. The three solution areas now carry the positioning.
+
+### Notes
+
+- This is a messaging and content architecture change. The visual design system, colors, typography, and responsive framework are preserved.
+- No real client data or credentials are included.
+- The contact form is front-end only — no backend submission yet.
+
 ## [0.3.1] - 2025-07-06
 
 ### Changed
