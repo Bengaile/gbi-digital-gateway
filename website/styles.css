@@ -693,6 +693,103 @@ ul { list-style: none; }
   line-height: 1.5;
 }
 
+/* ═══ The GBI Journey ═══ */
+.journey {
+  display: flex; align-items: flex-start;
+  justify-content: center; gap: 0;
+  overflow-x: auto; padding: 8px 0;
+}
+.journey-step {
+  flex: 0 0 180px; text-align: center;
+  padding: 0 8px; position: relative;
+}
+.journey-icon {
+  width: 56px; height: 56px; border-radius: 16px;
+  background: linear-gradient(135deg, var(--green-light), var(--green-mid));
+  color: var(--green); display: flex;
+  align-items: center; justify-content: center;
+  margin: 0 auto 12px; transition: all var(--transition);
+}
+.journey-step:hover .journey-icon {
+  transform: scale(1.08);
+  box-shadow: 0 8px 24px rgba(20,92,75,0.12);
+}
+.journey-icon-gold {
+  background: linear-gradient(135deg, var(--gold-light), #f5e5a0);
+  color: var(--gold-dark);
+}
+.journey-num {
+  font-size: 11px; font-weight: 800; color: var(--gray-400);
+  letter-spacing: 1px; margin-bottom: 6px;
+}
+.journey-step h4 {
+  font-size: 15px; font-weight: 700; color: var(--charcoal);
+  margin-bottom: 6px;
+}
+.journey-step p {
+  font-size: 13px; color: var(--gray-600); line-height: 1.55;
+}
+.journey-link {
+  display: inline-block; margin-top: 10px;
+  font-size: 12.5px; font-weight: 700; color: var(--green);
+  transition: color var(--transition);
+}
+.journey-link:hover { color: var(--green-dark); }
+.journey-connector {
+  flex: 0 0 32px; height: 2px;
+  background: linear-gradient(90deg, var(--green-mid), var(--gray-200));
+  margin-top: 28px; border-radius: 1px;
+}
+
+/* ═══ Philosophy ═══ */
+.philosophy-text {
+  max-width: 640px; margin: 0 auto; text-align: center;
+}
+.philosophy-text p {
+  font-size: 18px; line-height: 1.8; color: rgba(255,255,255,0.7);
+  margin-bottom: 12px;
+}
+.philosophy-text strong { color: var(--white); }
+.philosophy-outcomes {
+  display: flex; flex-wrap: wrap; justify-content: center;
+  gap: 12px; margin-top: 40px;
+}
+.outcome-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 12px 22px; border-radius: 12px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.08);
+  color: var(--gold); font-size: 14px; font-weight: 600;
+  transition: all var(--transition);
+}
+.outcome-item:hover {
+  background: rgba(255,255,255,0.1);
+  border-color: rgba(255,255,255,0.15);
+}
+.outcome-item span { color: rgba(255,255,255,0.85); }
+
+/* ═══ Always Improving ═══ */
+.improving-layout {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 56px; align-items: center;
+}
+.improving-quote {
+  background: var(--white); border-radius: 16px;
+  padding: 40px; border-left: 4px solid var(--gold);
+  box-shadow: 0 4px 24px rgba(0,0,0,0.04);
+}
+.improving-quote blockquote {
+  font-size: 20px; font-weight: 700; line-height: 1.5;
+  color: var(--charcoal); font-style: normal;
+  letter-spacing: -0.3px;
+}
+
+/* ═══ CTA Paths ═══ */
+.cta-paths {
+  display: flex; flex-wrap: wrap; gap: 12px;
+  justify-content: center; margin-top: 24px;
+}
+
 /* ═══ GBI Gateway ═══ */
 .gw-hero-section {
   background: linear-gradient(170deg, var(--gray-50) 0%, var(--white) 100%);
@@ -1055,6 +1152,10 @@ ul { list-style: none; }
   .portal-sidebar-logo { margin-bottom: 0; margin-right: 12px; }
   .readiness-checklist { grid-template-columns: 1fr 1fr; }
   .acc-grid { grid-template-columns: 1fr !important; }
+  .improving-layout { grid-template-columns: 1fr; gap: 32px; }
+  .journey { flex-wrap: wrap; gap: 16px; }
+  .journey-connector { display: none; }
+  .journey-step { flex: 0 0 calc(33% - 12px); }
 }
 
 @media (max-width: 600px) {
@@ -1088,4 +1189,9 @@ ul { list-style: none; }
   .readiness-checklist { grid-template-columns: 1fr; }
   .cs-nav { gap: 6px; }
   .cs-nav-link { padding: 8px 14px; font-size: 12px; }
+  .journey-step { flex: 0 0 100%; }
+  .cta-paths { flex-direction: column; }
+  .cta-paths .btn { width: 100%; justify-content: center; }
+  .philosophy-outcomes { gap: 8px; }
+  .outcome-item { padding: 10px 16px; font-size: 13px; }
 }

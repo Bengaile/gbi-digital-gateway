@@ -4,6 +4,29 @@ All notable changes to the GBI Digital Gateway project will be documented in thi
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.7.0] - 2025-07-07
+
+### Added
+
+- **The GBI Journey** — horizontal 5-step roadmap (Discovery → Client Success → Implementation → GBI Gateway → Growth) with icons, descriptions, and contextual links to each section. Collapses to a vertical grid on mobile.
+- **Philosophy section** ("We Build Business Systems") — dark-background section with three-paragraph statement and five outcome pills (Increase Revenue, Improve Efficiency, Reduce Manual Work, Financial Visibility, Repeatable Processes) with hover effects.
+- **Always Improving section** ("Every Client Makes GBI Better") — split layout with text and blockquote card reinforcing continuous improvement philosophy.
+- Multi-path CTA section — "Choose your path forward" with four buttons (Schedule a Discovery Call, Explore Client Success, Visit the GBI Gateway, See Our Services).
+- CSS for journey roadmap, connectors, philosophy outcomes, improving blockquote, and CTA paths with full responsive breakpoints.
+- New fade-in animation targets for journey steps, philosophy, and improving sections.
+
+### Changed
+
+- Hero subtitle updated from service-focused to outcome-focused: "Helping growing businesses replace chaos with repeatable business systems through financial clarity, smart automation, and practical technology."
+- Hero secondary CTA changed from "Tell Us About Your Business" to "See How It Works" linking to the Journey section.
+- GBI Gateway section description strengthened: "Your secure business operating platform" with expanded supporting text about connecting customers, vendors, employees, and processes.
+
+### Notes
+
+- All existing sections (Client Success Center, GBI Gateway, Portfolio, About, Contact) are preserved unchanged.
+- No real client data or credentials included.
+- The page now guides visitors through a logical journey from learning about GBI to becoming long-term clients.
+
 ## [0.6.0] - 2025-07-07
 
 ### Added
