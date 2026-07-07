@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 40" width="160" height="40">
+  <defs>
+    <linearGradient id="ng" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#D4AE00"/>
+      <stop offset="50%" stop-color="#C5993E"/>
+      <stop offset="100%" stop-color="#B08228"/>
+    </linearGradient>
+  </defs>
+  <!-- GBI -->
+  <text x="0" y="31" font-family="Georgia, 'Times New Roman', serif" font-size="30" font-weight="bold" fill="url(#ng)" letter-spacing="-1">GBI</text>
+  <!-- Chart bars -->
+  <rect x="55" y="17" width="5" height="8" rx="0.5" fill="url(#ng)"/>
+  <rect x="62" y="13" width="5" height="12" rx="0.5" fill="#1A1A1A"/>
+  <rect x="69" y="8" width="5" height="17" rx="0.5" fill="#165C3F"/>
+  <!-- Divider -->
+  <rect x="82" y="6" width="1.5" height="26" fill="#C5993E" rx="0.75"/>
+  <!-- PARTNERS -->
+  <text x="92" y="24" font-family="Georgia, 'Times New Roman', serif" font-size="19" font-weight="bold" fill="url(#ng)" letter-spacing="1">PARTNERS</text>
+</svg>

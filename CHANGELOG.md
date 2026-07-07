@@ -4,6 +4,23 @@ All notable changes to the GBI Digital Gateway project will be documented in thi
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.7.1] - 2025-07-07
+
+### Added
+
+- `website/gbi-logo.svg` — Full signature logo with updated banner: **Strategy | Systems | Advisory** (replaces "Advisory Accounting"). Includes GBI mark, bar chart icon, gold gradients, green ribbon banner, tagline, and EST. 2008.
+- `website/gbi-logo-nav.svg` — Compact navigation logo (GBI mark + PARTNERS text) for the top nav bar.
+- `branding/gbi-logo-full.svg` — Copy of full signature logo for branding reference.
+- `branding/gbi-logo-nav.svg` — Copy of nav logo for branding reference.
+- `branding/gbi-partners-logo-original.jpeg` — Original uploaded logo for reference.
+
+### Changed
+
+- Navigation now uses the real SVG logo (`gbi-logo-nav.svg`) instead of the placeholder green "G" square.
+- Hero section now displays the full signature logo (`gbi-logo.svg`) above the headline instead of a text badge.
+- Footer uses the nav logo SVG instead of placeholder marks.
+- Banner text updated from "ADVISORY ACCOUNTING" to **"STRATEGY | SYSTEMS | ADVISORY"** across all logo assets.
+
 ## [0.7.0] - 2025-07-07
 
 ### Added

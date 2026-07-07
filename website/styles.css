@@ -130,8 +130,11 @@ ul { list-style: none; }
   justify-content: space-between; height: 64px;
 }
 .nav-logo {
-  display: flex; align-items: center; gap: 10px;
+  display: flex; align-items: center;
   text-decoration: none;
+}
+.nav-logo-img {
+  height: 34px; width: auto;
 }
 .nav-logo-mark {
   display: flex; align-items: center; justify-content: center;
@@ -176,11 +179,11 @@ ul { list-style: none; }
 .hero-content {
   position: relative; max-width: 740px;
 }
-.hero-badge {
-  display: inline-block;
-  font-size: 12px; font-weight: 700; letter-spacing: 1.8px;
-  text-transform: uppercase; color: var(--gold-dark);
-  margin-bottom: 16px;
+.hero-logo {
+  margin-bottom: 28px;
+}
+.hero-logo-img {
+  height: 100px; width: auto; max-width: 100%;
 }
 .hero-title {
   font-size: clamp(36px, 5.5vw, 62px);
@@ -1166,6 +1169,7 @@ ul { list-style: none; }
   .section { padding: 72px 20px; }
   .hero { min-height: 80vh; padding: 100px 20px 60px; }
   .hero-title { font-size: 32px; }
+  .hero-logo-img { height: 72px; }
   .hero-actions { flex-direction: column; }
   .hero-actions .btn { width: 100%; justify-content: center; }
   .nav-links { display: none; }
