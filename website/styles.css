@@ -764,6 +764,8 @@ ul { list-style: none; }
   margin-bottom: 12px;
 }
 .philosophy-text strong { color: var(--white); }
+.philosophy-text-light p { color: var(--gray-600); }
+.philosophy-text-light strong { color: var(--charcoal); }
 .philosophy-outcomes {
   display: flex; flex-wrap: wrap; justify-content: center;
   gap: 12px; margin-top: 40px;
@@ -781,6 +783,14 @@ ul { list-style: none; }
   border-color: rgba(255,255,255,0.15);
 }
 .outcome-item span { color: rgba(255,255,255,0.85); }
+.philosophy-outcomes-light .outcome-item {
+  background: var(--white); border-color: var(--gray-200);
+  color: var(--green);
+}
+.philosophy-outcomes-light .outcome-item:hover {
+  background: var(--green-light); border-color: var(--green-mid);
+}
+.philosophy-outcomes-light .outcome-item span { color: var(--charcoal); }
 
 /* ═══ Always Improving ═══ */
 .improving-layout {
