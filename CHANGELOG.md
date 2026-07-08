@@ -4,6 +4,18 @@ All notable changes to the GBI Digital Gateway project will be documented in thi
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.1] - 2025-07-08
+
+### Changed
+
+- About page timeline heading updated from "Building GBI — Year by Year" to **"From Enterprise Experience to Local Impact"** — reflecting the arc from enterprise consulting to serving Northern Kentucky and Greater Cincinnati.
+- Enterprise experience date range updated from "2010s–2020s" to **"2010–Present"** for clarity and readability.
+
+### Content Rules
+
+- Timeline heading "From Enterprise Experience to Local Impact" is now permanent.
+- Date label "2010–Present" is now permanent. Do not revert to "2010s–2020s."
+
 ## [1.1.0] - 2025-07-08
 
 ### Changed
