@@ -1512,6 +1512,11 @@ ul { list-style: none; }
 .start-contact-item a:hover { color: var(--green); }
 .start-contact-item span { color: var(--gray-600); font-weight: 500; }
 
+.footer-logo-img {
+  height: 60px; width: auto; border-radius: 10px;
+  opacity: 0.85;
+}
+
 /* ═══ Responsive ═══ */
 @media (max-width: 900px) {
   .grid-3 { grid-template-columns: 1fr 1fr; }
