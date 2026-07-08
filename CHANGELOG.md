@@ -4,6 +4,53 @@ All notable changes to the GBI Digital Gateway project will be documented in thi
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.0] - 2025-07-07
+
+### Added
+
+- **Multi-page website architecture** — site refactored from single page to six separate HTML pages: Home, Services, Client Success, GBI Gateway, About, Contact.
+- `services.html` — Full services page organized around three pillars (Strategy, Systems, Growth) with 8 service cards per pillar, pillar headers, and inline CTAs.
+- `client-success.html` — Three professional consulting case studies (Retail Specialty Food, Professional Services, Website Modernization) with problem/solution/result format.
+- `gateway.html` — GBI Gateway platform page with 11 feature cards, vision section, and bridge CTA.
+- `about.html` — Professional About page with Gaile Mattison biography, Mission/Vision/Core Values cards, company timeline, and experience stats.
+- `contact.html` — Contact page with phone (859.222.8710), email, business hours, location (Union, Kentucky), Google Maps placeholder, and full contact form.
+- `docs/forms-library.md` — Complete GBI Forms Library with 20 forms across 5 categories (Marketing, Client Onboarding, Monthly Accounting, Advisory, Internal), each with purpose, fields, Google Sheets output, Drive destinations, and n8n automation notes.
+- `docs/gbi-method.md` — The GBI Method (Discover → Diagnose → Design → Deploy → Grow) with phase descriptions, service mappings, Gateway integration, onboarding alignment, and monthly operations cycle.
+- New CSS for page headers, service cards, pillar headers, case studies, about cards, values lists, experience stats, timeline, map placeholder, form title, and active nav states.
+- Hero badge ("GBI PARTNERS LLC") restored above headline.
+
+### Changed
+
+- Homepage hero updated: subtitle matches Phase 3 spec, secondary CTA changed to "Explore the GBI Gateway."
+- Service card descriptions updated to match Phase 3 spec language.
+- Navigation links now point to separate HTML pages instead of anchor sections.
+- Footer links updated across all pages for multi-page architecture.
+- `README.md` fully rewritten for Phase 3: includes page inventory, repo structure, development workflow, and current status.
+
+### Notes
+
+- All location references confirmed as Union, Kentucky (no Florence references remain).
+- No API keys, credentials, or real client data included.
+- Site remains static HTML/CSS/JavaScript — no frameworks.
+
+## [0.9.0] - 2025-07-07
+
+### Added
+
+- `website/about.html` — Professional About page with biography, education, 25+ year experience narrative, Mission/Vision/Values cards, four guiding principles, and career timeline (Foundation → Enterprise → 2008 Founded → Growth → Today).
+- `website/contact.html` — Contact page with four info cards (phone, email, hours, location), full contact form with interest checkboxes, Google Maps placeholder, "Book a Consultation" CTA card, and quick-info sidebar.
+- CSS for About page: `.about-layout`, `.photo-placeholder`, `.about-bio`, `.value-card`, `.value-icon`, `.principle`, `.timeline`, `.timeline-item`, `.timeline-marker`.
+- CSS for Contact page: `.contact-info-card`, `.contact-info-icon`, `.map-placeholder`, `.contact-cta-card`, `.contact-quick`.
+- Responsive rules for About and Contact page components at 900px and 600px breakpoints.
+
+### Notes
+
+- The website is now a complete 6-page professional consulting firm site: Home, Services, Client Success, GBI Gateway, About, Contact.
+- All pages share the same nav, footer, CSS, and JS.
+- All pages use Union, Kentucky as the location.
+- No frameworks introduced — remains static HTML/CSS/JavaScript.
+- No real client data or credentials included.
+
 ## [0.8.1] - 2025-07-07
 
 ### Changed
