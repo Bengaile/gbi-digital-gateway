@@ -4,6 +4,16 @@ All notable changes to the GBI Digital Gateway project will be documented in thi
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.1] - 2025-07-07
+
+### Changed
+
+- Refined About page timeline to align with GBI Partners brand and regional market focus.
+- Renamed 2025 milestone from "GBI Gateway Platform" to **"GBI Partners Launches in Northern Kentucky."**
+- Updated 2025 description to highlight Northern Kentucky – Greater Cincinnati market, Strategy/Systems/Growth methodology, and GBI Gateway platform development.
+- Renamed final timeline milestone from "Continued Growth" to **"The Journey Continues."**
+- Updated future description to emphasize continued investment in practical technology, AI-assisted workflows, and GBI Gateway across the Northern Kentucky – Greater Cincinnati region.
+
 ## [1.0.0] - 2025-07-07
 
 ### Added
