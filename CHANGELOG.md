@@ -4,6 +4,16 @@ All notable changes to the GBI Digital Gateway project will be documented in thi
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.3] - 2025-07-08
+
+### Changed
+
+- Corrected 2008 timeline entry on the About page. GBI Partners was founded to serve businesses throughout the **United States**, not specifically Northern Kentucky. Northern Kentucky – Greater Cincinnati is the current regional headquarters and market focus (2025), not the original founding location.
+
+### Notes
+
+- Factual requirement established: the 2008 founding entry must reference the United States. Northern Kentucky / Cincinnati should only appear in current-market or current-location contexts.
+
 ## [1.0.2] - 2025-07-08
 
 ### Added
