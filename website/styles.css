@@ -1512,9 +1512,18 @@ ul { list-style: none; }
 .start-contact-item a:hover { color: var(--green); }
 .start-contact-item span { color: var(--gray-600); font-weight: 500; }
 
-.footer-logo-img {
-  height: 60px; width: auto; border-radius: 10px;
-  opacity: 0.85;
+/* ─── Footer Wordmark ─── */
+.footer-wordmark {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 22px; font-weight: 700; color: var(--gold);
+  letter-spacing: 0.5px; line-height: 1;
+}
+.footer-tagline {
+  font-size: 13px; color: rgba(255,255,255,0.45);
+  margin-top: 10px; letter-spacing: 0.3px; line-height: 1.5;
+}
+.footer-brand {
+  padding-right: 32px;
 }
 
 /* ═══ Responsive ═══ */
