@@ -4,6 +4,24 @@ All notable changes to the GBI Digital Gateway project will be documented in thi
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.2] - 2025-07-08
+
+### Added
+
+- `website/start.html` — Dedicated QR code landing page at `/start` for business cards, brochures, flyers, and client handouts.
+  - Hero with "Financial Clarity for Growing Businesses" headline and "Schedule a Complimentary Consultation" CTA.
+  - Five numbered service cards: Accounting & Reporting, Advisory & Cash Flow Visibility, Business Process Improvement, Marketing & Digital Platforms, Automation & AI-Assisted Workflows.
+  - "Why GBI" section: "Built for Small Business Owners Who Need More Than Bookkeeping."
+  - Consultation CTA section.
+  - Contact card with Gaile Mattison's name, title, phone, email, website, and Northern Kentucky · Cincinnati location.
+  - Full SEO title and meta description.
+- CSS for `.start-services`, `.start-svc`, `.start-why`, `.start-contact-card` components with responsive breakpoints.
+
+### Notes
+
+- Page is not in the main navigation — accessible directly at `/start` for QR code use.
+- No API keys, credentials, or real client data included.
+
 ## [1.0.1] - 2025-07-07
 
 ### Changed
