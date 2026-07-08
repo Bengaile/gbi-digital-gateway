@@ -4,6 +4,23 @@ All notable changes to the GBI Digital Gateway project will be documented in thi
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.0] - 2025-07-08
+
+### Changed
+
+- Replaced entire About page timeline with the **canonical company history** — this is now the permanent source of truth:
+  - **2008** — GBI Partners Founded. Accounting, financial advisory, and financial systems consulting throughout the United States.
+  - **2011** — International Consulting Expansion. Enterprise financial systems consulting in Dubai and Abu Dhabi.
+  - **2010s–2020s** — Enterprise Finance & Technology Leadership. Consulting across healthcare, higher education, manufacturing, public sector, and commercial organizations. Services included financial systems implementations, accounting transformation, business process improvement, workflow automation, financial reporting modernization, and executive financial advisory.
+  - **2026** — Northern Kentucky Headquarters. Established headquarters in Union, Kentucky, serving Northern Kentucky and Greater Cincinnati.
+- Removed previous "2025 — GBI Partners Launches in Northern Kentucky" and "Future — The Journey Continues" entries which are superseded by this canonical version.
+
+### Content Rules Established
+
+- The 2008 founding entry must always reference the **United States**. GBI Partners operated across multiple states (South Carolina, Minnesota, South Dakota, Kentucky) before establishing Northern Kentucky as its headquarters.
+- **Northern Kentucky** is the current headquarters and primary service area — never the founding location.
+- This timeline must not be reverted, simplified, or replaced with earlier wording in any future update.
+
 ## [1.0.3] - 2025-07-08
 
 ### Changed
