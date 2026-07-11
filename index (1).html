@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sakura House | Japanese Kitchen &amp; Sushi Bar</title>
+<meta name="description" content="Sakura House — a warm, welcoming Japanese kitchen serving ramen, sushi, and comfort food made fresh every day.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<header class="site-header" id="top">
+  <div class="header-inner">
+    <a href="#top" class="logo" aria-label="Sakura House home">
+      <span class="logo-kanji">桜</span>
+      <span class="logo-text">
+        <span class="logo-title">Sakura House</span>
+        <span class="logo-sub">Japanese Kitchen &amp; Sushi Bar</span>
+      </span>
+    </a>
+
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="primaryNav" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav class="primary-nav" id="primaryNav">
+      <a href="#about" class="nav-link">About</a>
+      <a href="#featured" class="nav-link">Favorites</a>
+      <a href="#menu" class="nav-link">Menu</a>
+      <a href="#order" class="nav-link">Order Online</a>
+      <a href="#hours" class="nav-link">Hours &amp; Location</a>
+      <a href="#contact" class="nav-link">Contact</a>
+      <a href="#order" class="nav-cta">Order Online</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero" id="hero">
+    <span class="hero-kanji" aria-hidden="true">桜</span>
+    <div class="hero-content">
+      <p class="eyebrow">Welcome to</p>
+      <h1 class="hero-title">Sakura House</h1>
+      <p class="hero-tagline">Bowls of comfort. Bites of joy.<br>Real Japanese cooking, served with a smile.</p>
+      <div class="hero-actions">
+        <a href="#menu" class="btn btn-primary">View the Menu</a>
+        <a href="#contact" class="btn btn-outline">Reserve a Table</a>
+      </div>
+    </div>
+    <div class="hero-wave" aria-hidden="true"></div>
+  </section>
+
+  <!-- ===== ABOUT ===== -->
+  <section class="about" id="about">
+    <div class="section-inner about-grid">
+      <div class="about-art" aria-hidden="true">
+        <div class="about-art-block"></div>
+        <span class="about-art-kanji">和</span>
+      </div>
+      <div class="about-copy">
+        <p class="eyebrow">Our Story</p>
+        <h2 class="section-title">A little house, a lot of heart</h2>
+        <p>Sakura House started with one idea: Japanese food should feel like a warm hug, not a fancy formality. Every bowl of ramen is simmered low and slow. Every piece of sushi is rolled to order. Nothing sits under a heat lamp here.</p>
+        <p>We borrow techniques from home kitchens across Japan and serve them in a space that's easy, cheerful, and made for lingering — whether you're grabbing a quick bento on your lunch break or settling in for a long dinner with friends.</p>
+        <ul class="about-points">
+          <li><span>🍜</span> Broth simmered fresh, every single day</li>
+          <li><span>🍣</span> Sushi rice seasoned in small batches</li>
+          <li><span>🌱</span> Vegetarian &amp; gluten-free options available</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FEATURED MENU ===== -->
+  <section class="featured" id="featured">
+    <div class="section-inner">
+      <p class="eyebrow center">Guest Favorites</p>
+      <h2 class="section-title center">What everyone orders twice</h2>
+      <div class="featured-grid">
+        <article class="feature-card">
+          <div class="feature-media grad-ramen" aria-hidden="true"><span class="feature-icon">🍜</span></div>
+          <h3>Shoyu Ramen</h3>
+          <p>A rich soy-based broth, springy noodles, soft-boiled egg, and chashu pork.</p>
+          <span class="price">$15.50</span>
+        </article>
+        <article class="feature-card">
+          <div class="feature-media grad-sushi" aria-hidden="true"><span class="feature-icon">🍣</span></div>
+          <h3>Chef's Sushi Platter</h3>
+          <p>A chef-selected assortment of nigiri and maki, cut fresh to order.</p>
+          <span class="price">$22.00</span>
+        </article>
+        <article class="feature-card">
+          <div class="feature-media grad-teriyaki" aria-hidden="true"><span class="feature-icon">🍗</span></div>
+          <h3>Teriyaki Chicken</h3>
+          <p>Grilled chicken thigh glazed in our house teriyaki, served with steamed rice.</p>
+          <span class="price">$16.00</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FULL MENU ===== -->
+  <section class="menu" id="menu">
+    <div class="section-inner">
+      <p class="eyebrow center">The Menu</p>
+      <h2 class="section-title center">A taste of the full spread</h2>
+      <p class="section-lede center">A preview of what's cooking — our full menu changes seasonally.</p>
+
+      <div class="menu-grid">
+        <div class="menu-item">
+          <div class="menu-item-top">
+            <h3>Ramen</h3>
+            <span class="dots" aria-hidden="true"></span>
+            <span class="price">$14 – $17</span>
+          </div>
+          <p>Shoyu, miso, or spicy tonkotsu-style broth with fresh noodles.</p>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-top">
+            <h3>Sushi &amp; Sashimi</h3>
+            <span class="dots" aria-hidden="true"></span>
+            <span class="price">$8 – $24</span>
+          </div>
+          <p>Nigiri, maki rolls, and sashimi cut fresh daily by hand.</p>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-top">
+            <h3>Teriyaki Chicken</h3>
+            <span class="dots" aria-hidden="true"></span>
+            <span class="price">$16.00</span>
+          </div>
+          <p>Grilled and glazed in-house, served with rice and pickled vegetables.</p>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-top">
+            <h3>Bento Box</h3>
+            <span class="dots" aria-hidden="true"></span>
+            <span class="price">$18.50</span>
+          </div>
+          <p>A little bit of everything — protein, rice, salad, and a seasonal side.</p>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-top">
+            <h3>Miso Soup</h3>
+            <span class="dots" aria-hidden="true"></span>
+            <span class="price">$4.50</span>
+          </div>
+          <p>Silky tofu, wakame seaweed, and scallion in a savory dashi base.</p>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-top">
+            <h3>Matcha Dessert</h3>
+            <span class="dots" aria-hidden="true"></span>
+            <span class="price">$7.50</span>
+          </div>
+          <p>Matcha soft serve or mochi — a gentle, earthy way to end the meal.</p>
+        </div>
+      </div>
+
+      <p class="menu-note">Full menu, allergen info, and daily specials available in-house.</p>
+    </div>
+  </section>
+
+  <!-- ===== ORDER ONLINE ===== -->
+  <section class="order-online" id="order">
+    <div class="section-inner">
+      <p class="eyebrow center">Order Online</p>
+      <h2 class="section-title center">Build your order</h2>
+      <p class="section-lede center">Pick your favorites, choose pickup or delivery, and we'll have it ready.</p>
+
+      <div class="order-layout">
+
+        <!-- Menu cards -->
+        <div class="order-menu">
+          <div class="order-grid">
+
+            <article class="order-card" data-id="sushi" data-name="Sakura Sushi Roll" data-price="12.99">
+              <div class="order-card-media grad-sushi" aria-hidden="true"><span>🍣</span></div>
+              <div class="order-card-body">
+                <h3>Sakura Sushi Roll</h3>
+                <p>Fresh maki roll, chef's daily selection.</p>
+                <span class="price">$12.99</span>
+                <div class="order-card-controls">
+                  <div class="qty-stepper" role="group" aria-label="Quantity">
+                    <button type="button" class="qty-btn qty-minus" aria-label="Decrease quantity">−</button>
+                    <span class="qty-value" aria-live="polite">1</span>
+                    <button type="button" class="qty-btn qty-plus" aria-label="Increase quantity">+</button>
+                  </div>
+                  <button type="button" class="btn btn-primary btn-add">Add to Order</button>
+                </div>
+              </div>
+            </article>
+
+            <article class="order-card" data-id="ramen" data-name="Tonkotsu Ramen" data-price="15.99">
+              <div class="order-card-media grad-ramen" aria-hidden="true"><span>🍜</span></div>
+              <div class="order-card-body">
+                <h3>Tonkotsu Ramen</h3>
+                <p>Rich pork-bone broth, noodles, soft egg.</p>
+                <span class="price">$15.99</span>
+                <div class="order-card-controls">
+                  <div class="qty-stepper" role="group" aria-label="Quantity">
+                    <button type="button" class="qty-btn qty-minus" aria-label="Decrease quantity">−</button>
+                    <span class="qty-value" aria-live="polite">1</span>
+                    <button type="button" class="qty-btn qty-plus" aria-label="Increase quantity">+</button>
+                  </div>
+                  <button type="button" class="btn btn-primary btn-add">Add to Order</button>
+                </div>
+              </div>
+            </article>
+
+            <article class="order-card" data-id="bento" data-name="Chicken Teriyaki Bento" data-price="17.99">
+              <div class="order-card-media grad-teriyaki" aria-hidden="true"><span>🍱</span></div>
+              <div class="order-card-body">
+                <h3>Chicken Teriyaki Bento</h3>
+                <p>Grilled teriyaki chicken, rice, seasonal sides.</p>
+                <span class="price">$17.99</span>
+                <div class="order-card-controls">
+                  <div class="qty-stepper" role="group" aria-label="Quantity">
+                    <button type="button" class="qty-btn qty-minus" aria-label="Decrease quantity">−</button>
+                    <span class="qty-value" aria-live="polite">1</span>
+                    <button type="button" class="qty-btn qty-plus" aria-label="Increase quantity">+</button>
+                  </div>
+                  <button type="button" class="btn btn-primary btn-add">Add to Order</button>
+                </div>
+              </div>
+            </article>
+
+            <article class="order-card" data-id="miso" data-name="Miso Soup" data-price="4.99">
+              <div class="order-card-media grad-miso" aria-hidden="true"><span>🥣</span></div>
+              <div class="order-card-body">
+                <h3>Miso Soup</h3>
+                <p>Tofu, wakame, and scallion in savory dashi.</p>
+                <span class="price">$4.99</span>
+                <div class="order-card-controls">
+                  <div class="qty-stepper" role="group" aria-label="Quantity">
+                    <button type="button" class="qty-btn qty-minus" aria-label="Decrease quantity">−</button>
+                    <span class="qty-value" aria-live="polite">1</span>
+                    <button type="button" class="qty-btn qty-plus" aria-label="Increase quantity">+</button>
+                  </div>
+                  <button type="button" class="btn btn-primary btn-add">Add to Order</button>
+                </div>
+              </div>
+            </article>
+
+            <article class="order-card" data-id="matcha" data-name="Matcha Ice Cream" data-price="6.99">
+              <div class="order-card-media grad-matcha" aria-hidden="true"><span>🍨</span></div>
+              <div class="order-card-body">
+                <h3>Matcha Ice Cream</h3>
+                <p>Creamy, earthy, and lightly sweet.</p>
+                <span class="price">$6.99</span>
+                <div class="order-card-controls">
+                  <div class="qty-stepper" role="group" aria-label="Quantity">
+                    <button type="button" class="qty-btn qty-minus" aria-label="Decrease quantity">−</button>
+                    <span class="qty-value" aria-live="polite">1</span>
+                    <button type="button" class="qty-btn qty-plus" aria-label="Increase quantity">+</button>
+                  </div>
+                  <button type="button" class="btn btn-primary btn-add">Add to Order</button>
+                </div>
+              </div>
+            </article>
+
+            <article class="order-card" data-id="greentea" data-name="Green Tea" data-price="3.99">
+              <div class="order-card-media grad-tea" aria-hidden="true"><span>🍵</span></div>
+              <div class="order-card-body">
+                <h3>Green Tea</h3>
+                <p>Hot or iced, brewed fresh.</p>
+                <span class="price">$3.99</span>
+                <div class="order-card-controls">
+                  <div class="qty-stepper" role="group" aria-label="Quantity">
+                    <button type="button" class="qty-btn qty-minus" aria-label="Decrease quantity">−</button>
+                    <span class="qty-value" aria-live="polite">1</span>
+                    <button type="button" class="qty-btn qty-plus" aria-label="Increase quantity">+</button>
+                  </div>
+                  <button type="button" class="btn btn-primary btn-add">Add to Order</button>
+                </div>
+              </div>
+            </article>
+
+          </div>
+        </div>
+
+        <!-- Live order summary -->
+        <aside class="order-summary" id="orderSummary" aria-label="Your order summary">
+          <h3>Your Order</h3>
+
+          <ul class="summary-items" id="summaryItems">
+            <li class="summary-empty" id="summaryEmpty">Your order is empty. Add something delicious!</li>
+          </ul>
+
+          <div class="summary-total-row">
+            <span>Total</span>
+            <span id="summaryTotal">$0.00</span>
+          </div>
+
+          <form class="order-form" id="orderForm" novalidate>
+            <div class="form-row">
+              <label for="orderName">Name</label>
+              <input type="text" id="orderName" name="orderName" placeholder="Your name" required>
+            </div>
+
+            <div class="form-row">
+              <label for="orderPhone">Phone Number</label>
+              <input type="tel" id="orderPhone" name="orderPhone" placeholder="(555) 555-5555" required>
+            </div>
+
+            <fieldset class="form-row fulfillment-row">
+              <legend>Pickup or Delivery</legend>
+              <div class="fulfillment-options">
+                <label class="radio-pill">
+                  <input type="radio" name="fulfillment" value="pickup" checked>
+                  <span>Pickup</span>
+                </label>
+                <label class="radio-pill">
+                  <input type="radio" name="fulfillment" value="delivery">
+                  <span>Delivery</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <div class="form-row">
+              <label for="orderNotes">Special Instructions</label>
+              <textarea id="orderNotes" name="orderNotes" rows="3" placeholder="Allergies, spice level, extra napkins..."></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block" id="submitOrder">Submit Order</button>
+            <p class="form-status" id="orderStatus" role="status"></p>
+          </form>
+        </aside>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== HOURS & LOCATION ===== -->
+  <section class="hours" id="hours">
+    <div class="section-inner hours-grid">
+      <div class="hours-card">
+        <p class="eyebrow">Hours</p>
+        <h2 class="section-title">When we're open</h2>
+        <table class="hours-table">
+          <tbody>
+            <tr><th>Monday – Thursday</th><td>11:00 AM – 9:00 PM</td></tr>
+            <tr><th>Friday – Saturday</th><td>11:00 AM – 10:00 PM</td></tr>
+            <tr><th>Sunday</th><td>12:00 PM – 8:00 PM</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="location-card">
+        <p class="eyebrow">Location</p>
+        <h2 class="section-title">Come find us</h2>
+        <address>
+          123 Maple Street<br>
+          Florence, KY 41042
+        </address>
+        <p class="hours-note">Street parking available, plus a small lot behind the building.</p>
+        <div class="map-placeholder" aria-hidden="true">
+          <span>🗺️ Map coming soon</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONTACT ===== -->
+  <section class="contact" id="contact">
+    <div class="section-inner contact-grid">
+      <div class="contact-copy">
+        <p class="eyebrow">Get in Touch</p>
+        <h2 class="section-title">Reserve a table or say hello</h2>
+        <p>Have a big group, a special occasion, or just a question about the menu? We'd love to hear from you.</p>
+        <ul class="contact-list">
+          <li><strong>Phone</strong><a href="tel:+18595551234">(859) 555-1234</a></li>
+          <li><strong>Email</strong><a href="mailto:hello@sakurahouse.example">hello@sakurahouse.example</a></li>
+        </ul>
+      </div>
+      <form class="contact-form" id="contactForm" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+        <div class="form-row">
+          <label for="name">Name</label>
+          <input type="text" id="name" name="name" placeholder="Your name" required>
+        </div>
+        <div class="form-row">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" placeholder="you@example.com" required>
+        </div>
+        <div class="form-row">
+          <label for="party">Party Size</label>
+          <input type="number" id="party" name="party" min="1" max="20" placeholder="2">
+        </div>
+        <div class="form-row">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" rows="4" placeholder="Tell us about your visit..." required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Send Request</button>
+        <p class="form-status" id="formStatus" role="status"></p>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<!-- ===== FOOTER ===== -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <a href="#top" class="logo footer-logo">
+      <span class="logo-kanji">桜</span>
+      <span class="logo-text">
+        <span class="logo-title">Sakura House</span>
+        <span class="logo-sub">Japanese Kitchen &amp; Sushi Bar</span>
+      </span>
+    </a>
+    <nav class="footer-nav">
+      <a href="#about">About</a>
+      <a href="#menu">Menu</a>
+      <a href="#hours">Hours &amp; Location</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="footer-social" aria-label="Social media">
+      <a href="#" aria-label="Instagram">IG</a>
+      <a href="#" aria-label="Facebook">FB</a>
+      <a href="#" aria-label="Yelp">Yelp</a>
+    </div>
+  </div>
+  <p class="footer-copy">© <span id="year"></span> Sakura House. Made with rice, riso, and love.</p>
+</footer>
+
+<button id="backToTop" class="back-to-top" aria-label="Back to top">↑</button>
+
+<script src="script.js"></script>
+</body>
+</html>
