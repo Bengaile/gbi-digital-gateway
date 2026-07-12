@@ -55,7 +55,7 @@ ul { list-style: none; }
 /* ─── Layout ─── */
 .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
 .section { padding: 100px 24px; }
-.section-alt { background: var(--gray-50); }
+.section-alt { background: #FAFBFC; }
 .section-dark { background: var(--gray-900); }
 .section-cta {
   background: linear-gradient(135deg, var(--green) 0%, var(--green-dark) 100%);
@@ -165,16 +165,16 @@ ul { list-style: none; }
 
 /* ═══ Hero ═══ */
 .hero {
-  position: relative; min-height: 92vh;
+  position: relative; min-height: 74vh;
   display: flex; align-items: center;
-  padding: 140px 24px 100px;
+  padding: 100px 24px 56px;
   overflow: hidden;
 }
 .hero-bg {
   position: absolute; inset: 0;
   background:
-    radial-gradient(ellipse at 80% 20%, rgba(243,202,3,0.06) 0%, transparent 50%),
-    linear-gradient(170deg, var(--white) 0%, var(--green-light) 50%, var(--green-mid) 100%);
+    radial-gradient(ellipse at 80% 20%, rgba(243,202,3,0.05) 0%, transparent 50%),
+    linear-gradient(170deg, var(--white) 0%, #FAFBFC 100%);
 }
 .hero-content {
   position: relative; max-width: 720px;
@@ -1318,8 +1318,8 @@ ul { list-style: none; }
 
 /* ═══ Page Header ═══ */
 .page-header {
-  padding: 140px 24px 60px;
-  background: linear-gradient(170deg, var(--white) 0%, var(--green-light) 100%);
+  padding: 110px 24px 44px;
+  background: linear-gradient(170deg, var(--white) 0%, #FAFBFC 100%);
   text-align: center;
 }
 .page-title {
@@ -1557,7 +1557,7 @@ ul { list-style: none; }
   .start-contact-card { padding: 28px 24px; }
   .gw-bridge-card { padding: 36px 24px; }
   .section { padding: 72px 20px; }
-  .hero { min-height: 85vh; padding: 110px 20px 72px; }
+  .hero { min-height: 70vh; padding: 100px 20px 60px; }
   .hero-title { font-size: 32px; }
   .nav-logo-img { height: 36px; }
   .hero-actions { flex-direction: column; }

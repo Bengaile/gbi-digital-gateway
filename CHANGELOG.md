@@ -4,6 +4,17 @@ All notable changes to the GBI Digital Gateway project will be documented in thi
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.2.0] - 2025-07-12
+
+### Changed
+
+- Reduced Hero section height by ~20% for improved visual balance — feature cards visible sooner.
+- Updated page backgrounds from green-tinted gradients to clean enterprise white (`#FAFBFC`) across hero, page headers, and section-alt areas.
+- Revised GBI Gateway headline to **"One Secure Platform for Running Your Business"**.
+- Revised GBI Gateway subtitle to emphasize document collection, workflow automation, client communication, and financial visibility.
+- Improved spacing between Hero and feature card sections.
+- Refined overall SaaS presentation while preserving existing GBI branding, green accents, gold accents, cards, buttons, and icons.
+
 ## [1.1.1] - 2025-07-08
 
 ### Changed
