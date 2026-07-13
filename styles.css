@@ -174,7 +174,7 @@ ul { list-style: none; }
   position: absolute; inset: 0;
   background:
     radial-gradient(ellipse at 80% 20%, rgba(243,202,3,0.05) 0%, transparent 50%),
-    linear-gradient(170deg, var(--white) 0%, #FAFBFC 100%);
+    linear-gradient(170deg, #EEF4F2 0%, #E2EDEA 100%);
 }
 .hero-content {
   position: relative; max-width: 720px;
