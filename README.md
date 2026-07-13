@@ -1,87 +1,67 @@
-# GBI Digital Gateway
+# GBI Digital Gateway — Static Prototype
 
-**A secure digital business platform developed by GBI Partners LLC.**
-
-*Financial Clarity for Growing Businesses.*
+**Phase 2 Deliverable**
 
 ---
 
-## Company & Platform
+## What This Is
 
-**GBI Partners LLC** is the company — a boutique business advisory firm based in Union, Kentucky that combines strategy, systems, and growth services to help small businesses operate with clarity and confidence.
+A static HTML/CSS/JavaScript prototype of the GBI Digital Gateway platform landing page. This is a design and layout prototype — not a production application. It contains no backend, no authentication, no live integrations, and no real client data.
 
-**GBI Gateway** is the technology platform — the secure business operations hub that powers GBI Partners' services, connecting client portals, document management, financial dashboards, and automation in one place.
+## How to View
 
-## Current Status
+Open `index.html` in any modern web browser:
 
-| Milestone | Status |
-|-----------|--------|
-| Repository Foundation | ✅ Complete |
-| Documentation Framework | ✅ Complete |
-| Brand Refinement | ✅ Complete |
-| Multi-Page Website | ✅ Complete |
-| GBI Method Documentation | ✅ Complete |
-| GBI Forms Library Documentation | ✅ Complete |
-| Client Intake Workflow | 🔲 Not Started |
-| Portal & Automation | 🔲 Not Started |
+```bash
+# From the repository root
+open website/index.html
 
-**Current phase:** Phase 3 — Static multi-page website and documentation complete.
+# Or on Windows
+start website/index.html
 
-## Website Pages
-
-| Page | File | Description |
-|------|------|-------------|
-| Home | `index.html` | Hero, service pillars, philosophy, CTA |
-| Services | `services.html` | Strategy, Systems, Growth — full service listings |
-| Client Success | `client-success.html` | Case studies and engagement outcomes |
-| GBI Gateway | `gateway.html` | Platform overview with 11 feature cards |
-| About | `about.html` | Professional bio, mission/vision/values, timeline |
-| Contact | `contact.html` | Contact form, phone, email, hours, map placeholder |
-
-## Repository Structure
-
-```
-gbi-digital-gateway/
-├── website/                    Static website (HTML/CSS/JS)
-│   ├── index.html
-│   ├── services.html
-│   ├── client-success.html
-│   ├── gateway.html
-│   ├── about.html
-│   ├── contact.html
-│   ├── styles.css
-│   ├── app.js
-│   └── gbi-logo.png
-├── docs/
-│   ├── PROJECT-BLUEPRINT.md
-│   ├── ROADMAP.md
-│   ├── SECURITY.md
-│   ├── gbi-method.md
-│   ├── forms-library.md
-│   └── manuals/
-│       ├── operations-manual-v1.html
-│       └── operations-manual-v2.html
-├── branding/
-├── assets/
-├── prompts/
-├── templates/
-├── README.md
-├── CHANGELOG.md
-└── .gitignore
+# Or on Linux
+xdg-open website/index.html
 ```
 
-## Development Workflow
+No build tools, npm install, or dev server required. Just open the file.
 
-1. **Edit** — Make changes in VS Code
-2. **Save** — Save files
-3. **Test** — Preview in Live Server
-4. **Commit** — `git add . && git commit -m "description"`
-5. **Push** — `git push origin main`
+## What's Included
 
-## Security
+| File | Purpose |
+|------|---------|
+| `index.html` | Main page with all sections |
+| `styles.css` | Complete stylesheet with design tokens, layout, and responsive breakpoints |
+| `app.js` | Navigation toggle, scroll animations, and dashboard counter animations |
+| `README.md` | This file |
 
-This is a **private repository**. See `docs/SECURITY.md` for the complete policy.
+## Sections
+
+1. **Hero** — Brand statement, tagline, and primary call to action.
+2. **What the Gateway Does** — Six capability cards covering the platform's scope.
+3. **Client Document Intake** — Step-by-step intake flow with a mock document tracker.
+4. **Workflow Automation** — Three trigger-based workflow examples.
+5. **Financial Operations Dashboard** — Three animated metric cards with sample data.
+6. **Future Client Portal** — Mock portal interface showing planned functionality.
+7. **Security & Privacy** — Six security principles.
+8. **Roadmap** — Current phase indicator with all six phases.
+
+## Design Tokens
+
+| Token | Value | Usage |
+|-------|-------|-------|
+| Green | `#145C4B` | Primary brand color |
+| Green Dark | `#0E3F34` | Gradients and hover states |
+| Gold | `#F3CA03` | Accent, CTAs, highlights |
+| Charcoal | `#161622` | Text, dark backgrounds |
+| Gray 50 | `#F7F8FA` | Alternate section backgrounds |
+
+## Important Notes
+
+- All data shown is **fictional sample data**. No real client information is included.
+- No API keys, credentials, or secrets are present in these files.
+- This prototype is responsive across desktop, tablet, and mobile viewports.
+- This is a Phase 2 deliverable. It will be replaced or extended in future phases as the platform evolves.
 
 ---
 
-© 2008–2026 GBI Partners LLC. All rights reserved.
+*See the [Project Blueprint](../docs/PROJECT-BLUEPRINT.md) and [Roadmap](../docs/ROADMAP.md) for the full platform plan.*
