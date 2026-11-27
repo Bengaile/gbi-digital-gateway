@@ -104,7 +104,38 @@
 </head>
 <body>
 
-  <nav class="nav" id="nav">
+  <nav  <!-- Scrolling banner above navigation -->
+  <aside class="gbi-announcement" aria-label="Project availability">
+    <a class="gbi-announcement-link" href="contact.html">
+      <div class="gbi-announcement-track">
+        <span>
+          NOW BOOKING: Year-End 2026 &amp; Early 2027
+          • 1099 Preparation &amp; Filing Support
+          • Account Cleanup &amp; Reconciliations
+          • Finance Projects
+          • Contact GBI Partners →
+        </span>
+        <span aria-hidden="true">
+          NOW BOOKING: Year-End 2026 &amp; Early 2027
+          • 1099 Preparation &amp; Filing Support
+          • Account Cleanup &amp; Reconciliations
+          • Finance Projects
+          • Contact GBI Partners →
+        </span>
+      </div>
+    </a>
+
+    <button type="button"
+      aria-label="Pause scrolling announcement"
+      aria-pressed="false"
+      onclick="
+        const paused = this.parentElement.classList.toggle('is-paused');
+        this.textContent = paused ? 'Play' : 'Pause';
+        this.setAttribute('aria-pressed', String(paused));
+      ">
+      Pause
+    </button>
+  </aside> class="nav" id="nav">
     <div class="nav-inner container">
       <a href="index.html" class="nav-logo"><img src="gbi-logo.png" alt="GBI Partners LLC" class="nav-logo-img"></a>
       <div class="nav-links" id="nav-links">
