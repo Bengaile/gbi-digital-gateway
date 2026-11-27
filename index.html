@@ -94,7 +94,35 @@
       display: none;
     }
   }
-</style>
+/* Reduce empty space in the Home page introduction. */
+header.hero {
+  min-height: 0;
+  padding: 96px 24px 32px;
+}
+
+.hero .hero-badge {
+  margin-bottom: 12px;
+}
+
+.hero .hero-methodology {
+  margin-top: 14px;
+}
+
+.hero .hero-subtitle {
+  margin-top: 14px;
+}
+
+.hero .hero-actions {
+  margin-top: 22px;
+}
+
+@media (max-width: 600px) {
+  header.hero {
+    min-height: 0;
+    padding: 92px 20px 28px;
+  }
+}
+    </style>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="GBI Partners LLC — Business advisory, intelligent systems, and trusted advisory for growing businesses. Strategy | Systems | Growth.">
