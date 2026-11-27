@@ -1,6 +1,99 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
+ <style>
+  .gbi-announcement {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 101;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    background: #F3CA03;
+    color: #143F34;
+  }
+
+  .gbi-announcement-link {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .gbi-announcement-track {
+    display: flex;
+    width: max-content;
+    animation: gbi-scroll 32s linear infinite;
+  }
+
+  .gbi-announcement-track span {
+    flex-shrink: 0;
+    padding-right: 60px;
+    white-space: nowrap;
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  .gbi-announcement:hover .gbi-announcement-track,
+  .gbi-announcement:focus-within .gbi-announcement-track,
+  .gbi-announcement.is-paused .gbi-announcement-track {
+    animation-play-state: paused;
+  }
+
+  .gbi-announcement button {
+    flex-shrink: 0;
+    margin: 0 12px;
+    padding: 3px 10px;
+    border: 1px solid #143F34;
+    border-radius: 5px;
+    background: #F3CA03;
+    color: #143F34;
+    font: inherit;
+    font-size: 12px;
+    cursor: pointer;
+  }
+
+  /* Move the existing navigation below the banner. */
+  #nav {
+    top: 44px;
+  }
+
+  /* Make room for the banner. */
+  body {
+    padding-top: 44px;
+  }
+
+  html {
+    scroll-padding-top: 132px;
+  }
+
+  @keyframes gbi-scroll {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .gbi-announcement-track {
+      animation: none;
+      width: auto;
+    }
+
+    .gbi-announcement-track span {
+      white-space: normal;
+      padding: 0 12px;
+      font-size: 11px;
+      line-height: 1.3;
+    }
+
+    .gbi-announcement-track span[aria-hidden="true"],
+    .gbi-announcement button {
+      display: none;
+    }
+  }
+</style>
+  <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="GBI Partners services — Strategy, Systems, and Growth solutions for growing businesses.">
