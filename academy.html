@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <style>
+  .gbi-announcement {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 101;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    background: #F3CA03;
+    color: #143F34;
+  }
+
+  .gbi-announcement-link {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .gbi-announcement-track {
+    display: flex;
+    width: max-content;
+    animation: gbi-scroll 32s linear infinite;
+  }
+
+  .gbi-announcement-track span {
+    flex-shrink: 0;
+    padding-right: 60px;
+    white-space: nowrap;
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  .gbi-announcement:hover .gbi-announcement-track,
+  .gbi-announcement:focus-within .gbi-announcement-track,
+  .gbi-announcement.is-paused .gbi-announcement-track {
+    animation-play-state: paused;
+  }
+
+  .gbi-announcement button {
+    flex-shrink: 0;
+    margin: 0 12px;
+    padding: 3px 10px;
+    border: 1px solid #143F34;
+    border-radius: 5px;
+    background: #F3CA03;
+    color: #143F34;
+    font: inherit;
+    font-size: 12px;
+    cursor: pointer;
+  }
+
+  /* Move the existing navigation below the banner. */
+  #nav {
+    top: 44px;
+  }
+
+  /* Make room for the banner. */
+  body {
+    padding-top: 44px;
+  }
+
+  html {
+    scroll-padding-top: 132px;
+  }
+
+  @keyframes gbi-scroll {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .gbi-announcement-track {
+      animation: none;
+      width: auto;
+    }
+
+    .gbi-announcement-track span {
+      white-space: normal;
+      padding: 0 12px;
+      font-size: 11px;
+      line-height: 1.3;
+    }
+
+    .gbi-announcement-track span[aria-hidden="true"],
+    .gbi-announcement button {
+      display: none;
+    }
+  }
+/* Reduce empty space in the Home page introduction. */
+header.hero {
+  min-height: 0;
+  padding: 96px 24px 32px;
+}
+
+.hero .hero-badge {
+  margin-bottom: 12px;
+}
+
+.hero .hero-methodology {
+  margin-top: 14px;
+}
+
+.hero .hero-subtitle {
+  margin-top: 14px;
+}
+
+.hero .hero-actions {
+  margin-top: 22px;
+}
+
+@media (max-width: 600px) {
+  header.hero {
+    min-height: 0;
+    padding: 92px 20px 28px;
+  }
+}
+    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Print a free year-end checklist, ask about local GBI workshops or request the 2026 Tax-Ready Kit release notice.">
+  <meta name="theme-color" content="#145C4B">
+  <title>GBI Business Academy | Year-End Checklist &amp; Workshops</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'><rect width='36' height='36' rx='8' fill='%23145C4B'/><text x='18' y='24' text-anchor='middle' font-family='system-ui' font-size='18' font-weight='800' fill='white'>G</text></svg>">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#faf8f1;color:#103f39;font:17px/1.55 system-ui}main{width:min(1120px,90%);margin:auto}main a{color:inherit;text-underline-offset:5px;font-weight:650}section{background:radial-gradient(circle at 90% 0,#25745e,transparent 52%),#063d36;color:white;padding:clamp(26px,5vw,72px);border-radius:22px;display:grid;grid-template-columns:1.4fr 1fr;gap:5%;align-items:center}small{font:bold 12px system-ui;letter-spacing:2px;text-transform:uppercase}section small{color:#f3ca03}h1,h2{font:normal clamp(42px,5vw,72px)/1.06 Georgia;margin:20px 0;letter-spacing:-.035em}h2{font-size:32px}.checksheet,article{border-radius:14px;padding:26px}.checksheet{background:#fffdf7;color:#103f39;transform:rotate(1deg)}label{display:block;padding:11px 0;border-top:1px solid #dadfd5;cursor:pointer}input{accent-color:#106454;width:17px;height:17px}main button,.cta{display:inline-block;background:#f3ca03;color:#123832;border:0;padding:12px 18px;border-radius:7px;font: bold 15px system-ui;text-decoration:none;cursor:pointer}div.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:20px}article{background:white;border:1px solid #deded3;display:flex;flex-direction:column}article p{margin:0 0 24px}article a{margin-top:auto}main button{background:#dfefe6}main a:hover,main button:hover{opacity:.8}@media(max-width:810px){section,div.grid{grid-template-columns:1fr;gap:20px}.checksheet{transform:none}}@media print{nav,.footer,.gbi-announcement,.grid.grid,main button,.cta{display:none}section{display:block;color:black;padding:0}.checksheet{transform:none}}
+
+main{padding:102px 0 40px}main p{margin:16px 0}main a{text-decoration:underline}main .cta{text-decoration:none}main section h1{color:white}main article a{margin-top:auto}main .privacy{text-align:center;font-size:14px}
+@media print{main,body{padding:0!important}main section{background:white}main section h1,main section small{color:black}main .privacy{display:none}nav,.footer,.gbi-announcement{display:none!important}main section:after{content:"GBI Partners LLC   •   gbipartnersllc.com/academy.html"}}
+</style></head>
+<body>
+
+ <!-- Scrolling banner above navigation -->
+  <aside class="gbi-announcement" aria-label="Project availability">
+    <a class="gbi-announcement-link" href="contact.html">
+      <div class="gbi-announcement-track">
+        <span>
+          NOW BOOKING: Year-End 2026 &amp; Early 2027
+          • 1099 Preparation &amp; Filing Support
+          • Account Cleanup &amp; Reconciliations
+          • Finance Projects
+          • Contact GBI Partners →
+        </span>
+        <span aria-hidden="true">
+          NOW BOOKING: Year-End 2026 &amp; Early 2027
+          • 1099 Preparation &amp; Filing Support
+          • Account Cleanup &amp; Reconciliations
+          • Finance Projects
+          • Contact GBI Partners →
+        </span>
+      </div>
+    </a>
+
+    <button type="button"
+      aria-label="Pause scrolling announcement"
+      aria-pressed="false"
+      onclick="
+        const paused = this.parentElement.classList.toggle('is-paused');
+        this.textContent = paused ? 'Play' : 'Pause';
+        this.setAttribute('aria-pressed', String(paused));
+      ">
+      Pause
+    </button>
+ </aside>
+
+<nav class="nav" id="nav">
+  <div class="nav-inner container">
+      <a href="index.html" class="nav-logo"><img src="gbi-logo.png" alt="GBI Partners LLC" class="nav-logo-img"></a>
+      <div class="nav-links" id="nav-links">
+        <a href="services.html">Services</a>
+        <a href="client-success.html">Client Success</a>
+        <a href="academy.html" aria-current="page" class="nav-active">GBI Academy</a>
+        <a href="gateway.html">GBI Gateway</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="contact.html" class="btn btn-sm btn-gold">Book a Consultation</a>
+      </div>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+
+  <main>
+<section>
+<div>
+<small>GBI Business Academy</small>
+<h1>Get your business ready for year-end.</h1>
+<p>Start with one bank statement. Match the ending balance to your books, flag anything you can’t explain, then work through the remaining four checks.</p>
+<a class=cta href="#options">Explore tools and workshops ↓</a>
+</div>
+<aside class="checksheet">
+<small style="color:#176853">2026 &nbsp; / &nbsp; Quick check</small>
+<h2>Five things to check</h2>
+<label>
+<input type=checkbox> Reconcile bank and card accounts.</label>
+<label>
+<input type=checkbox> Follow up on unpaid invoices.</label>
+<label>
+<input type=checkbox> Match receipts to expenses.</label>
+<label>
+<input type=checkbox> Flag missing vendor W-9s.</label>
+<label>
+<input type=checkbox> List questions for your tax preparer.</label>
+<button onclick="window.print()">Print my checklist</button>
+</aside>
+</section>
+<div class=grid id=options>
+<article>
+<small>01 &nbsp; / &nbsp; Work at your pace</small>
+<h2>Year-End &amp; Tax-Ready Kit</h2>
+<p>Gather your records and keep a list of missing items for your accountant. Ask us when the full 2026 kit will be available.</p>
+<a href="mailto:academy@gbipartnersllc.com?subject=Please%20notify%20me%20about%20the%202026%20kit">Email for a release notice ↗</a>
+</article>
+<article>
+<small>02 &nbsp; / &nbsp; Learn together</small>
+<h2>2027 workshops</h2>
+<p>Interested in digital cleanup, AI for everyday office tasks or 1099 preparation? Tell us which topic you’d attend in Rochester, MN or Union, KY.</p>
+<a href="mailto:workshops@gbipartnersllc.com?subject=Workshop%20interest&amp;body=Preferred%20city%3A%20%0ATopic%3A%20%0AI%20would%20like%20to%20attend%20or%20host%3A%20">Email about a workshop ↗</a>
+</article>
+<article>
+<small>03 &nbsp; / &nbsp; Work with Gaile</small>
+<h2>Bring a problem</h2>
+<p>Still entering the same invoice twice? Walk through your process with Gaile Mattison and identify where your systems could share the work.</p>
+<a href="mailto:info@gbipartnersllc.com?subject=Project%20consultation">Email Gaile about a project ↗</a>
+</article>
+</div><p class="privacy">Inquiry links open your email app. Please leave tax IDs and financial records out of your message.</p></main>
+<footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-links"><h5>Services</h5><a href="services.html#strategy">Strategy</a><a href="services.html#systems">Systems</a><a href="services.html#growth">Growth</a></div>
+      <div class="footer-links"><h5>Platform</h5><a href="academy.html">GBI Academy</a><a href="gateway.html">GBI Gateway</a><a href="client-success.html">Client Success</a><a href="about.html">About</a></div>
+      <div class="footer-links"><h5>Connect</h5><a href="contact.html">Book a Consultation</a><a href="contact.html">Contact Us</a><a href="tel:605.731.9372">605.731.9372</a></div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© 2008–2026 GBI Partners LLC. All rights reserved.</span>
+      <span>Rochester, Minnesota</span>
+    </div>
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>
