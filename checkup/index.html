@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Back Office Checkup | GBI Partners LLC</title>
+<meta name="description" content="Check your business foundations, financial records, documents and processes. Get a personalized, printable action plan for free.">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f7f4;color:#172d2a;font:16px/1.5 system-ui,sans-serif}
+header{background:white;border-bottom:1px solid #d8e3de}nav,main,footer{width:min(92%,820px);margin:auto}nav,.line{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+nav img{display:block;width:132px;margin:10px 0}a{color:#105744;text-underline-offset:3px;font-weight:650}
+main{margin:32px auto;background:white;border-radius:18px;border:1px solid #d8e3de;border-top:5px solid #f3ca03;padding:clamp(16px,4vw,38px)}
+h1,h2,h3,p{margin:0 0 12px}h1{font-size:clamp(26px,4vw,38px);line-height:1.15;letter-spacing:-.035em;color:#124f40}h2{font-size:22px;line-height:1.25}h3{font-size:18px}
+small,footer,.note{color:#526661;font-size:14px}footer{padding-bottom:30px}
+progress{width:100%;height:12px;accent-color:#145c4b;margin:6px 0 20px}
+.kicker{color:#145c4b;font-weight:750;font-size:13px;text-transform:uppercase;letter-spacing:.1em}
+button,select,input{font:inherit}button{border:none;background:#f3ca03;color:#142f29;font-weight:700;padding:13px 20px;border-radius:9px;cursor:pointer}
+.secondary{background:#edf4f0;color:#145c4b}
+fieldset{border:none;margin:18px 0;padding:0;min-width:0}legend{font-weight:600;padding:0;margin-bottom:8px}
+.grid,.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:20px 0}
+.choices{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:0}
+.choices label,select{display:flex;align-items:center;gap:6px;border:1px solid #c6d5cf;padding:10px;border-radius:8px;cursor:pointer;font-size:15px}
+input{accent-color:#145c4b;margin:0}select{display:block;width:100%;background:white;color:inherit;margin-top:6px;min-height:46px}
+.choices label:has(:checked){background:#e7f5ee;box-shadow:inset 0 0 0 2px #145c4b}
+:focus-visible{outline:3px solid #247dc4;outline-offset:2px}h1:focus{outline:none}
+article,.focus{padding:16px;background:#f1f6f3;border-radius:10px;break-inside:avoid}
+article{border-left:5px solid #a6afab}article.red{border-color:#b63d32}article.yellow{border-color:#eab611}article.green{border-color:#167457}
+.focus{background:#fff8d9;margin:18px 0}li{margin:5px 0}ol{padding-left:22px}
+@media(max-width:660px){.grid{grid-template-columns:1fr}.choices{grid-template-columns:1fr 1fr}.choices label{padding:10px 6px;font-size:14px}main{margin:14px auto}}
+@media print{header,.screen,button,progress{display:none!important}body{background:white;font-size:10pt}main,footer{width:100%;border:0;margin:0;padding:0}.grid{grid-template-columns:1fr 1fr}h1{font-size:19pt}article,.focus{padding:8px}footer{margin-top:16px}}
+</style></head>
+<body><header><nav><a href="/"><img src="/gbi-logo.png" alt="GBI Partners LLC"></a><a href="/academy.html">GBI Academy</a></nav></header>
+<main><div class="line kicker"><span>Back Office Checkup</span><span id="stage"></span></div>
+<progress aria-label="Checkup progress" max="5" value="0"></progress>
+<h1 tabindex="-1" id="title">Is your back office costing you time and money?</h1>
+<noscript>Enable JavaScript for scoring or use the <a href="/academy.html">free year-end checklist</a>.</noscript>
+<form id="survey"><div id="panel"></div><div class="line"><button type="button" class="secondary" id="back">Back</button><button id="next">Start My Free Checkup →</button></div></form>
+<section id="results" hidden></section></main>
+<footer>GBI Partners LLC · Rochester, MN &amp; Union, KY · gbipartnersllc.com/checkup<br>Educational self-assessment only. Your answers stay in this tab. Refreshing clears them.</footer>
+<script>
+const topics=[["Start-up & foundation",["I understand my business structure and know when to consult a CPA or attorney.","Write down why you chose your structure and one question for your CPA or attorney."],["I keep business banking and card purchases separate from personal spending.","Review last week’s transactions and flag mixed purchases. Choose a dedicated payment method for business expenses."],["My licenses, permits and insurance are current, and I know their renewal dates.","List each license, permit and policy with its renewal date. Set a reminder for the earliest one."],["My prices cover my costs and leave room for profit.","Pick one sale. Subtract materials, your time and a share of overhead from the price."],["I can find my formation papers, EIN letter and contracts in under two minutes.","Create a restricted folder for formation records and test how quickly you can retrieve one document."]],["Accounting & financial clarity",["I update my financial records at least every 30 days.","Schedule a weekly review of new sales, expenses and missing receipts."],["I reconcile my bank and credit card accounts monthly.","Compare your most recent statement with your records and list unexplained differences."],["I review a monthly profit and loss report and understand it.","Compare this month’s sales and largest expense with last month. Write down what changed."],["I can estimate how much cash I’ll have in 30 to 90 days.","Start with today’s balance. Add expected deposits and subtract upcoming bills for the next four weeks."],["I can give my tax preparer the records they need without a scramble.","Ask your preparer for a document list and mark each item ready, missing or in question."]],["Documents & records",["I use a consistent folder structure for business records each year.","Create folders for the year, document type and month. Test them with three recent files."],["I save receipts digitally as I receive them.","Save one receipt today using the date, vendor and invoice number as the filename."],["I have the required documentation, including W-9s where applicable, for contractors and vendors.","Review paid vendors with your tax preparer. Request missing forms through a secure channel."],["I know which records to keep and when to review them for disposal.","List record types and owners. Confirm retention requirements with your advisor before deleting anything."],["I protect sensitive files with strong passwords, two-step login and limited access.","Review one sensitive folder’s permissions and enable two-step login for the account."]],["Processes & automation",["I have step-by-step instructions for recurring work such as invoicing or onboarding.","Write the trigger, steps and final check for one recurring task."],["My essential tasks could continue for a week if I were unavailable.","List the three tasks that cannot wait a week and identify a backup plan for each."],["I automate routine work where it saves time, such as reminders or email sorting.","Test a rule that labels sample invoices for review. Check its results before extending it."],["I’ve considered where AI could safely help with everyday work.","Try a draft procedure using fictional details. Compare it with your actual steps before using it."],["My tools share information so I rarely enter the same data twice.","Trace a sample order from sale to invoice. Mark duplicate entry points and check available integrations."]]];
+function compute(answers){
+ const rows=topics.map(([name,...items],i)=>{
+  const values=answers.slice(i*5,i*5+5), count=values.filter(v=>v>=0).length;
+  const points=values.reduce((n,v)=>n+Math.max(v,0),0);
+  const tasks=[0,1].flatMap(level=>items.filter((_,j)=>values[j]===level).map(pair=>pair[1]));
+  return {name,i,count,score:count?5*points/count:null,points,tasks};
+ });
+ const active=rows.filter(r=>r.count).sort((a,b)=>a.score-b.score||[2,0,1,3][a.i]-[2,0,1,3][b.i]);
+ const total=active.length?Math.round(active.reduce((n,r)=>n+r.score,0)*4/active.length):null;
+ const band=total===null?'No applicable answers':total<16?'Building Your Foundation':total<30?'Strengthening Your Operations':'Positioned for Growth';
+ return {rows,active,total,band};
+}
+const profile=[
+['How long have you been in business?','Still planning','Under 1 year','1 to under 5 years','5 years or more'],
+['What kind of business?','Restaurant or food','Retail','Service','Contractor or trades','Church or nonprofit','Other'],
+['What frustrates you most?','Taxes and paperwork','Not knowing my numbers','Finding documents','Too much manual work','Technology choices'],
+['How do you like to learn?','DIY templates','Live workshop','One-on-one guidance']];
+const get=id=>document.getElementById(id),form=get('survey'),panel=get('panel'),results=get('results');
+let step=0, answers=Array(20),prefs=['','','',''];
+function save(){
+ if(!step)prefs=[...panel.querySelectorAll('select')].map(s=>s.value);
+ else for(const radio of panel.querySelectorAll(':checked'))answers[Number(radio.name)]=Number(radio.value);
+}
+function render(){
+ get('stage').textContent=step===0?'About you':step===5?'Your results':'Area '+step+' of 4';
+ document.querySelector('progress').value=step;
+ results.hidden=step!==5;form.hidden=step===5;
+ get('back').hidden=step===0;
+ get('next').textContent=step===0?'Start My Free Checkup →':step===4?'Show My Results →':'Next →';
+ if(!step){
+ get('title').textContent='Is your back office costing you time and money?';
+ panel.innerHTML='<p>Answer 20 questions about your business. In about three minutes, get four scores and a printable plan for what to fix first.</p><p class="note">Free, no email required. These four optional questions help tailor your follow-up request and don’t affect your score.</p><div class="grid">'+profile.map(([q,...opts])=>'<label>'+q+'<select><option value="">Skip this question</option>'+opts.map(o=>'<option>'+o+'</option>').join('')+'</select></label>').join('')+'</div>';
+ panel.querySelectorAll('select').forEach((s,i)=>s.value=prefs[i]);
+ }else if(step<=4){
+ const [name,...items]=topics[step-1];get('title').textContent=name;
+ panel.innerHTML='<p class="note">Choose what’s true today. Use N/A only when a statement doesn’t apply.</p>'+items.map(([q],j)=>{
+ const n=5*(step-1)+j;
+ return '<fieldset><legend>'+(n+1)+'. '+q+'</legend><div class="choices">'+['Yes','Partly','No / unsure','N/A'].map((v,k)=>'<label><input required type="radio" name="'+n+'" value="'+(2-k)+'" '+(answers[n]===2-k?'checked':'')+'> '+v+'</label>').join('')+'</div></fieldset>';
+ }).join('');
+ }else finish();
+ if(step||document.activeElement!==document.body)get('title').focus();
+ window.scrollTo(0,0);
+}
+form.onsubmit=e=>{e.preventDefault();save();step++;render()};
+get('back').onclick=()=>{save();step--;render()};
+function finish(){
+ const {rows,active,total,band}=compute(answers),first=active[0];
+ get('title').textContent=total===null?band:total+'/40 · '+band;
+ const resources=[
+ ['Startup checklist','Record your structure and registration details, separate business spending, calendar renewals, check one price and secure your formation documents.'],
+ ['Year-end checklist','Gather statements, match receipts and flag missing records for your preparer.','/academy.html'],
+ ['Filing checklist','Choose one secure location, create year and category folders, name files consistently and review sharing permissions.'],
+ ['Process worksheet','Write down who starts the task, what they need, each step, how to verify the result and who takes over if needed.']];
+ const guide='<p><a href="/1099-nec-2026.html">2026 contractor payment guide</a> · If you paid contractors, check whether the February 1, 2027 federal 1099-NEC filing deadline applies.</p>';
+ let body=total===null?'<p>Every item was marked N/A. Review your answers to get a score.</p>':'<p>'+(total<16?'Pick one task to put on paper this week. You don’t have to fix everything at once.':total<30?'You have routines to build on. Start with one gap below and schedule a time to check your progress.':'You have several strong routines. Review any remaining gaps before automating another task.')+'</p>';
+ if(first){
+ const [label,detail,link]=resources[first.i];
+ body+='<div class="focus"><h2>'+(first.tasks.length?'Start here · '+first.name:'Keep your routines current')+'</h2><p>'+(first.tasks[0]||'Schedule a quarterly review and test one routine with a backup person.')+'</p>'+(first.tasks.length?'<strong>'+(link?'<a href="'+link+'">'+label+'</a>':label)+'</strong><p>'+detail+'</p>':'')+'</div>';
+ if(answers[9]===0||answers[12]===0)body+=guide;
+ body+='<div class="grid">'+rows.map(r=>{
+ const level=!r.count?['','Not scored']:r.score<5?['red','Needs attention']:r.score<8?['yellow','Getting there']:['green','Solid'];
+ return '<article class="'+level[0]+'"><h3>'+r.name+'</h3><strong>'+(r.count?Number(r.score.toFixed(1))+'/10 · ':'')+level[1]+'</strong><p class="note">'+r.count+' of 5 applicable</p><p>'+(r.count?r.tasks[0]||'Keep this routine and review it annually.':'Revisit when this area applies.')+'</p></article>'
+ }).join('')+'</div><h2>Your action plan</h2><ol>'+active.map(r=>r.tasks.slice(1).map(v=>'<li>'+v+'</li>').join('')).join('')+'<li>Revisit your scores in 30 days and note what has improved.</li></ol>';
+ body+='<p class="note">Yes = 2, Partly = 1, No or unsure = 0. N/A is excluded. Each applicable area is scaled to 10. The overall score is the average of those areas multiplied by four, rounded to the nearest point.</p>';
+ const workshop=prefs[3]==='Live workshop',diy=prefs[3]==='DIY templates';
+ const request=workshop?'workshop':diy?'resource':'guided session';
+ const topic=first.tasks.length?first.name:'Quarterly review';
+ const draft='Please send me information about a '+request+' for '+topic+'.'+prefs.map((v,i)=>v?'\n'+profile[i][0]+' '+v:'').join('');
+ body+='<div class="screen focus"><h2>Want a hand?</h2><p>In a 90-minute guided session, you share your screen and make the changes. We walk you through each step.</p><a href="mailto:'+(workshop?'workshops':'academy')+'@gbipartnersllc.com?subject='+encodeURIComponent('Back Office Checkup · '+topic)+'&body='+encodeURIComponent(draft)+'">Ask GBI Partners about a '+request+' →</a><p class="note">Opens an email draft with your priority and optional profile answers. Review it before sending. Your scores and individual answers are excluded.</p>'+(request!=='guided session'?'<a href="mailto:academy@gbipartnersllc.com?subject=Guided%20session">Ask GBI Partners about a guided session →</a>':'')+'</div>';
+ }
+ results.innerHTML=body+'<div class="line screen"><button class="secondary" id="edit">Review answers</button><button class="secondary" id="reset">Start over</button>'+(first?'<button id="print">Print or save PDF</button>':'')+'</div>';
+ get('edit').onclick=()=>{step=4;render()};
+ get('reset').onclick=()=>{answers=Array(20);prefs=['','','',''];step=0;render()};
+ if(first)get('print').onclick=()=>window.print();
+}
+render();
+</script></body></html>
