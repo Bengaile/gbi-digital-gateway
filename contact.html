@@ -33,7 +33,7 @@
       <div class="contact-layout">
         <div class="contact-info">
           <h2 class="split-heading">Get in Touch</h2>
-          <p class="split-text">Fill out the form, call us, or send an email. We respond within one business day.</p>
+          <p class="split-text">Call us or email us using the details below. We respond within one business day.</p>
           <div class="contact-details">
             <div class="contact-detail">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
@@ -53,22 +53,20 @@
             </div>
           </div>
 
-          <!-- Google Maps Placeholder -->
-          <div class="map-placeholder">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
-            <span>Google Maps Integration — Coming Soon</span>
-          </div>
+
         </div>
         <div class="contact-form-wrap">
           <h3 class="form-title">Tell Us About Your Business</h3>
-          <form class="contact-form" id="inquiry" action="mailto:info@gbipartnersllc.com" method="post" enctype="text/plain">
+<p id="intro">Prepare your inquiry here, then paste it into your email app and send it to <strong>info@gbipartnersllc.com</strong>. Name and email are required.</p>
+          <form class="contact-form" id="inquiry" method="post" data-endpoint="" onsubmit="return false;">
+<input name="website" type="text" hidden tabindex="-1" autocomplete="off">
             <div class="form-row">
-              <div class="form-field"><label for="Name">Name</label><input id="Name" name="Name" type="text" placeholder="Your full name"></div>
-              <div class="form-field"><label for="Company">Company</label><input id="Company" name="Company" type="text" placeholder="Your business name"></div>
+              <div class="form-field"><label for="Name">Name</label><input required maxlength="120" id="Name" name="Name" type="text" placeholder="Your full name"></div>
+              <div class="form-field"><label for="Company">Company</label><input maxlength="160" id="Company" name="Company" type="text" placeholder="Your business name"></div>
             </div>
             <div class="form-row">
-              <div class="form-field"><label for="Email">Email</label><input id="Email" name="Email" type="email" placeholder="you@example.com"></div>
-              <div class="form-field"><label for="Phone">Phone</label><input id="Phone" name="Phone" type="tel" placeholder="(605) 731-9372"></div>
+              <div class="form-field"><label for="Email">Email</label><input required maxlength="254" id="Email" name="Email" type="email" placeholder="you@example.com"></div>
+              <div class="form-field"><label for="Phone">Phone</label><input maxlength="40" id="Phone" name="Phone" type="tel" placeholder="(605) 731-9372"></div>
             </div>
             <div class="form-field">
               <label>Preferred Contact Method</label>
@@ -105,10 +103,12 @@
             </div>
             <div class="form-field">
               <label>Message <span class="form-optional">(optional)</span></label>
-              <textarea name="Message" rows="4" placeholder="Tell us about your business and what you're looking for..."></textarea>
+              <textarea maxlength="2000" name="Message" rows="4" placeholder="Tell us about your business and what you're looking for..."></textarea>
             </div>
-            <button type="submit" class="btn btn-gold form-submit">Open Email Draft</button>
-            <p style="font-size:.9rem;overflow-wrap:anywhere">Review and send the draft in your email app. If it doesn’t open, email <a href="mailto:info@gbipartnersllc.com">info@gbipartnersllc.com</a> directly.</p>
+            <button type="submit" class="btn btn-gold form-submit" id="send" disabled>Copy Inquiry</button>
+            <p id="feedback" role="status" style="overflow-wrap:anywhere"></p>
+            <textarea hidden readonly rows="8" aria-label="Inquiry to copy" id="preview" style="width:100%"></textarea>
+            <noscript>Email info@gbipartnersllc.com directly.</noscript>
           </form>
         </div>
       </div>
@@ -117,13 +117,51 @@
 
   <script src="app.js"></script>
 <script>
-document.getElementById('inquiry').addEventListener('submit',function(event){
+const inquiry=document.getElementById('inquiry'), sendButton=document.getElementById('send'),
+  feedback=document.getElementById('feedback'), preview=document.getElementById('preview');
+const endpoint=inquiry.dataset.endpoint;
+let requestKey;
+if(endpoint){
+  sendButton.textContent='Submit Inquiry';
+  document.getElementById('intro').textContent='Name and email are required. GBI Partners will store your inquiry to respond and email you a receipt. Please leave out sensitive financial information.';
+}
+sendButton.disabled=false;
+inquiry.oninput=()=>{
+  requestKey=null;
+  preview.hidden=true;
+  feedback.textContent='';
+  inquiry.elements.Phone.required=inquiry.elements['contact-method'].value==='phone';
+};
+inquiry.onsubmit=async event=>{
   event.preventDefault();
-  const data=new FormData(this);
-  const body=['Name','Company','Email','Phone'].map(key=>key+': '+data.get(key));
-  body.push('Preferred contact: '+data.get('contact-method'),'Interests: '+data.getAll('interest').join(', '),'',data.get('Message'));
-  window.location.href='mailto:info@gbipartnersllc.com?subject=GBI%20Partners%20inquiry&body='+encodeURIComponent(body.join('\r\n'));
-});
+  const data=new FormData(inquiry);
+  const lines=['Name','Company','Email','Phone'].map(k=>k+': '+data.get(k));
+  lines.push('Preferred contact: '+data.get('contact-method'),'Interests: '+data.getAll('interest').join(', '),'',data.get('Message'));
+  if(!endpoint){
+    preview.value=lines.join('\\n');
+    preview.hidden=false;
+    try{
+      await navigator.clipboard.writeText(preview.value);
+      feedback.textContent='Copied. Paste into your email and send to info@gbipartnersllc.com. Nothing has been sent yet.';
+    }catch(e){
+      preview.select();
+      feedback.textContent='Copy the text below and email it to info@gbipartnersllc.com. Nothing has been sent yet.';
+    }
+    return;
+  }
+  sendButton.disabled=true;
+  feedback.textContent='Submitting…';
+  try{
+    requestKey=requestKey||crypto.randomUUID();
+    data.set('key',requestKey);
+    const response=await fetch(endpoint,{method:'POST',body:new URLSearchParams(data),credentials:'omit',signal:AbortSignal.timeout(30000)});
+    if(!response.ok||(await response.json()).ok!==true)throw Error();
+    feedback.textContent='Thank you. GBI Partners received your inquiry.';
+    inquiry.reset();inquiry.elements.Phone.required=false;requestKey=null;
+  }catch(e){
+    feedback.textContent='We could not confirm your submission. Please check your inbox or email info@gbipartnersllc.com directly.';
+  }finally{sendButton.disabled=false}
+};
 </script>
 </body>
 </html>
