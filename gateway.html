@@ -9,6 +9,11 @@
   <link rel="stylesheet" href="styles.css">
   
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'><rect width='36' height='36' rx='8' fill='%23145C4B'/><text x='18' y='24' text-anchor='middle' font-family='system-ui' font-size='18' font-weight='800' fill='white'>G</text></svg>">
+  <style>
+    .gw-grid.gw-priority { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-bottom: 16px; }
+    @media (max-width: 900px) { .gw-grid.gw-priority { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 600px) { .gw-grid.gw-priority { grid-template-columns: 1fr; } }
+  </style>
 </head>
 <body>
   
@@ -19,12 +24,19 @@
     <div class="container">
       <span class="section-label" style="color: var(--gold-dark)">GBI Gateway</span>
       <h1 class="page-title">One Secure Platform for Running Your Business</h1>
-      <p class="page-desc">Securely collect documents, automate workflows, manage client communication, and gain real-time financial visibility from one centralized business platform.</p>
+      <p class="page-desc">GBI Gateway is being developed to help businesses securely collect documents, automate workflows, manage client communication, and gain financial visibility through one connected platform.</p>
     </div>
   </section>
 
   <section class="section">
     <div class="container">
+      <div class="gw-grid gw-priority">
+        <div class="gw-card"><div class="gw-card-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div><h3>Email Automation</h3><p>Automated notifications, reminders, and client communication.</p><ul class="gw-features"><li>Document reminders</li><li>Status updates</li><li>Deadline alerts</li><li>Welcome sequences</li></ul><span class="gw-status gw-soon">Coming Soon</span></div>
+
+        <div class="gw-card"><div class="gw-card-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" x2="3" y1="12" y2="12"/></svg></div><h3>Google Drive Integration</h3><p>Seamless file sharing between the Gateway and Google Workspace.</p><ul class="gw-features"><li>Shared folders</li><li>Auto-sync</li><li>Permission management</li></ul><span class="gw-status gw-soon">Coming Soon</span></div>
+
+        <div class="gw-card"><div class="gw-card-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="20" x="5" y="2" rx="2"/><path d="M12 18h.01"/></svg></div><h3>Mobile App</h3><p>Dedicated mobile applications for clients, customers, and vendors.</p><ul class="gw-features"><li>Client app</li><li>Customer app</li><li>Vendor app</li></ul><span class="gw-status gw-soon">Coming Soon</span></div>
+      </div>
       <div class="gw-grid">
         <div class="gw-card"><div class="gw-card-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></svg></div><h3>Secure Client Portal</h3><p>Authenticated access to documents, project status, messaging, and reports.</p><ul class="gw-features"><li>Document upload</li><li>Intake forms</li><li>Project tracking</li><li>Secure messaging</li><li>Report downloads</li></ul><span class="gw-status gw-soon">Coming Soon</span></div>
 
@@ -41,12 +53,6 @@
         <div class="gw-card"><div class="gw-card-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg></div><h3>Business Reporting</h3><p>Scheduled and on-demand reports delivered through the portal.</p><ul class="gw-features"><li>Monthly financials</li><li>Management reports</li><li>Custom analytics</li><li>PDF exports</li></ul><span class="gw-status gw-future">Future Enhancement</span></div>
 
         <div class="gw-card"><div class="gw-card-icon gw-card-icon-gold"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg></div><h3>AI Document Processing</h3><p>Intelligent classification, data extraction, and anomaly detection.</p><ul class="gw-features"><li>Auto-classification</li><li>Data extraction</li><li>Smart routing</li><li>Anomaly flagging</li></ul><span class="gw-status gw-future">Future Enhancement</span></div>
-
-        <div class="gw-card"><div class="gw-card-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div><h3>Email Automation</h3><p>Automated notifications, reminders, and client communication.</p><ul class="gw-features"><li>Document reminders</li><li>Status updates</li><li>Deadline alerts</li><li>Welcome sequences</li></ul><span class="gw-status gw-future">Future Enhancement</span></div>
-
-        <div class="gw-card"><div class="gw-card-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" x2="3" y1="12" y2="12"/></svg></div><h3>Google Drive Integration</h3><p>Seamless file sharing between the Gateway and Google Workspace.</p><ul class="gw-features"><li>Shared folders</li><li>Auto-sync</li><li>Permission management</li></ul><span class="gw-status gw-future">Future Enhancement</span></div>
-
-        <div class="gw-card"><div class="gw-card-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="20" x="5" y="2" rx="2"/><path d="M12 18h.01"/></svg></div><h3>Future Mobile App</h3><p>Dedicated mobile applications for clients, customers, and vendors.</p><ul class="gw-features"><li>Client app</li><li>Customer app</li><li>Vendor app</li></ul><span class="gw-status gw-roadmap">Future Roadmap</span></div>
       </div>
     </div>
   </section>
