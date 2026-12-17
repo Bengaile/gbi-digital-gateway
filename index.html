@@ -34,7 +34,7 @@ header.hero {
     </style>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Get a free year-end checklist for your small business. Organize receipts for your CPA and explore workshops and guided sessions with Gaile Mattison.">
+  <meta name="description" content="Take a free 3-minute back office checkup for your small business. Get a printable plan for startup, accounting, documents and automation.">
   <meta name="theme-color" content="#145C4B">
   <title>GBI Partners LLC | Financial Clarity for Growing Businesses</title>
   <link rel="stylesheet" href="styles.css">
@@ -60,7 +60,25 @@ header.hero {
 #notice{font-size:.9rem;overflow-wrap:anywhere}
 @media(max-width:850px){.kit-inner,.owner-needs{grid-template-columns:1fr}.experience,.request-row{flex-direction:column;align-items:stretch}.hero-actions{flex-wrap:wrap}.btn{white-space:normal;text-align:center}.hero .hero-accent{display:inline}}
 </style>
-</head>
+<style>
+#quiz{margin:auto;border:0;border-radius:18px;padding:clamp(20px,4vw,40px);width:min(94vw,620px);max-height:90dvh;color:#163f37;line-height:1.5}
+#quiz::backdrop{background:#082c27ad}
+#quiz [hidden]{display:none}
+#quiz h3,#quiz h2{font-size:1.55rem;line-height:1.25;margin:8px 30px 16px 0}
+#quiz fieldset{border:0;padding:0;margin:20px 0;min-width:0}
+#quiz legend{font-weight:650;margin-bottom:9px}
+#quiz label{display:inline-flex;align-items:center;gap:5px;background:#edf6f3;padding:10px;border-radius:7px;margin:2px;cursor:pointer}
+#quiz input{accent-color:#145c4b;width:16px;height:16px}
+#quiz label:has(:checked){outline:2px solid #145c4b}
+#quiz .move{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:20px}
+#quiz button:not(.btn){background:none;color:#145c4b;font:inherit;text-decoration:underline;border:none;cursor:pointer}
+#quiz #dismiss{position:absolute;right:14px;top:8px;font-size:28px;text-decoration:none;width:40px}
+#scores article{margin:12px 0;border-left:3px solid #edc700;padding-left:12px}
+#quiz .fine{font-size:.9rem;margin-top:8px}
+#quiz button:focus-visible,[data-quiz]:focus-visible{outline:3px solid #2797dc;outline-offset:3px}
+[data-quiz]{cursor:pointer}
+@media print{body:has(#quiz[open])>*:not(dialog){display:none!important}#quiz[open]{position:static;overflow:visible;max-height:none;width:100%;max-width:none;padding:0}#quiz::backdrop,#quiz .move,#quiz #dismiss,#quiz .fine,#help{display:none}#plan:before{content:"GBI Partners LLC  •  gbipartnersllc.com"}}
+</style></head>
 <body>
 
  
@@ -75,7 +93,7 @@ header.hero {
         <a href="gateway.html">GBI Gateway</a>
         <a href="about.html">About</a>
         <a href="contact.html">Contact</a>
-        <a href="academy.html" class="btn btn-sm btn-gold">Free Checklist</a>
+        <button type="button" class="btn btn-sm btn-gold" data-quiz>Free Checkup</button>
       </div>
       <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation"><span></span><span></span><span></span></button>
     </div>
@@ -85,15 +103,10 @@ header.hero {
     <div class="hero-bg"></div>
     <div class="container hero-content">
       <div class="hero-badge">GBI Partners LLC</div>
-      <h1 class="hero-title">Tax season shouldn’t start <span class="hero-accent">with a shoebox of receipts.</span></h1>
-      <p class="hero-subtitle">Get your records ready for your CPA with plain-English checklists, workshops and one-on-one guidance for small business owners.</p>
-      <div class="hero-actions">
-        <a href="academy.html" class="btn btn-gold">Get the Free Year-End Checklist</a>
-        <a class="learn-link" href="academy.html#options">Explore 2027 workshops →</a>
-      </div>
-    </div>
-  </header>
-  <main>
+      <h1 class="hero-title">Is your back office costing you <span class="hero-accent">time and money?</span></h1>
+<p class="hero-subtitle">Answer eight questions in about three minutes. See where you’re losing time and get a printable action plan for your small business.</p>
+<div class="hero-actions"><button type="button" class="btn btn-gold" data-quiz>Take the Free Checkup</button></div><p style="margin-top:12px;color:#36584e">Free · No email required</p></div></header>
+  <main><aside class="section-alt" style="padding:24px 18px;text-align:center;background:#fff8d9"><strong>Paid contractors in 2026?</strong> Check the new $2,000 federal threshold and exceptions. <a class="learn-link" href="1099-nec-2026.html">Print the free 1099-NEC guide →</a></aside>
     <section class="section" id="pillars">
       <div class="container">
         <div class="section-header"><h2>Where are you stuck?</h2></div>
@@ -102,7 +115,7 @@ header.hero {
             <span class="topic">Year-end records</span>
             <h3>“What does my CPA need?”</h3>
             <p>Start with one bank statement. Use the five free checks to spot missing receipts, flag unpaid invoices and list questions for your CPA.</p>
-            <a class="learn-link" href="#kit">Get notified when the full kit is ready ↓</a>
+            <a class="learn-link" href="academy.html">Print the year-end checklist →</a>
           </article>
           <article class="card">
             <span class="topic">AI Inbox &amp; Drive workshop</span>
@@ -120,35 +133,47 @@ header.hero {
         <div class="experience"><strong>Gaile Mattison</strong><span>BS in Financial Management, Clemson University</span><span>25+ years in financial systems</span><span>GBI Partners founded in 2008</span></div>
       </div>
     </section>
-    <section id="kit" class="section-alt">
-      <div class="container kit-inner">
-        <div><h2>Want the full Year-End &amp; Tax-Ready Kit?</h2>
-        <p>The 2026 kit will include a closing checklist, a list of records to gather for your CPA and a Google Drive folder template.</p></div>
-        <form id="kit-request" action="mailto:academy@gbipartnersllc.com" method="post" enctype="text/plain">
-          <label for="reply-email">Email for a one-time release notice</label>
-          <div class="request-row"><input type="email" id="reply-email" name="email" autocomplete="email" required maxlength="254">
-          <button class="btn btn-green" type="submit">Open email draft</button></div>
-          <p id="notice" role="status">Send the draft to finish your request, or email <a href="mailto:academy@gbipartnersllc.com?subject=Kit%20release%20notice">academy@gbipartnersllc.com</a> directly.</p>
-        </form>
-      </div>
-    </section>
-    <section class="section section-cta">
-      <div class="container" style="text-align:center">
-        <h2>Start with five checks you can do today.</h2>
-        <div class="cta-paths"><a href="academy.html" class="btn btn-gold">Get the Free Year-End Checklist</a></div>
-      </div>
-    </section>
-  </main>
-  <script>
-    document.getElementById('kit-request').addEventListener('submit', function(event) {
-      event.preventDefault();
-      const address = document.getElementById('reply-email').value.trim();
-      location.href = 'mailto:academy@gbipartnersllc.com?subject=2026%20kit%20release%20notice&body=' +
-        encodeURIComponent('Please send a one-time email to ' + address + ' when the 2026 Year-End & Tax-Ready Kit is available.');
-    });
-  </script>
-
-  <footer class="footer">
+    <section class="section section-cta"><div class="container" style="text-align:center"><h2>What should you tackle first?</h2><div class="cta-paths"><button type="button" class="btn btn-gold" data-quiz>Take the Free Checkup</button></div></div></section></main>
+<dialog id="quiz" aria-label="Back Office Checkup">
+<button type="button" id="dismiss" aria-label="Close checkup">×</button>
+<form id="questions"><section class="step" ><span class="topic">Step 1 of 4</span><h3 tabindex="-1">Startup</h3><fieldset><legend>Can you find your business registration and renewal dates?</legend><label><input type="radio" name="a0" required value="0"> Yes</label><label><input type="radio" name="a0" required value="1"> No</label><label><input type="radio" name="a0" required value="2"> Unsure</label></fieldset><fieldset><legend>Do you keep business spending separate from personal spending?</legend><label><input type="radio" name="a1" required value="0"> Yes</label><label><input type="radio" name="a1" required value="1"> No</label><label><input type="radio" name="a1" required value="2"> Unsure</label></fieldset><div class="move"><button type="submit" class="btn btn-green">Next →</button></div></section><section class="step" hidden><span class="topic">Step 2 of 4</span><h3 tabindex="-1">Accounting</h3><fieldset><legend>Did you match last month’s bank and card statements to your records?</legend><label><input type="radio" name="a2" required value="0"> Yes</label><label><input type="radio" name="a2" required value="1"> No</label><label><input type="radio" name="a2" required value="2"> Unsure</label></fieldset><fieldset><legend>Do you know which customer invoices are overdue?</legend><label><input type="radio" name="a3" required value="0"> Yes</label><label><input type="radio" name="a3" required value="1"> No</label><label><input type="radio" name="a3" required value="2"> Unsure</label></fieldset><div class="move"><button type="button" class="prev">Back</button><button type="submit" class="btn btn-green">Next →</button></div></section><section class="step" hidden><span class="topic">Step 3 of 4</span><h3 tabindex="-1">Documents</h3><fieldset><legend>Could you find a specific vendor receipt in under a minute?</legend><label><input type="radio" name="a4" required value="0"> Yes</label><label><input type="radio" name="a4" required value="1"> No</label><label><input type="radio" name="a4" required value="2"> Unsure</label></fieldset><fieldset><legend>Could a teammate find the latest version of a shared document?</legend><label><input type="radio" name="a5" required value="0"> Yes</label><label><input type="radio" name="a5" required value="1"> No</label><label><input type="radio" name="a5" required value="2"> Unsure</label></fieldset><div class="move"><button type="button" class="prev">Back</button><button type="submit" class="btn btn-green">Next →</button></div></section><section class="step" hidden><span class="topic">Step 4 of 4</span><h3 tabindex="-1">Automation</h3><fieldset><legend>Have you written down the steps of a task you repeat each week?</legend><label><input type="radio" name="a6" required value="0"> Yes</label><label><input type="radio" name="a6" required value="1"> No</label><label><input type="radio" name="a6" required value="2"> Unsure</label></fieldset><fieldset><legend>Have you tested a rule or reminder for a repetitive task?</legend><label><input type="radio" name="a7" required value="0"> Yes</label><label><input type="radio" name="a7" required value="1"> No</label><label><input type="radio" name="a7" required value="2"> Unsure</label></fieldset><div class="move"><button type="button" class="prev">Back</button><button type="submit" class="btn btn-green">Show my action plan</button></div></section></form>
+<div id="plan" hidden><h2 tabindex="-1"></h2><p>Each yes earns one point. No and unsure flag a step to review. Start with the first item below.</p><div id="scores"></div>
+<p><a id="help" class="learn-link">Ask Gaile about a guided session →</a></p>
+<p class="fine">Your answers stay in this page. The optional email draft includes only your priority area. Send it to request a reply from academy@gbipartnersllc.com.</p>
+<div class="move"><button type="button" id="again">Start over</button><button type="button" class="btn btn-green" id="print">Print or save PDF</button></div></div>
+</dialog>
+<script>
+(()=>{
+const data=[["Startup","Can you find your business registration and renewal dates?","Do you keep business spending separate from personal spending?","List registrations, renewal dates and who tracks them.","Choose a dedicated business payment method and flag mixed purchases for review."],["Accounting","Did you match last month’s bank and card statements to your records?","Do you know which customer invoices are overdue?","Compare one statement with your records and flag unexplained differences.","List open invoices by due date and schedule the first follow-up."],["Documents","Could you find a specific vendor receipt in under a minute?","Could a teammate find the latest version of a shared document?","File three receipts using a consistent name such as 2026-12-01_Vendor_Invoice123.","Choose one shared folder for current versions and review who has access."],["Automation","Have you written down the steps of a task you repeat each week?","Have you tested a rule or reminder for a repetitive task?","Write down the trigger, steps and final check for one weekly task.","Test an email label on sample messages before applying it to your inbox."]];
+const get=id=>document.getElementById(id),box=get('quiz'),form=get('questions'),plan=get('plan'),steps=[...form.querySelectorAll('.step')];
+let page=0;
+function show(n){
+ page=n;plan.hidden=n!==4;form.hidden=n===4;
+ steps.forEach((step,i)=>{step.hidden=i!==n;step.querySelectorAll('input').forEach(input=>input.disabled=i!==n)});
+ box.scrollTop=0;(steps[n]||plan).querySelector('h3,h2').focus({preventScroll:true});
+}
+document.querySelectorAll('[data-quiz]').forEach(b=>b.onclick=()=>{box.showModal();show(page)});
+get('dismiss').onclick=()=>box.close();
+form.querySelectorAll('.prev').forEach(b=>b.onclick=()=>show(page-1));
+get('again').onclick=()=>{form.reset();show(0)};
+get('print').onclick=()=>window.print();
+form.onsubmit=e=>{
+ e.preventDefault();
+ if(page<3){show(page+1);return}
+ const rows=data.map(([name,q1,q2,a,b],i)=>{
+ const todo=[a,b].filter((_,j)=>form.querySelector('input[name="a'+(i*2+j)+'"]:checked').value!=='0');
+ return {name,todo}
+ }).sort((a,b)=>b.todo.length-a.todo.length);
+ const total=8-rows.reduce((n,r)=>n+r.todo.length,0);
+ plan.querySelector('h2').textContent='Your back office checkup · '+total+'/8';
+ get('scores').innerHTML=rows.map(r=>'<article><strong>'+r.name+' · '+(2-r.todo.length)+'/2</strong><p>'+(r.todo.join(' ')||'Both checks passed. Review again next quarter.')+'</p></article>').join('');
+ get('help').href='mailto:academy@gbipartnersllc.com?subject='+encodeURIComponent('Guided session inquiry — '+(total===8?'Quarterly review':rows[0].name))+'&body=Please%20send%20me%20details%20about%20a%2090-minute%20guided%20session.';
+ show(4)
+};
+if(location.hash==='#checkup'){box.showModal();show(0)}
+})();
+</script>
+<footer class="footer">
     <div class="container footer-inner">
       <div class="footer-links"><h5>Services</h5><a href="services.html#strategy">Strategy</a><a href="services.html#systems">Systems</a><a href="services.html#growth">Growth</a></div>
       <div class="footer-links"><h5>Platform</h5><a href="academy.html">GBI Academy</a><a href="gateway.html">GBI Gateway</a><a href="client-success.html">Client Success</a><a href="about.html">About</a></div>
