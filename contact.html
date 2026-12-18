@@ -14,6 +14,19 @@
 .contact-form .form-checkbox{display:flex;align-items:flex-start;line-height:1.4;gap:8px}
 .contact-form .form-checkbox input{flex:none;margin-top:3px}
 @media(max-width:600px){.contact-form .form-checkbox-grid{grid-template-columns:1fr}}
+.contact-workshop-shortcut{margin-top:20px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.contact-workshop-shortcut .btn{display:inline-flex}
+#request-workshop,#inquiry{scroll-margin-top:110px}
+.workshop-request-shell{max-width:900px;margin:auto}
+.workshop-request-shell .contact-form-wrap{margin-top:24px}
+.workshop-request-shell .form-field select{width:100%;box-sizing:border-box;border:1px solid #cad6d0;border-radius:7px;padding:12px;background:#fff;color:#173b33;font:inherit}
+.workshop-request-shell fieldset{border:0;padding:0;margin:20px 0;min-width:0}
+.workshop-request-shell legend{font-weight:700;margin-bottom:10px}
+.workshop-request-shell .request-note{font-size:14px;color:#53645d;margin:16px 0}
+.workshop-request-shell .form-row{margin-bottom:16px}
+.workshop-request-shell .form-checkbox{font-weight:400}
+.workshop-request-shell [role=status]{overflow-wrap:anywhere}
+.workshop-request-shell :focus-visible{outline:3px solid #145c4b;outline-offset:3px}
 </style></head>
 <body>
   
@@ -24,7 +37,8 @@
     <div class="container">
       <span class="section-label">Contact</span>
       <h1 class="page-title">Let's Talk About Your Business</h1>
-      <p class="page-desc">Whether you need financial advisory, better systems, or a growth plan — it starts with a conversation.</p>
+      <p class="page-desc">Whether you need financial advisory, better systems, a workshop, or a growth plan — it starts with a conversation.</p>
+      <div class="contact-workshop-shortcut"><a class="btn btn-gold" href="#request-workshop">Request a Workshop</a><a href="#inquiry" style="color:inherit;text-decoration:underline;text-underline-offset:4px">General business inquiry</a></div>
     </div>
   </section>
 
@@ -115,6 +129,58 @@
     </div>
   </section>
 
+  
+  <section class="section" id="request-workshop" aria-labelledby="request-workshop-title" style="background:#f5f8f5">
+    <div class="container workshop-request-shell">
+      <span class="section-label">GBI Academy</span>
+      <h2 class="split-heading" id="request-workshop-title">Request a Workshop</h2>
+      <p class="split-text">Bring practical business education to your business, church, chamber of commerce, library, association, or community organization. Tell us where you would like to host a session, who will attend, and what your group wants to learn. Online and in-person requests are welcome.</p>
+      <div class="contact-form-wrap">
+        <form class="contact-form" id="host-workshop-form" onsubmit="return false;">
+          <p class="request-note">Fields marked * are required. This is a request for discussion, not a confirmed booking.</p>
+          <input name="website" type="text" hidden tabindex="-1" autocomplete="off">
+          <div class="form-row">
+            <div class="form-field"><label for="host-name">Your name *</label><input id="host-name" name="Name" type="text" required maxlength="120" autocomplete="name"></div>
+            <div class="form-field"><label for="host-org">Business or organization *</label><input id="host-org" name="Company" type="text" required maxlength="160" autocomplete="organization"></div>
+          </div>
+          <div class="form-row">
+            <div class="form-field"><label for="host-email">Email *</label><input id="host-email" name="Email" type="email" required maxlength="254" autocomplete="email"></div>
+            <div class="form-field"><label for="host-phone">Phone (optional)</label><input id="host-phone" name="Phone" type="tel" maxlength="40" autocomplete="tel"></div>
+          </div>
+          <div class="form-row">
+            <div class="form-field"><label for="host-format">Preferred format *</label><select id="host-format" name="format" required><option value="">Select a format</option><option>In person</option><option>Online</option><option>Hybrid</option><option>Not sure yet</option></select></div>
+            <div class="form-field"><label for="host-city">City and state / region <span id="host-location-required">(required for in-person or hybrid)</span></label><input id="host-city" name="location" type="text" maxlength="100" placeholder="e.g., Union, KY"></div>
+          </div>
+          <div class="form-row">
+            <div class="form-field"><label for="host-venue">Proposed venue (optional)</label><input id="host-venue" name="venue" type="text" maxlength="120" placeholder="Name or address of proposed venue"></div>
+            <div class="form-field"><label for="host-date">Preferred date or timeframe (optional)</label><input id="host-date" name="timing" type="text" maxlength="80" placeholder="e.g., January evenings, flexible"></div>
+          </div>
+          <div class="form-row">
+            <div class="form-field"><label for="host-audience">Who will attend? *</label><select id="host-audience" name="audience" required><option value="">Select an audience</option><option>Small business owners / entrepreneurs</option><option>Employees or business teams</option><option>Church or community members</option><option>Students / aspiring business owners</option><option>Mixed audience / other</option></select></div>
+            <div class="form-field"><label for="host-count">Estimated number of attendees *</label><select id="host-count" name="count" required><option value="">Select an estimate</option><option>1–10</option><option>11–25</option><option>26–50</option><option>51–100</option><option>100+</option><option>Not sure yet</option></select></div>
+          </div>
+          <fieldset><legend>What topics should we cover? Select any that apply.</legend><div class="form-checkbox-grid">
+          <label class="form-checkbox"><input type="checkbox" name="topic" value="Tax-ready records, Adobe Acrobat &amp; invoice scanning"> Tax-ready records, Adobe Acrobat &amp; invoice scanning</label>
+          <label class="form-checkbox"><input type="checkbox" name="topic" value="Digital decluttering, files &amp; email"> Digital decluttering, files &amp; email</label>
+          <label class="form-checkbox"><input type="checkbox" name="topic" value="Inventory, purchasing &amp; invoice data"> Inventory, purchasing &amp; invoice data</label>
+          <label class="form-checkbox"><input type="checkbox" name="topic" value="Understanding cash flow"> Understanding cash flow</label>
+          <label class="form-checkbox"><input type="checkbox" name="topic" value="Pricing &amp; profitability"> Pricing &amp; profitability</label>
+          <label class="form-checkbox"><input type="checkbox" name="topic" value="Reading financial reports &amp; dashboards"> Reading financial reports &amp; dashboards</label>
+          <label class="form-checkbox"><input type="checkbox" name="topic" value="AI for everyday business"> AI for everyday business</label>
+          <label class="form-checkbox"><input type="checkbox" name="topic" value="Automation &amp; connected systems"> Automation &amp; connected systems</label>
+          <label class="form-checkbox"><input type="checkbox" name="topic" value="Business startup &amp; technology basics"> Business startup &amp; technology basics</label>
+          <label class="form-checkbox"><input type="checkbox" name="topic" value="Other / custom topic"> Other / custom topic</label>
+          </div></fieldset>
+          <div class="form-field"><label for="host-details">Tell us more (optional)</label><textarea id="host-details" name="details" rows="4" maxlength="450" placeholder="Specific learning goals, audience experience, duration, venue equipment, accessibility considerations, or other needs."></textarea></div>
+          <p class="request-note">GBI Partners will store your request to respond and may email you a receipt. Please do not include confidential records, account numbers or passwords. Workshop dates, venue, format and fees will be agreed separately.</p>
+          <button type="submit" class="btn btn-gold form-submit" disabled>Submit Workshop Request</button>
+          <p role="status" aria-live="polite"></p>
+          <noscript><p>To request a workshop, please email <a href="mailto:workshops@gbipartnersllc.com">workshops@gbipartnersllc.com</a>.</p></noscript>
+        </form>
+      </div>
+      <p style="margin-top:20px"><a href="workshops.html">Explore planned workshops and attendee interest options →</a></p>
+    </div>
+  </section>
   <script src="app.js"></script>
 <script>
 const inquiry=document.getElementById('inquiry'), sendButton=document.getElementById('send'),
@@ -162,6 +228,34 @@ inquiry.onsubmit=async event=>{
     feedback.textContent='We could not confirm your submission. Please check your inbox or email info@gbipartnersllc.com directly.';
   }finally{sendButton.disabled=false}
 };
+</script>
+<script>
+(function(){
+ const form=document.getElementById('host-workshop-form');
+ const button=form.querySelector('button[type=submit]'), status=form.querySelector('[role=status]');
+ const city=form.elements.location, format=form.elements.format;
+ const endpoint=document.getElementById('inquiry').dataset.endpoint;
+ let key=null;
+ function syncLocation(){city.required=['In person','Hybrid'].includes(format.value);}
+ syncLocation();button.disabled=false;
+ form.addEventListener('input',()=>{key=null;status.textContent='';syncLocation();});
+ form.addEventListener('submit',async e=>{
+  e.preventDefault();syncLocation();if(!form.reportValidity())return;
+  const d=new FormData(form),out=new URLSearchParams();
+  for(const name of ['Name','Company','Email','Phone','website'])out.set(name,d.get(name)||'');
+  out.set('contact-method','email');out.set('interest','Workshops & Webinars');
+  const fields=[['Format','format'],['City / region','location'],['Proposed venue','venue'],['Preferred timeframe','timing'],['Audience','audience'],['Estimated attendees','count'],['Requested topics','topic'],['Additional details','details']];
+  const message=['GBI Academy — WORKSHOP HOST REQUEST',...fields.map(([label,name])=>label+': '+(d.getAll(name).join('; ')||'Not specified'))].join('\n');
+  out.set('Message',message);button.disabled=true;status.textContent='Submitting…';
+  try{
+   if(!key)key=crypto.randomUUID();out.set('key',key);
+   const res=await fetch(endpoint,{method:'POST',body:out,credentials:'omit',signal:AbortSignal.timeout(30000)});
+   if(!res.ok||(await res.json()).ok!==true)throw new Error();
+   form.reset();key=null;syncLocation();status.textContent='Thank you! GBI Partners received your workshop request and will contact you to discuss the details.';
+  }catch(err){status.textContent='We could not confirm your submission. Please check your email for a receipt, retry, or contact workshops@gbipartnersllc.com directly.';}
+  finally{button.disabled=false;}
+ });
+})();
 </script>
 </body>
 </html>
