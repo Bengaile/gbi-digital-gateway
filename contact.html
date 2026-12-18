@@ -159,6 +159,10 @@
             <div class="form-field"><label for="host-audience">Who will attend? *</label><select id="host-audience" name="audience" required><option value="">Select an audience</option><option>Small business owners / entrepreneurs</option><option>Employees or business teams</option><option>Church or community members</option><option>Students / aspiring business owners</option><option>Mixed audience / other</option></select></div>
             <div class="form-field"><label for="host-count">Estimated number of attendees *</label><select id="host-count" name="count" required><option value="">Select an estimate</option><option>1–10</option><option>11–25</option><option>26–50</option><option>51–100</option><option>100+</option><option>Not sure yet</option></select></div>
           </div>
+          <div class="form-row">
+            <div class="form-field"><label for="host-duration">Preferred length per session *</label><select id="host-duration" name="duration" required><option value="">Select an approximate duration</option><option>30 minutes</option><option>60 minutes</option><option>90 minutes</option><option>2 hours</option><option>Half day (3–4 hours)</option><option>Full day (6–8 hours)</option><option>Not sure / recommend a length</option></select></div>
+            <div class="form-field"><label for="host-sessions">Number of sessions *</label><select id="host-sessions" name="sessions" required><option value="">Select a preference</option><option>One session</option><option>Two sessions</option><option>3–4 sessions</option><option>5 or more sessions</option><option>Recurring series (weekly, monthly, etc.)</option><option>Not sure / recommend a plan</option></select></div>
+          </div>
           <fieldset><legend>What topics should we cover? Select any that apply.</legend><div class="form-checkbox-grid">
           <label class="form-checkbox"><input type="checkbox" name="topic" value="Tax-ready records, Adobe Acrobat &amp; invoice scanning"> Tax-ready records, Adobe Acrobat &amp; invoice scanning</label>
           <label class="form-checkbox"><input type="checkbox" name="topic" value="Digital decluttering, files &amp; email"> Digital decluttering, files &amp; email</label>
@@ -171,7 +175,7 @@
           <label class="form-checkbox"><input type="checkbox" name="topic" value="Business startup &amp; technology basics"> Business startup &amp; technology basics</label>
           <label class="form-checkbox"><input type="checkbox" name="topic" value="Other / custom topic"> Other / custom topic</label>
           </div></fieldset>
-          <div class="form-field"><label for="host-details">Tell us more (optional)</label><textarea id="host-details" name="details" rows="4" maxlength="450" placeholder="Specific learning goals, audience experience, duration, venue equipment, accessibility considerations, or other needs."></textarea></div>
+          <div class="form-field"><label for="host-details">Tell us more (optional)</label><textarea id="host-details" name="details" rows="4" maxlength="450" placeholder="Specific learning goals, audience experience, preferred series frequency, venue equipment, accessibility considerations, or other needs."></textarea></div>
           <p class="request-note">GBI Partners will store your request to respond and may email you a receipt. Please do not include confidential records, account numbers or passwords. Workshop dates, venue, format and fees will be agreed separately.</p>
           <button type="submit" class="btn btn-gold form-submit" disabled>Submit Workshop Request</button>
           <p role="status" aria-live="polite"></p>
@@ -244,7 +248,7 @@ inquiry.onsubmit=async event=>{
   const d=new FormData(form),out=new URLSearchParams();
   for(const name of ['Name','Company','Email','Phone','website'])out.set(name,d.get(name)||'');
   out.set('contact-method','email');out.set('interest','Workshops & Webinars');
-  const fields=[['Format','format'],['City / region','location'],['Proposed venue','venue'],['Preferred timeframe','timing'],['Audience','audience'],['Estimated attendees','count'],['Requested topics','topic'],['Additional details','details']];
+  const fields=[['Format','format'],['City / region','location'],['Proposed venue','venue'],['Preferred timeframe','timing'],['Audience','audience'],['Estimated attendees','count'],['Length per session','duration'],['Number of sessions','sessions'],['Requested topics','topic'],['Additional details','details']];
   const message=['GBI Academy — WORKSHOP HOST REQUEST',...fields.map(([label,name])=>label+': '+(d.getAll(name).join('; ')||'Not specified'))].join('\n');
   out.set('Message',message);button.disabled=true;status.textContent='Submitting…';
   try{
