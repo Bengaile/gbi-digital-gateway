@@ -34,14 +34,15 @@
 </style></head>
 <body>
   
-  <nav class="nav" id="nav"><div class="nav-inner container"><a href="index.html" class="nav-logo"><img src="gbi-logo.png" alt="GBI Partners LLC" class="nav-logo-img"></a><div class="nav-links" id="nav-links"><a href="services.html">Services</a><a href="client-success.html">Client Success</a><a href="academy.html">GBI Academy</a>
-        <a href="gateway.html">GBI Gateway</a><a href="about.html">About</a><a href="contact.html" class="nav-active">Contact</a><a href="contact.html" class="btn btn-sm btn-gold">Book a Consultation</a></div><button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation"><span></span><span></span><span></span></button></div></nav>
+  <nav class="nav" id="nav"><div class="nav-inner container"><a href="index.html" class="nav-logo"><img src="gbi-logo.png" alt="GBI Partners LLC" class="nav-logo-img"></a><div class="nav-links" id="nav-links"><a href="services.html">Services</a>
+        <a href="digital-solutions.html">Digital Solutions</a><a href="client-success.html">Client Success</a><a href="academy.html">GBI Academy</a>
+        <a href="gateway.html">GBI Gateway</a><a href="about.html">About</a><a href="contact.html" class="nav-active">Contact</a><a href="contact.html" class="btn btn-sm btn-gold">Book a Consultation</a></div><button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation" aria-controls="nav-links" aria-expanded="false"><span></span><span></span><span></span></button></div></nav>
 
   <section class="page-header">
     <div class="container">
       <span class="section-label">Contact</span>
       <h1 class="page-title">Let's Talk About Your Business</h1>
-      <p class="page-desc">Whether you need financial advisory, better systems, a workshop, or a growth plan — it starts with a conversation.</p>
+      <p class="page-desc">Whether you need a website, financial advisory, better systems, a workshop, or a growth plan — it starts with a conversation.</p>
       <div class="contact-workshop-shortcut"><a class="btn btn-gold" href="#request-workshop">Request a Workshop</a><a href="#inquiry" style="color:inherit;text-decoration:underline;text-underline-offset:4px">General business inquiry</a></div>
     </div>
   </section>
@@ -207,6 +208,10 @@ if(endpoint){
   document.getElementById('intro').textContent='Name and email are required. GBI Partners will store your inquiry to respond and email you a receipt. Please leave out sensitive financial information.';
 }
 sendButton.disabled=false;
+if(new URLSearchParams(window.location.search).get('interest')==='website'){
+  const webInterest=Array.from(inquiry.querySelectorAll('input[name="interest"]')).find(input=>input.value==='Websites & Online Ordering');
+  if(webInterest) webInterest.checked=true;
+}
 inquiry.oninput=()=>{
   requestKey=null;
   preview.hidden=true;

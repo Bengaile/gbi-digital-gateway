@@ -18,6 +18,7 @@
 
   toggle.addEventListener("click", function () {
     links.classList.toggle("open");
+    toggle.setAttribute("aria-expanded", String(links.classList.contains("open")));
     var spans = toggle.querySelectorAll("span");
     if (links.classList.contains("open")) {
       spans[0].style.transform = "rotate(45deg) translate(5px, 5px)";
@@ -33,6 +34,7 @@
   links.querySelectorAll("a").forEach(function (a) {
     a.addEventListener("click", function () {
       links.classList.remove("open");
+      toggle.setAttribute("aria-expanded", "false");
       var spans = toggle.querySelectorAll("span");
       spans[0].style.transform = "none";
       spans[1].style.opacity = "1";
